@@ -1,0 +1,37 @@
+# LAMMPS force-field parameters for 'diethylamine', written by MolForge
+# Force field: GAFF2 from gaff2.dat v2.2.30 (sha256 2244b58627a85693...)
+# Citation: Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)
+# Style conventions: bonded conventions from moltemplate force_fields/gaff2.lt (amber2lt.py, MIT); non-bonded: AMBER hard cutoff + continuum dispersion correction (Amber Reference Manual &ewald vdwmeth=1), chosen per box
+# Every line ends with its provenance: <source>:<line>. EQUIVALENT (penalty 0; accepted by default) and
+# ANALOG (penalty > 0; opt-in only) lines were filled by parmchk2 and name the source atom types and penalty.
+# NOTE: 3 EQUIVALENT-type parameter type(s) below (penalty 0; accepted by default).
+# Charges: Gasteiger (RDKit) PREVIEW
+# HARD WARNING: preview charges (Gasteiger); MolForge refuses property protocols with them
+
+pair_coeff 1 1 0.1078 3.397709531                          # c3 | gaff2.dat v2.2.30 (AmberTools 26):13029
+pair_coeff 2 2 0.0522 3.507646433                          # n7 | gaff2.dat v2.2.30 (AmberTools 26):13074
+pair_coeff 3 3 0.0208 2.600176999                          # hc | gaff2.dat v2.2.30 (AmberTools 26):13017
+pair_coeff 4 4 0.0208 2.421997255                          # h1 | gaff2.dat v2.2.30 (AmberTools 26):13044
+pair_coeff 5 5 0.01 1.106496208                            # hn | gaff2.dat v2.2.30 (AmberTools 26):13020
+
+bond_coeff 1 228.89 1.5354                                 # c3-c3 | gaff2.dat v2.2.30 (AmberTools 26):254
+bond_coeff 2 255.52 1.463                                  # c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):280
+bond_coeff 3 345.25 1.0962                                 # c3-hc | gaff2.dat v2.2.30 (AmberTools 26):272
+bond_coeff 4 344.22 1.0969                                 # c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):269
+bond_coeff 5 460.05 1.0195                                 # hn-n7 | gaff2.dat v2.2.30 (AmberTools 26):919
+
+angle_coeff 1 43.27 109.68                                 # c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):2599
+angle_coeff 2 35.8 107.73                                  # hc-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):8322
+angle_coeff 3 65.72 110.22                                 # c3-c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):2607
+angle_coeff 4 43.28 109.59                                 # c3-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):2597
+angle_coeff 5 47.79 110.29                                 # h1-c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):7892
+angle_coeff 6 35.64 108.55                                 # h1-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):7886
+angle_coeff 7 76.99 114.58                                 # c3-n7-c3 | gaff2.dat v2.2.30 (AmberTools 26):2994
+angle_coeff 8 56.44 108.86                                 # c3-n7-hn | gaff2.dat v2.2.30 (AmberTools 26):3001
+
+dihedral_coeff 1 1 0.1 3 0.0                               # hc-c3-c3-n7 | EQUIVALENT (penalty 0.0) from hc-c3-c3-n3 via parmchk2, for hc-c3-c3-n7 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):30
+dihedral_coeff 2 1 0.1555555556 3 0.0                      # h1-c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 3 1 0.14 3 0.0                              # c3-c3-n7-c3 | gaff2.dat v2.2.30 (AmberTools 26):12171
+dihedral_coeff 4 1 0.217 3 0.0                             # c3-c3-n7-hn | EQUIVALENT (penalty 0.0) from c3-c3-n3-hn via parmchk2, for c3-c3-n7-hn | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):28
+dihedral_coeff 5 1 0.215 3 0.0                             # c3-n7-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):12172
+dihedral_coeff 6 1 0.3 3 0.0                               # h1-c3-n7-hn | EQUIVALENT (penalty 0.0) from X -c3-n3-X via parmchk2, for h1-c3-n7-hn | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):32

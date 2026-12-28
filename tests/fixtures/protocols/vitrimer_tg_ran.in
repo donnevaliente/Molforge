@@ -1,0 +1,158 @@
+# MolForge glass-transition scan (plan A, 2026-11-22): heat to 600 K, then cool in 10 K steps of 200 ps (50 K/ns) to 300 K, NPT 1 atm, no reactions.
+units           real
+atom_style      full
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  fourier
+improper_style  cvff
+pair_style      lj/cut/coul/long 10.0
+pair_modify     mix arithmetic tail yes
+special_bonds   amber
+kspace_style    pppm 1.0e-4
+read_data       equil.data extra/bond/per/atom 4 extra/angle/per/atom 20 extra/dihedral/per/atom 50 extra/improper/per/atom 6 extra/special/per/atom 40
+include         ff.params
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+
+timestep        1.0
+velocity        all create 450.0 9101 mom yes rot yes dist gaussian
+thermo_style    custom step temp press pe density vol
+thermo_modify   flush yes
+thermo          5000
+variable        rho equal density
+log             heat.lammps
+fix             int all npt temp 450.0 600 100.0 iso 1.0 1.0 1000.0
+run             150000
+unfix           int
+fix             int all npt temp 600 600 100.0 iso 1.0 1.0 1000.0
+run             350000
+unfix           int
+log             cool.lammps
+reset_timestep  0
+fix             dens all ave/time 100 100 10000 c_thermo_temp v_rho file tg_density.dat
+# ---- 600 K
+fix             int all npt temp 600 600 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 590 K
+fix             int all npt temp 590 590 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 580 K
+fix             int all npt temp 580 580 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 570 K
+fix             int all npt temp 570 570 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 560 K
+fix             int all npt temp 560 560 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 550 K
+fix             int all npt temp 550 550 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 540 K
+fix             int all npt temp 540 540 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 530 K
+fix             int all npt temp 530 530 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 520 K
+fix             int all npt temp 520 520 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 510 K
+fix             int all npt temp 510 510 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 500 K
+fix             int all npt temp 500 500 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 490 K
+fix             int all npt temp 490 490 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 480 K
+fix             int all npt temp 480 480 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 470 K
+fix             int all npt temp 470 470 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 460 K
+fix             int all npt temp 460 460 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 450 K
+fix             int all npt temp 450 450 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 440 K
+fix             int all npt temp 440 440 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 430 K
+fix             int all npt temp 430 430 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 420 K
+fix             int all npt temp 420 420 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 410 K
+fix             int all npt temp 410 410 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 400 K
+fix             int all npt temp 400 400 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 390 K
+fix             int all npt temp 390 390 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 380 K
+fix             int all npt temp 380 380 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 370 K
+fix             int all npt temp 370 370 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 360 K
+fix             int all npt temp 360 360 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 350 K
+fix             int all npt temp 350 350 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 340 K
+fix             int all npt temp 340 340 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 330 K
+fix             int all npt temp 330 330 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 320 K
+fix             int all npt temp 320 320 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 310 K
+fix             int all npt temp 310 310 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+# ---- 300 K
+fix             int all npt temp 300 300 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           int
+unfix           dens
+write_data      tg_end.data nocoeff nofix

@@ -1,0 +1,5 @@
+# Vendored third-party files are pinned by SHA-256 (gui/assets/xterm/VENDORED.md): never convert line endings.
+src/molforge/gui/assets/xterm/** -text
+tests/fixtures/protocols/*.in text eol=lf
+tests/fixtures/logs/*.lammps text eol=lf
+tests/fixtures/results/**/*.dat text eol=lf

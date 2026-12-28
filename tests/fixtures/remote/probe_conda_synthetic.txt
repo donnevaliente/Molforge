@@ -1,0 +1,144 @@
+# SYNTHETIC probe output, written by hand (2026-11-25) in the layout of MolForge's environment probe, version 1, for
+# a conda LAMMPS (ACEsuit's mace branch, KOKKOS/CUDA) on a GPU node. It is not from a real cluster: replace it with the
+# anonymised output of the first real probe (molforge cluster env-import ... --fixture).
+
+### MOLFORGE-PROBE meta
+probe_version=1
+name=mace-libtorch
+kind=conda
+prefix=/work/user/molforge/envs/mace-libtorch
+exe=lmp
+purge=0
+setup=module load conda/23.11.0
+setup=module load cuda/12.1.1
+date=2026-11-26T09:12:44-06:00
+uname=Linux 4.18.0-553.el8_10.x86_64 x86_64
+host=node001
+slurm_job=1000001
+
+### MOLFORGE-PROBE modules_before
+intel/2021.5.0
+intel-mpi/2021.5.1
+
+### MOLFORGE-PROBE setup
++ module load conda/23.11.0
++ module load cuda/12.1.1
+conda_cmd=/usr/local/packages/conda/23.11.0/bin/conda
+activate_rc=0
+conda_exe=/usr/local/packages/conda/23.11.0/bin/conda
+conda_prefix=/work/user/molforge/envs/mace-libtorch
+LD_LIBRARY_PATH=/usr/local/packages/cuda/12.1.1/lib64:/usr/local/packages/intel/oneapi/mpi/2021.5.1/lib
+
+### MOLFORGE-PROBE modules_after
+intel/2021.5.0
+intel-mpi/2021.5.1
+conda/23.11.0
+cuda/12.1.1
+
+### MOLFORGE-PROBE exe
+path=/work/user/molforge/envs/mace-libtorch/bin/lmp
+real=/work/user/molforge/envs/mace-libtorch/bin/lmp
+
+### MOLFORGE-PROBE lmp_help
+form=plain
+
+Large-scale Atomic/Molecular Massively Parallel Simulator - 2 Aug 2023 - Update 2
+Git info (mace / 0123456789abcdef0123456789abcdef01234567)
+
+Usage example: lmp -var t 300 -echo screen -in in.alloy
+
+OS: Linux "Rocky Linux 8.10 (Green Obsidian)" 4.18.0-553.el8_10.x86_64 x86_64
+
+Compiler: GNU C++ 12.4.0 with OpenMP 4.5
+C++ standard: C++17
+MPI v4.1: MPICH Version:      4.2.3
+MPICH Release date: Tue Oct  8 2024
+MPICH ABI:          16:3:4
+
+Accelerator configuration:
+
+KOKKOS package API: CUDA OpenMP
+KOKKOS package precision: double
+Kokkos library version: 4.0.1
+OPENMP package API: OpenMP
+OPENMP package precision: double
+
+Installed packages:
+
+EXTRA-PAIR KOKKOS KSPACE MANYBODY ML-MACE MOLECULE OPENMP
+
+List of individual style options included in this LAMMPS executable
+
+* Atom styles:
+
+atomic          atomic/kk       charge          charge/kk       full
+full/kk         molecular
+
+* Pair styles:
+
+born            buck            lj/cut          lj/cut/kk       mace
+mace/kk         tersoff         zero
+
+* Fix styles
+
+nve             nve/kk          nvt             nvt/kk
+
+### MOLFORGE-PROBE ldd
+	linux-vdso.so.1 (0x00007ffd3c9f2000)
+	liblammps.so.0 => /work/user/molforge/envs/mace-libtorch/lib64/liblammps.so.0 (0x00007f2b1a000000)
+	libmpi.so.12 => /usr/local/packages/intel/oneapi/mpi/2021.5.1/lib/release/libmpi.so.12 (0x00007f2b19000000)
+	libstdc++.so.6 => /work/user/molforge/envs/mace-libtorch/lib/libstdc++.so.6 (0x00007f2b18c00000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007f2b18800000)
+--- /work/user/molforge/envs/mace-libtorch/lib64/liblammps.so.0
+	libtorch.so => /work/user/molforge/envs/mace-libtorch/opt/libtorch/lib/libtorch.so (0x00007f2b17000000)
+	libc10.so => /work/user/molforge/envs/mace-libtorch/opt/libtorch/lib/libc10.so (0x00007f2b16f00000)
+	libc10_cuda.so => /work/user/molforge/envs/mace-libtorch/opt/libtorch/lib/libc10_cuda.so (0x00007f2b16e00000)
+	libcudart.so.12 => /usr/local/packages/cuda/12.1.1/lib64/libcudart.so.12 (0x00007f2b16c00000)
+	libcuda.so.1 => /lib64/libcuda.so.1 (0x00007f2b15000000)
+	libmpi.so.12 => /usr/local/packages/intel/oneapi/mpi/2021.5.1/lib/release/libmpi.so.12 (0x00007f2b19000000)
+	libgomp.so.1 => /work/user/molforge/envs/mace-libtorch/lib/libgomp.so.1 (0x00007f2b14e00000)
+
+### MOLFORGE-PROBE mpi
+which_mpirun=/work/user/molforge/envs/mace-libtorch/bin/mpirun
+which_mpiexec=/work/user/molforge/envs/mace-libtorch/bin/mpiexec
+which_srun=/usr/bin/srun
+HYDRA build details:
+    Version:                                 4.2.3
+MPICH Version:      4.2.3
+MPICH Release date: Tue Oct  8 2024
+MPICH Device:       ch4:ofi
+MPICH configure:    --prefix=/home/conda/feedstock_root/build_artifacts/mpich_1728000000000/_h_env --with-device=ch4:ofi --with-libfabric=/home/conda/feedstock_root/build_artifacts/mpich_1728000000000/_h_env
+MPI plugin types are...
+	cray_shasta
+	none
+	pmi2
+	pmix
+specific pmix plugin versions available: pmix_v4
+
+### MOLFORGE-PROBE cuda
+NVIDIA A100-SXM4-40GB, 8.0, 550.90.07
+Cuda compilation tools, release 12.1, V12.1.105
+Build cuda_12.1.r12.1/compiler.32688072_0
+elf sm_80
+strings sm_80
+
+### MOLFORGE-PROBE python
+{"python": "3.11.10", "executable": "/work/user/molforge/envs/mace-libtorch/bin/python", "torch": "2.5.0+cu121", "mace": "0.3.17", "e3nn": "0.4.4", "cuequivariance": null, "cuequivariance_torch": null, "cupy": null, "numpy": "1.26.4", "lammps": null, "cython": null, "torch_cuda": "12.1", "cuda_available": true, "arch_list": ["sm_50", "sm_60", "sm_70", "sm_75", "sm_80", "sm_86", "sm_90"], "devices": ["NVIDIA A100-SXM4-40GB"]}
+
+### MOLFORGE-PROBE conda_export
+name: null
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.10=hc5c86c4_3_cpython
+  - mpich=4.2.3=h4a0f4a4_101
+  - gxx_linux-64=12.4.0=h613a52c_7
+  - pip:
+      - mace-torch==0.3.17
+      - torch==2.5.0+cu121
+prefix: /work/user/molforge/envs/mace-libtorch
+
+### MOLFORGE-PROBE build_record
+{"name": "mace-libtorch", "route": "mace-libtorch", "repo": "https://github.com/ACEsuit/lammps.git", "ref": "mace", "commit": "0123456789abcdef0123456789abcdef01234567", "accelerator": "kokkos-cuda", "cuda_arch": "sm_80", "torch": "2.5.0+cu121", "mace_torch": "0.3.17"}
+
+### MOLFORGE-PROBE end

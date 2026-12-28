@@ -1,0 +1,1718 @@
+{
+ "chemicalJson": 1,
+ "name": "amine_model",
+ "atoms": {
+  "elements": {
+   "number": [
+    6,
+    16,
+    16,
+    6,
+    6,
+    6,
+    6,
+    7,
+    6,
+    6,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "coords": {
+   "3d": [
+    4.186135510199318,
+    -0.7377332402167183,
+    -0.3523099979002532,
+    3.325143729181023,
+    0.7412497916662953,
+    -0.9451925270538181,
+    1.9179647738365848,
+    1.4977129715548534,
+    0.41020960978533355,
+    0.2891614212682415,
+    0.8468990282801115,
+    0.235352334109106,
+    -0.6888083865329808,
+    1.3091065405735542,
+    1.1047598470185023,
+    -1.9832669675310606,
+    0.8244027154694746,
+    1.0029515405801368,
+    -2.3356458735527097,
+    -0.11438028884985862,
+    0.05355131025451741,
+    -3.689163706993454,
+    -0.5502440083766337,
+    0.028161987349768776,
+    -1.3708319248161167,
+    -0.5813615967083536,
+    -0.8167171684175043,
+    -0.07080301510839143,
+    -0.09171531580682546,
+    -0.7112056573503379,
+    3.3973029067153817,
+    -1.3575572719031006,
+    0.14297037024377865,
+    4.542605457922569,
+    -1.291765196805074,
+    -1.2326269131407868,
+    4.987992329277163,
+    -0.5087747512984464,
+    0.3698127814253504,
+    -0.42839593685474464,
+    2.042691016666048,
+    1.851850449217984,
+    -2.7235864695036094,
+    1.2159344889322137,
+    1.7086452390108875,
+    -4.449811939893521,
+    0.002063012980931859,
+    -0.45023345347061594,
+    -3.9338451677363233,
+    -1.443159985949965,
+    0.49750592460962206,
+    -1.6465625197487617,
+    -1.3180991975660785,
+    -1.5620666543232997,
+    0.67441577987143,
+    -0.4852687126424852,
+    -1.420939603370251
+   ]
+  },
+  "formalCharges": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "bonds": {
+  "connections": {
+   "index": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    6,
+    8,
+    8,
+    9,
+    9,
+    3,
+    0,
+    10,
+    0,
+    11,
+    0,
+    12,
+    4,
+    13,
+    5,
+    14,
+    7,
+    15,
+    7,
+    16,
+    8,
+    17,
+    9,
+    18
+   ]
+  },
+  "order": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "partialCharges": {
+  "RESP HF/6-31G* (ORCA + AmberTools resp)": [
+   -0.293186,
+   -0.112888,
+   -0.1742,
+   0.121442,
+   -0.108108,
+   -0.36232,
+   0.491709,
+   -0.924613,
+   -0.36232,
+   -0.108108,
+   0.133536,
+   0.133536,
+   0.133536,
+   0.147494,
+   0.188742,
+   0.379756,
+   0.379756,
+   0.188742,
+   0.147494
+  ]
+ },
+ "molforge": {
+  "version": 1,
+  "atom_columns": {
+   "uid": {
+    "dtype": "<i8",
+    "shape": [],
+    "data": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "name": {
+    "dtype": "object",
+    "shape": [],
+    "data": [
+     "C1",
+     "S1",
+     "S2",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "N1",
+     "C6",
+     "C7",
+     "H1",
+     "H2",
+     "H3",
+     "H4",
+     "H5",
+     "H6",
+     "H7",
+     "H8",
+     "H9"
+    ]
+   },
+   "formal_charge": {
+    "dtype": "<i2",
+    "shape": [],
+    "data": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "type": {
+    "dtype": "<i4",
+    "shape": [],
+    "data": [
+     0,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     6,
+     5,
+     5
+    ]
+   },
+   "gaff_type": {
+    "dtype": "object",
+    "shape": [],
+    "data": [
+     "c3",
+     "ss",
+     "ss",
+     "ca",
+     "ca",
+     "ca",
+     "ca",
+     "nv",
+     "ca",
+     "ca",
+     "h1",
+     "h1",
+     "h1",
+     "ha",
+     "ha",
+     "hn",
+     "hn",
+     "ha",
+     "ha"
+    ]
+   },
+   "charge": {
+    "dtype": "<f8",
+    "shape": [],
+    "data": [
+     -0.293186,
+     -0.112888,
+     -0.1742,
+     0.121442,
+     -0.108108,
+     -0.36232,
+     0.491709,
+     -0.924613,
+     -0.36232,
+     -0.108108,
+     0.133536,
+     0.133536,
+     0.133536,
+     0.147494,
+     0.188742,
+     0.379756,
+     0.379756,
+     0.188742,
+     0.147494
+    ]
+   }
+  },
+  "bond_uid": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "bond_type": [
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   4,
+   3,
+   3,
+   3,
+   5,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   6,
+   6
+  ],
+  "bond_order_exact": [
+   1.0,
+   1.0,
+   1.0,
+   1.5,
+   1.5,
+   1.5,
+   1.0,
+   1.5,
+   1.5,
+   1.5,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "topology": {
+   "angles": {
+    "atoms": [
+     [
+      1,
+      0,
+      10
+     ],
+     [
+      1,
+      0,
+      11
+     ],
+     [
+      1,
+      0,
+      12
+     ],
+     [
+      10,
+      0,
+      11
+     ],
+     [
+      10,
+      0,
+      12
+     ],
+     [
+      11,
+      0,
+      12
+     ],
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      2,
+      3,
+      4
+     ],
+     [
+      2,
+      3,
+      9
+     ],
+     [
+      4,
+      3,
+      9
+     ],
+     [
+      3,
+      4,
+      5
+     ],
+     [
+      3,
+      4,
+      13
+     ],
+     [
+      5,
+      4,
+      13
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      4,
+      5,
+      14
+     ],
+     [
+      6,
+      5,
+      14
+     ],
+     [
+      5,
+      6,
+      7
+     ],
+     [
+      5,
+      6,
+      8
+     ],
+     [
+      7,
+      6,
+      8
+     ],
+     [
+      6,
+      7,
+      15
+     ],
+     [
+      6,
+      7,
+      16
+     ],
+     [
+      15,
+      7,
+      16
+     ],
+     [
+      6,
+      8,
+      9
+     ],
+     [
+      6,
+      8,
+      17
+     ],
+     [
+      9,
+      8,
+      17
+     ],
+     [
+      3,
+      9,
+      8
+     ],
+     [
+      3,
+      9,
+      18
+     ],
+     [
+      8,
+      9,
+      18
+     ]
+    ],
+    "type": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     2,
+     3,
+     4,
+     4,
+     5,
+     5,
+     6,
+     6,
+     5,
+     6,
+     6,
+     7,
+     5,
+     7,
+     8,
+     8,
+     9,
+     5,
+     6,
+     6,
+     5,
+     6,
+     6
+    ]
+   },
+   "dihedrals": {
+    "atoms": [
+     [
+      10,
+      0,
+      1,
+      2
+     ],
+     [
+      11,
+      0,
+      1,
+      2
+     ],
+     [
+      12,
+      0,
+      1,
+      2
+     ],
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      1,
+      2,
+      3,
+      9
+     ],
+     [
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      2,
+      3,
+      4,
+      13
+     ],
+     [
+      9,
+      3,
+      4,
+      5
+     ],
+     [
+      9,
+      3,
+      4,
+      13
+     ],
+     [
+      3,
+      4,
+      5,
+      6
+     ],
+     [
+      3,
+      4,
+      5,
+      14
+     ],
+     [
+      13,
+      4,
+      5,
+      6
+     ],
+     [
+      13,
+      4,
+      5,
+      14
+     ],
+     [
+      4,
+      5,
+      6,
+      7
+     ],
+     [
+      4,
+      5,
+      6,
+      8
+     ],
+     [
+      14,
+      5,
+      6,
+      7
+     ],
+     [
+      14,
+      5,
+      6,
+      8
+     ],
+     [
+      5,
+      6,
+      7,
+      15
+     ],
+     [
+      5,
+      6,
+      7,
+      16
+     ],
+     [
+      8,
+      6,
+      7,
+      15
+     ],
+     [
+      8,
+      6,
+      7,
+      16
+     ],
+     [
+      5,
+      6,
+      8,
+      9
+     ],
+     [
+      5,
+      6,
+      8,
+      17
+     ],
+     [
+      7,
+      6,
+      8,
+      9
+     ],
+     [
+      7,
+      6,
+      8,
+      17
+     ],
+     [
+      6,
+      8,
+      9,
+      3
+     ],
+     [
+      6,
+      8,
+      9,
+      18
+     ],
+     [
+      17,
+      8,
+      9,
+      3
+     ],
+     [
+      17,
+      8,
+      9,
+      18
+     ],
+     [
+      8,
+      9,
+      3,
+      2
+     ],
+     [
+      8,
+      9,
+      3,
+      4
+     ],
+     [
+      18,
+      9,
+      3,
+      2
+     ],
+     [
+      18,
+      9,
+      3,
+      4
+     ]
+    ],
+    "type": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     2,
+     3,
+     4,
+     5,
+     4,
+     5,
+     5,
+     6,
+     7,
+     4,
+     8,
+     5,
+     9,
+     9,
+     9,
+     9,
+     4,
+     5,
+     7,
+     8,
+     4,
+     5,
+     5,
+     6,
+     2,
+     4,
+     3,
+     5
+    ]
+   },
+   "impropers": {
+    "atoms": [
+     [
+      4,
+      9,
+      3,
+      2
+     ],
+     [
+      3,
+      5,
+      4,
+      13
+     ],
+     [
+      4,
+      6,
+      5,
+      14
+     ],
+     [
+      5,
+      8,
+      6,
+      7
+     ],
+     [
+      6,
+      15,
+      7,
+      16
+     ],
+     [
+      6,
+      9,
+      8,
+      17
+     ],
+     [
+      3,
+      8,
+      9,
+      18
+     ]
+    ],
+    "type": [
+     0,
+     1,
+     1,
+     2,
+     3,
+     1,
+     1
+    ]
+   }
+  },
+  "types": {
+   "atom": [
+    {
+     "label": "c3",
+     "params": [
+      0.1078,
+      3.397709531243626
+     ],
+     "style": "lj",
+     "mass": 12.01,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13029,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ss",
+     "params": [
+      0.2824,
+      3.532413417426445
+     ],
+     "style": "lj",
+     "mass": 32.06,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13101,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca",
+     "params": [
+      0.0988,
+      3.3152123099438304
+     ],
+     "style": "lj",
+     "mass": 12.01,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13056,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "nv",
+     "params": [
+      0.112,
+      3.368131693801367
+     ],
+     "style": "lj",
+     "mass": 14.01,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13083,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "h1",
+     "params": [
+      0.0208,
+      2.4219972551363265
+     ],
+     "style": "lj",
+     "mass": 1.008,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13044,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ha",
+     "params": [
+      0.0161,
+      2.62547852235958
+     ],
+     "style": "lj",
+     "mass": 1.008,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13018,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "hn",
+     "params": [
+      0.01,
+      1.1064962079303013
+     ],
+     "style": "lj",
+     "mass": 1.008,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 13020,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    }
+   ],
+   "bond": [
+    {
+     "label": "c3-ss",
+     "params": [
+      184.74,
+      1.8407
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 310,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ss-ss",
+     "params": [
+      237.2,
+      2.095
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 1435,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ss",
+     "params": [
+      213.48,
+      1.7847
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 463,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca",
+     "params": [
+      354.25,
+      1.3986
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 408,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-nv",
+     "params": [
+      342.3,
+      1.3744
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 443,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "c3-h1",
+     "params": [
+      344.22,
+      1.0969
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 269,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ha",
+     "params": [
+      360.69,
+      1.086
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 424,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "hn-nv",
+     "params": [
+      477.54,
+      1.0114
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 932,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    }
+   ],
+   "angle": [
+    {
+     "label": "h1-c3-ss",
+     "params": [
+      42.06,
+      108.73
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 7914,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "h1-c3-h1",
+     "params": [
+      35.64,
+      108.55
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 7886,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "c3-ss-ss",
+     "params": [
+      97.94,
+      103.57
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 3431,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ss-ss",
+     "params": [
+      98.13,
+      105.22
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 4982,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ss",
+     "params": [
+      63.09,
+      120.06
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 4501,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ca",
+     "params": [
+      63.67,
+      120.02
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 4447,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ha",
+     "params": [
+      44.9,
+      119.88
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 4462,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-nv",
+     "params": [
+      67.91,
+      120.94
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 4481,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-nv-hn",
+     "params": [
+      57.71,
+      116.73
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 4880,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "hn-nv-hn",
+     "params": [
+      46.36,
+      115.28
+     ],
+     "style": "harmonic",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 8588,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    }
+   ],
+   "dihedral": [
+    {
+     "label": "h1-c3-ss-ss",
+     "params": [
+      1,
+      0.3333333333333333,
+      3,
+      0.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11343,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ss-ss",
+     "params": [
+      1,
+      0.4,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11381,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ca-ss",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ha-ca-ca-ss",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ca-ca",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ca-ha",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ha-ca-ca-ha",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ca-nv",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ha-ca-ca-nv",
+     "params": [
+      1,
+      3.625,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 11350,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-nv-hn",
+     "params": [
+      1,
+      1.05,
+      2,
+      180.0
+     ],
+     "style": "fourier",
+     "mass": null,
+     "provenance": {
+      "source": "all.frcmod (parmchk2 output from gaff2.dat v2.2.30)",
+      "line": 41,
+      "sha256": null,
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": true,
+      "note": "EQUIVALENT (penalty 0.0) from X -ca-nh-X via parmchk2, for ca-ca-nv-hn",
+      "penalty": 0.0,
+      "tier": "equivalent"
+     }
+    }
+   ],
+   "improper": [
+    {
+     "label": "ca-ca-ca-ss",
+     "params": [
+      10.5,
+      -1,
+      2
+     ],
+     "style": "cvff",
+     "mass": null,
+     "provenance": {
+      "source": "all.frcmod (parmchk2 output from gaff2.dat v2.2.30)",
+      "line": 47,
+      "sha256": null,
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": true,
+      "note": "ANALOG (penalty 41.9) from ? via parmchk2, for ca-ca-ca-ss",
+      "penalty": 41.9,
+      "tier": "analog"
+     }
+    },
+    {
+     "label": "ca-ca-ca-ha",
+     "params": [
+      1.1,
+      -1,
+      2
+     ],
+     "style": "cvff",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": 12972,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": null,
+      "penalty": null,
+      "tier": "direct"
+     }
+    },
+    {
+     "label": "ca-ca-ca-nv",
+     "params": [
+      10.5,
+      -1,
+      2
+     ],
+     "style": "cvff",
+     "mass": null,
+     "provenance": {
+      "source": "all.frcmod (parmchk2 output from gaff2.dat v2.2.30)",
+      "line": 49,
+      "sha256": null,
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": true,
+      "note": "ANALOG (penalty 41.9) from ? via parmchk2, for ca-ca-ca-nv",
+      "penalty": 41.9,
+      "tier": "analog"
+     }
+    },
+    {
+     "label": "ca-hn-nv-hn",
+     "params": [
+      1.1,
+      -1,
+      2
+     ],
+     "style": "cvff",
+     "mass": null,
+     "provenance": {
+      "source": "gaff2.dat v2.2.30 (AmberTools 26)",
+      "line": null,
+      "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+      "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+      "analog": false,
+      "note": "resolved by parmchk2",
+      "penalty": null,
+      "tier": "direct"
+     }
+    }
+   ]
+  },
+  "cell": null,
+  "next_uid": [
+   20,
+   20
+  ],
+  "meta": {
+   "units": "real",
+   "smiles": "CSSc1ccc(N)cc1",
+   "smiles_input": "CSSc1ccc(N)cc1",
+   "styles": {
+    "units": "real",
+    "atom_style": "full",
+    "bond_style": "harmonic",
+    "angle_style": "harmonic",
+    "dihedral_style": "fourier",
+    "improper_style": "cvff",
+    "pair_style": "lj/cut/coul/long 10.0",
+    "pair_modify": "mix arithmetic",
+    "special_bonds": "amber",
+    "kspace_style": "pppm 1.0e-4"
+   },
+   "styles_source": "bonded conventions from moltemplate force_fields/gaff2.lt (amber2lt.py, MIT); non-bonded: AMBER hard cutoff + continuum dispersion correction (Amber Reference Manual &ewald vdwmeth=1), chosen per box",
+   "forcefield": {
+    "name": "GAFF2",
+    "file": "gaff2.dat v2.2.30",
+    "sha256": "2244b58627a85693776d12a0155a292f72b65b4398a03b87958136ad7460c67f",
+    "citation": "Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)",
+    "allow_analogs": true,
+    "allow_equivalents": true
+   },
+   "charges": {
+    "method": "RESP HF/6-31G* (ORCA + AmberTools resp)",
+    "note": "ORCA 6.0.1; HF/6-31G* optimisation, Merz-Kollman points (4 shells 1.4-2.0, 6 pt/A^2), two-stage RESP (AmberTools respgen + resp); conformer selection: RDKit ETKDGv3 (seed 61453, 150 embeddings) + MMFF94 + GFN2-xTB opt tight (xtb 6.7.1); 2 xtb minima; 1 within 3.0 kcal/mol (mirror pairs once); all fully optimised at HF/6-31G*: 1 distinct HF minima; fitted the lowest HF minimum; fitted 1 state(s) [hf1 (11-1-2-3 -64, 1-2-3-4 80, 2-3-4-5 80, 6-7-8-16 25) first], 7118 ESP points; RRMS stage 1 0.1757, final 0.1821; first state's dipole: RESP 3.889 D vs HF/6-31G* 3.831 D (same geometry)"
+   },
+   "recipe": {
+    "smiles": "CSSc1ccc(N)cc1",
+    "charge_method": "resp",
+    "typing": {
+     "analog_terms": [
+      "improper ca-ca-ca-ss",
+      "improper ca-ca-ca-nv"
+     ],
+     "refit_terms": [],
+     "equivalent_terms": [
+      "dihedral ca-ca-nv-hn"
+     ]
+    }
+   }
+  },
+  "n_atoms": 19
+ }
+}

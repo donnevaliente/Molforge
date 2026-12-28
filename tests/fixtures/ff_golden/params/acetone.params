@@ -1,0 +1,26 @@
+# LAMMPS force-field parameters for 'acetone', written by MolForge
+# Force field: GAFF2 from gaff2.dat v2.2.30 (sha256 2244b58627a85693...)
+# Citation: Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)
+# Style conventions: bonded conventions from moltemplate force_fields/gaff2.lt (amber2lt.py, MIT); non-bonded: AMBER hard cutoff + continuum dispersion correction (Amber Reference Manual &ewald vdwmeth=1), chosen per box
+# Every line ends with its provenance: <source>:<line>. EQUIVALENT (penalty 0; accepted by default) and
+# ANALOG (penalty > 0; opt-in only) lines were filled by parmchk2 and name the source atom types and penalty.
+# Charges: Gasteiger (RDKit) PREVIEW
+# HARD WARNING: preview charges (Gasteiger); MolForge refuses property protocols with them
+
+pair_coeff 1 1 0.1078 3.397709531                          # c3 | gaff2.dat v2.2.30 (AmberTools 26):13029
+pair_coeff 2 2 0.0988 3.31521231                           # c | gaff2.dat v2.2.30 (AmberTools 26):13054
+pair_coeff 3 3 0.1463 3.048120874                          # o | gaff2.dat v2.2.30 (AmberTools 26):13024
+pair_coeff 4 4 0.0208 2.600176999                          # hc | gaff2.dat v2.2.30 (AmberTools 26):13017
+
+bond_coeff 1 234.85 1.527                                  # c-c3 | gaff2.dat v2.2.30 (AmberTools 26):469
+bond_coeff 2 590.6 1.219                                   # c-o | gaff2.dat v2.2.30 (AmberTools 26):723
+bond_coeff 3 345.25 1.0962                                 # c3-hc | gaff2.dat v2.2.30 (AmberTools 26):272
+
+angle_coeff 1 43.63 108.95                                 # c-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):5048
+angle_coeff 2 35.8 107.73                                  # hc-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):8322
+angle_coeff 3 59.15 116.68                                 # c3-c-c3 | gaff2.dat v2.2.30 (AmberTools 26):2719
+angle_coeff 4 76.45 122.9                                  # c3-c-o | gaff2.dat v2.2.30 (AmberTools 26):2807
+
+dihedral_coeff 1 2 4.03 1 0.0 3.66 2 180.0                 # hc-c3-c-o | gaff2.dat v2.2.30 (AmberTools 26):11783
+
+improper_coeff 1 10.5 -1 2                                 # c3-c3-c-o | gaff2.dat v2.2.30 (AmberTools 26):12971

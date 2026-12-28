@@ -1,0 +1,382 @@
+
+### MOLFORGE-PROBE meta
+probe_version=1
+name=mlenv-mliap
+kind=custom
+prefix=
+exe=/work/user/.conda/envs/mace_mliap/bin/lmp
+purge=1
+setup=module load cuda/13.1.0
+setup=export PATH="/work/user/.conda/envs/mace_mliap/bin:$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/\.conda/\|/anaconda\|/miniconda' | paste -sd:)"
+setup=export LD_LIBRARY_PATH="/home/packages/compilers/intel/mpi/2021.5.1/lib/release:/home/packages/compilers/intel/mpi/2021.5.1/lib:/home/packages/compilers/intel/mpi/2021.5.1/libfabric/lib:/work/user/.conda/envs/mace_mliap/lib:${LD_LIBRARY_PATH:-}"
+env=CONDA_PREFIX=/work/user/.conda/envs/mace_mliap
+env=CONDA_DEFAULT_ENV=mace_mliap
+env=FI_PROVIDER=tcp
+env=I_MPI_FABRICS=shm
+env=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+date=2026-11-25T14:05:05-06:00
+uname=Linux 4.18.0-553.34.1.el8_10.x86_64 x86_64
+host=node001
+slurm_job=954900
+
+### MOLFORGE-PROBE modules_before
+Currently Loaded Modulefiles:
+intel/2021.5.0
+intel-mpi/2021.5.1
+
+### MOLFORGE-PROBE setup
++ module purge
++ module load cuda/13.1.0
++ export PATH="/work/user/.conda/envs/mace_mliap/bin:$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/\.conda/\|/anaconda\|/miniconda' | paste -sd:)"
++ export LD_LIBRARY_PATH="/home/packages/compilers/intel/mpi/2021.5.1/lib/release:/home/packages/compilers/intel/mpi/2021.5.1/lib:/home/packages/compilers/intel/mpi/2021.5.1/libfabric/lib:/work/user/.conda/envs/mace_mliap/lib:${LD_LIBRARY_PATH:-}"
+LD_LIBRARY_PATH=/home/packages/compilers/intel/mpi/2021.5.1/lib/release:/home/packages/compilers/intel/mpi/2021.5.1/lib:/home/packages/compilers/intel/mpi/2021.5.1/libfabric/lib:/work/user/.conda/envs/mace_mliap/lib:/usr/local/packages/cuda/13.1.0/targets/x86_64-linux/lib:/usr/local/packages/cuda/13.1.0/lib64:/work/user/Programs/openmpi-4.1.6/lib:/work/user/Programs/openmpi-4.1.6/lib
+
+### MOLFORGE-PROBE modules_after
+Currently Loaded Modulefiles:
+cuda/13.1.0
+
+### MOLFORGE-PROBE exe
+path=/work/user/.conda/envs/mace_mliap/bin/lmp
+real=/ddnA/work/user/.conda/envs/mace_mliap/bin/lmp
+
+### MOLFORGE-PROBE lmp_help
+form=plain
+
+Large-scale Atomic/Molecular Massively Parallel Simulator - 30 Sep 2026 - Development
+Git info (develop / patch_30Sep2026-437-ga0e2bd6efb)
+
+Usage example: /work/user/.conda/envs/mace_mliap/bin/lmp -var t 300 -echo screen -in in.alloy
+
+List of command-line options supported by this LAMMPS executable:
+
+-echo none/screen/log/both  : echoing of input script (-e)
+-help                       : print this help message (-h)
+-in none/filename           : read input from file or stdin (default) (-i)
+-kokkos on/off ...          : turn KOKKOS mode on or off (-k)
+-log none/filename          : where to send log output (-l)
+-mdi '<mdi flags>'          : pass flags to the MolSSI Driver Interface
+-mpicolor color             : which exe in a multi-exe mpirun cmd (-m)
+-cite                       : select citation reminder style (-c)
+-nocite                     : disable citation reminder (-nc)
+-nonbuf                     : disable screen/logfile buffering (-nb)
+-package style ...          : invoke package command (-pk)
+-partition size1 size2 ...  : assign partition sizes (-p)
+-plog basename              : basename for partition logs (-pl)
+-pscreen basename           : basename for partition screens (-ps)
+-restart2data rfile dfile ... : convert restart to data file (-r2data)
+-restart2dump rfile dgroup dstyle dfile ... 
+                            : convert restart to dump file (-r2dump)
+-restart2info rfile         : print info about restart rfile (-r2info)
+-reorder topology-specs     : processor reordering (-r)
+-screen none/filename       : where to send screen output (-sc)
+-skiprun                    : skip loops in run and minimize (-sr)
+-suffix gpu/intel/kk/opt/omp: style suffix to apply (-sf)
+-var varname value          : set index style variable (-v)
+
+OS: Linux "Red Hat Enterprise Linux 8.10 (Ootpa)" 4.18.0-553.34.1.el8_10.x86_64 x86_64
+
+Compiler: GNU C++ 11.2.0 with OpenMP 4.5
+C++ standard: C++20
+Embedded fmt library version: 10.2.0
+Embedded JSON class version: 3.12.0
+
+MPI v3.1: Intel(R) MPI Library 2021.5 for Linux* OS
+
+
+Accelerator configuration:
+
+KOKKOS package API: CUDA Serial
+KOKKOS package precision: double
+KOKKOS package random numbers: device
+KOKKOS package view layout: legacy
+Kokkos library version: 5.2.1
+
+FFT information:
+
+FFT precision  = double
+FFT engine  = mpiFFT
+FFT library = KISS
+KOKKOS FFT engine  = mpiFFT
+KOKKOS FFT library = KISS
+
+Active compile time flags:
+
+-DLAMMPS_SMALLBIG
+sizeof(smallint): 32-bit
+sizeof(imageint): 32-bit
+sizeof(tagint):   32-bit
+sizeof(bigint):   64-bit
+
+Available compression formats:
+
+Extension: .gz     Command: gzip
+Extension: .bz2    Command: bzip2
+Extension: .zst    Command: zstd
+Extension: .xz     Command: xz
+Extension: .lzma   Command: xz
+Extension: .lz4    Command: lz4
+Extension: .br     Command: brotli
+
+FFmpeg executable: not found
+
+Installed packages:
+
+KOKKOS ML-IAP ML-SNAP PYTHON 
+
+Lists of individual styles included in this LAMMPS executable
+(a trailing * marks a style currently provided by a plugin)
+
+* Atom styles:
+atomic     body    charge/kk  ellipsoid/kk  hybrid/kk  sphere     tri
+atomic/kk  charge  ellipsoid  hybrid        line       sphere/kk
+
+
+* Body styles:
+(none)
+
+
+* Integrate styles:
+respa  verlet  verlet/kk
+
+
+* Minimize styles:
+cg  cg/kk  fire  fire/kk  fire/old  hftn  quickmin  quickmin/kk  sd  sd/kk
+
+
+* Pair styles:
+agni              coul/debye/kk         hybrid/overlay/omp  mliap     table
+agni/omp          coul/dsf              hybrid/scaled       mliap/kk  table/kk
+awpmd/cut         coul/dsf/kk           hybrid/scaled/kk    morse     yukawa
+born              coul/wolf             hybrid/scaled/omp   morse/kk  yukawa/kk
+born/kk           coul/wolf/kk          lj/cut              python    zbl
+buck              hybrid                lj/cut/coul/cut     rann      zbl/kk
+buck/coul/cut     hybrid/kk             lj/cut/coul/cut/kk  reax      zero
+buck/coul/cut/kk  hybrid/molecular      lj/cut/kk           reax/c    zero/coul
+buck/kk           hybrid/molecular/omp  lj/expand           snap
+coul/cut          hybrid/omp            lj/expand/kk        snap/kk
+coul/cut/kk       hybrid/overlay        meam/c              soft
+coul/debye        hybrid/overlay/kk     mesont/tpm          soft/kk
+
+
+* Bond styles:
+hybrid  hybrid/kk  zero
+
+
+* Angle styles:
+hybrid  hybrid/kk  zero
+
+
+* Dihedral styles:
+hybrid  hybrid/kk  zero
+
+
+* Improper styles:
+hybrid  hybrid/kk  zero
+
+
+* KSpace styles:
+zero
+
+
+* Fix styles:
+adapt               momentum            recenter
+addforce            momentum/kk         recenter/kk
+addforce/kk         move                restrain
+atc                 nph                 set
+ave/atom            nph/kk              setforce
+ave/chunk           nph/sphere          setforce/kk
+ave/correlate       nph/sphere/kk       spring
+ave/grid            npt                 spring/chunk
+ave/histo           npt/kk              spring/kk
+ave/histo/weight    npt/sphere          spring/self
+ave/spatial         npt/sphere/kk       spring/self/kk
+ave/spatial/sphere  nve                 store/force
+ave/time            nve/awpmd           store/force/kk
+aveforce            nve/kk              store/state
+aveforce/kk         nve/limit           temp/berendsen
+balance             nve/limit/kk        temp/berendsen/kk
+box/relax           nve/noforce         temp/rescale
+deform              nve/noforce/kk      temp/rescale/kk
+deform/kk           nve/sphere          thermal/conductivity
+deposit             nve/sphere/kk       vector
+dt/reset            nvt                 viscous
+dt/reset/kk         nvt/kk              viscous/kk
+efield              nvt/sllod           wall/harmonic
+efield/kk           nvt/sllod/kk        wall/harmonic/kk
+enforce2d           nvt/sphere          wall/harmonic/outside
+enforce2d/kk        nvt/sphere/kk       wall/harmonic/outside/kk
+evaporate           pair                wall/harmonic/returned
+external            planeforce          wall/lj1043
+external/kk         planeforce/kk       wall/lj1043/kk
+gravity             poems               wall/lj126
+gravity/kk          press/berendsen     wall/lj126/kk
+halt                press/berendsen/kk  wall/lj93
+halt/kk             press/langevin      wall/lj93/kk
+heat                press/langevin/kk   wall/morse
+heat/kk             print               wall/morse/kk
+indent              property/atom       wall/reflect
+langevin            property/atom/kk    wall/reflect/kk
+langevin/kk         python              wall/region
+lb/pc               python/invoke       wall/region/kk
+lb/rigid/pc/sphere  python/move         wall/table
+lineforce           reax/c/bonds
+lineforce/kk        reax/c/species
+
+
+* Compute styles:
+aggregate/atom          gyration             slice
+angle                   gyration/chunk       sna/atom
+angle/local             gyration/kk          sna/grid
+angmom/chunk            heat/flux            sna/grid/kk
+bond                    improper             sna/grid/local
+bond/local              improper/local       sna/grid/local/kk
+centro/atom             inertia              snad/atom
+centro/atom/kk          inertia/chunk        snap
+centroid/stress/atom    inertia/kk           snav/atom
+chunk/atom              ke                   stress/atom
+chunk/spread/atom       ke/atom              temp
+cluster/atom            ke/atom/kk           temp/chunk
+cna/atom                ke/kk                temp/com
+com                     mesont               temp/com/kk
+com/chunk               mliap                temp/deform
+com/kk                  msd                  temp/deform/kk
+coord/atom              msd/chunk            temp/kk
+coord/atom/kk           omega/chunk          temp/partial
+count/type              orientorder/atom     temp/partial/kk
+dihedral                orientorder/atom/kk  temp/profile
+dihedral/local          pair                 temp/profile/kk
+dipole                  pair/local           temp/ramp
+dipole/chunk            pe                   temp/ramp/kk
+displace/atom           pe/atom              temp/region
+erotate/sphere          pressure             temp/region/kk
+erotate/sphere/atom     property/atom        temp/sphere
+erotate/sphere/atom/kk  property/chunk       temp/sphere/kk
+erotate/sphere/kk       property/grid        torque/chunk
+fragment/atom           property/local       vacf
+gaussian/grid/local     rdf                  vacf/chunk
+gaussian/grid/local/kk  reduce               vcm/chunk
+global/atom             reduce/chunk
+group/group             reduce/region
+
+
+* Region styles:
+block     cone/kk      ellipsoid     plane     prism/kk   union
+block/kk  cylinder     ellipsoid/kk  plane/kk  sphere
+cone      cylinder/kk  intersect     prism     sphere/kk
+
+
+* Dump styles:
+atom        cfg        custom        grid      local  xyz/mpiio
+atom/mpiio  cfg/mpiio  custom/mpiio  grid/vtk  xyz
+
+
+* Command styles
+angle_write   delete_bonds      kim_query     reset_atom_ids  write_data
+balance       dihedral_write    message       reset_ids       write_dump
+box           displace_atoms    minimize      reset_mol_ids   write_molecule
+change_box    info              read_data     run             write_restart
+create_atoms  kim_init          read_dump     server
+create_bonds  kim_interactions  read_restart  set
+create_box    kim_param         replicate     velocity
+delete_atoms  kim_property      rerun         write_coeff
+
+
+
+### MOLFORGE-PROBE ldd
+	linux-vdso.so.1 (0x00007fff83574000)
+	libmpicxx.so.12 => /home/packages/compilers/intel/mpi/2021.5.1/lib/libmpicxx.so.12 (0x0000150dabe90000)
+	libmpi.so.12 => /home/packages/compilers/intel/mpi/2021.5.1/lib/release/libmpi.so.12 (0x0000150daa65b000)
+	librt.so.1 => /lib64/librt.so.1 (0x0000150daa453000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x0000150daa233000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x0000150daa02f000)
+	libgomp.so.1 => /work/user/.conda/envs/mace_mliap/lib/libgomp.so.1 (0x0000150dac271000)
+	liblammps.so.0 => /work/user/.conda/envs/mace_mliap/lib/liblammps.so.0 (0x0000150da18ce000)
+	libstdc++.so.6 => /work/user/.conda/envs/mace_mliap/lib/libstdc++.so.6 (0x0000150da1619000)
+	libm.so.6 => /lib64/libm.so.6 (0x0000150da1297000)
+	libgcc_s.so.1 => /work/user/.conda/envs/mace_mliap/lib/libgcc_s.so.1 (0x0000150dac243000)
+	libc.so.6 => /lib64/libc.so.6 (0x0000150da0ec1000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000150dac0b0000)
+	libz.so.1 => /work/user/.conda/envs/mace_mliap/lib/libz.so.1 (0x0000150dac226000)
+	libpython3.10.so.1.0 => /work/user/.conda/envs/mace_mliap/lib/libpython3.10.so.1.0 (0x0000150da0b26000)
+	libcuda.so.1 => /lib64/libcuda.so.1 (0x0000150d9acab000)
+	libcudart.so.13 => /usr/local/packages/cuda/13.1.0/targets/x86_64-linux/lib/libcudart.so.13 (0x0000150d9a9f0000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x0000150d9a7ec000)
+--- /work/user/.conda/envs/mace_mliap/lib/liblammps.so.0
+	linux-vdso.so.1 (0x00007ffc61063000)
+	libz.so.1 => /work/user/.conda/envs/mace_mliap/lib/libz.so.1 (0x00001539b91a5000)
+	libpython3.10.so.1.0 => /work/user/.conda/envs/mace_mliap/lib/libpython3.10.so.1.0 (0x00001539b0497000)
+	libmpicxx.so.12 => /home/packages/compilers/intel/mpi/2021.5.1/lib/libmpicxx.so.12 (0x00001539b0277000)
+	libmpi.so.12 => /home/packages/compilers/intel/mpi/2021.5.1/lib/release/libmpi.so.12 (0x00001539aea42000)
+	librt.so.1 => /lib64/librt.so.1 (0x00001539ae83a000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00001539ae61a000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00001539ae416000)
+	libgomp.so.1 => /work/user/.conda/envs/mace_mliap/lib/libgomp.so.1 (0x00001539b9139000)
+	libcuda.so.1 => /lib64/libcuda.so.1 (0x00001539a859b000)
+	libcudart.so.13 => /usr/local/packages/cuda/13.1.0/targets/x86_64-linux/lib/libcudart.so.13 (0x00001539a82e0000)
+	libstdc++.so.6 => /work/user/.conda/envs/mace_mliap/lib/libstdc++.so.6 (0x00001539a802b000)
+	libm.so.6 => /lib64/libm.so.6 (0x00001539a7ca9000)
+	libgcc_s.so.1 => /work/user/.conda/envs/mace_mliap/lib/libgcc_s.so.1 (0x00001539b9109000)
+	libc.so.6 => /lib64/libc.so.6 (0x00001539a78d3000)
+	/lib64/ld-linux-x86-64.so.2 (0x00001539b8f93000)
+	libutil.so.1 => /lib64/libutil.so.1 (0x00001539a76cf000)
+
+### MOLFORGE-PROBE mpi
+which_mpirun=/work/user/Programs/openmpi-4.1.6/bin/mpirun
+which_mpiexec=/work/user/Programs/openmpi-4.1.6/bin/mpiexec
+which_srun=/usr/bin/srun
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+MPICH Version:    	3.3.2
+MPICH Release date:	Tue Nov 12 21:23:16 CST 2019
+MPICH Device:    	ch3:nemesis
+MPICH configure: 	--prefix=/usr/local/packages/python/3.9.7-anaconda --disable-dependency-tracking --enable-cxx --enable-fortran --disable-wrapper-rpath
+MPICH CC: 	x86_64-conda_cos6-linux-gnu-cc -I/usr/local/packages/python/3.9.7-anaconda/include -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -I/usr/local/packages/python/3.9.7-anaconda/include -fdebug-prefix-map=/tmp/build/80754af9/mpich-mpi_1575396103289/work=/usr/local/src/conda/mpich-3.3.2 -fdebug-prefix-map=/usr/local/packages/python/3.9.7-anaconda=/usr/local/src/conda-prefix  -O2
+MPICH CXX: 	x86_64-conda_cos6-linux-gnu-c++ -I/usr/local/packages/python/3.9.7-anaconda/include -fvisibility-inlines-hidden -std=c++17 -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -I/usr/local/packages/python/3.9.7-anaconda/include -fdebug-prefix-map=/tmp/build/80754af9/mpich-mpi_1575396103289/work=/usr/local/src/conda/mpich-3.3.2 -fdebug-prefix-map=/usr/local/packages/python/3.9.7-anaconda=/usr/local/src/conda-prefix -O2
+MPICH F77: 	x86_64-conda_cos6-linux-gnu-gfortran -I/usr/local/packages/python/3.9.7-anaconda/include -fopenmp -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -I/usr/local/packages/python/3.9.7-anaconda/include -fdebug-prefix-map=/tmp/build/80754af9/mpich-mpi_1575396103289/work=/usr/local/src/conda/mpich-3.3.2 -fdebug-prefix-map=/usr/local/packages/python/3.9.7-anaconda=/usr/local/src/conda-prefix -O2
+MPICH FC: 	x86_64-conda_cos6-linux-gnu-gfortran -I/usr/local/packages/python/3.9.7-anaconda/include -fopenmp -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -I/usr/local/packages/python/3.9.7-anaconda/include -fdebug-prefix-map=/tmp/build/80754af9/mpich-mpi_1575396103289/work=/usr/local/src/conda/mpich-3.3.2 -fdebug-prefix-map=/usr/local/packages/python/3.9.7-anaconda=/usr/local/src/conda-prefix -O2
+MPICH Custom Information: 	
+mca:pmix:s2:version:"mca:2.1.0"
+mca:pmix:s2:version:"api:2.0.0"
+mca:pmix:s2:version:"component:4.1.6"
+mca:pmix:isolated:version:"mca:2.1.0"
+mca:pmix:isolated:version:"api:2.0.0"
+mca:pmix:isolated:version:"component:4.1.6"
+mca:pmix:pmix3x:version:"mca:2.1.0"
+mca:pmix:pmix3x:version:"api:2.0.0"
+mca:pmix:pmix3x:version:"component:4.1.6"
+mca:pmix:flux:version:"mca:2.1.0"
+mca:pmix:flux:version:"api:2.0.0"
+mca:pmix:flux:version:"component:4.1.6"
+mca:pmix:s1:version:"mca:2.1.0"
+mca:pmix:s1:version:"api:2.0.0"
+mca:pmix:s1:version:"component:4.1.6"
+mca:ess:slurm:version:"mca:2.1.0"
+mca:ess:slurm:version:"api:3.0.0"
+mca:ess:slurm:version:"component:4.1.6"
+mca:plm:slurm:version:"mca:2.1.0"
+mca:plm:slurm:version:"api:2.0.0"
+MPI plugin types are...
+	none
+	cray_shasta
+	pmix
+	pmi2
+specific pmix plugin versions available: pmix_v4
+
+### MOLFORGE-PROBE cuda
+NVIDIA A100-PCIE-40GB, 8.0, 590.44.01
+Cuda compilation tools, release 13.1, V13.1.80
+Build cuda_13.1.r13.1/compiler.36836380_0
+elf sm_80
+strings sm_80
+elf sm_80
+strings sm_80
+
+### MOLFORGE-PROBE python
+{"python": "3.10.22", "executable": "/work/user/.conda/envs/mace_mliap/bin/python", "torch": "2.14.1+cu130", "mace": "0.3.16", "e3nn": "0.4.4", "cuequivariance": "0.13.0", "cuequivariance_torch": "0.13.0", "cupy": "14.2.0", "numpy": "2.2.6", "lammps": "20260931", "cython": "3.3.0", "torch_cuda": "13.0", "cuda_available": true, "arch_list": ["sm_75", "sm_80", "sm_86", "sm_90", "sm_100", "sm_120"], "devices": ["NVIDIA A100-PCIE-40GB"]}
+
+### MOLFORGE-PROBE conda_export
+
+### MOLFORGE-PROBE build_record
+
+### MOLFORGE-PROBE end

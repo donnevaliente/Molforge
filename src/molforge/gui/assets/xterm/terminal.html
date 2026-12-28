@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- MolForge embedded terminal. xterm.js 5.5.0 + addon-fit 0.10.0, vendored (MIT; see LICENSE.*),
+     loaded from this folder only: no network access. Bytes travel base64-encoded over QWebChannel;
+     xterm.js decodes UTF-8 itself, so a character split across SSH reads stays intact. -->
+<link rel="stylesheet" href="xterm.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg, #ffffff); }
+  #term { position: absolute; inset: 6px 4px 4px 8px; }
+  .xterm .xterm-viewport { scrollbar-width: thin; }
+</style>
+<script src="xterm.js"></script>
+<script src="addon-fit.js"></script>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+</head>
+<body>
+<div id="term" role="application" aria-label="Terminal"></div>
+<script>
+function b64ToBytes(s) {
+  const bin = atob(s); const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+new QWebChannel(qt.webChannelTransport, function (ch) {
+  const bridge = ch.objects.bridge;
+  const opts = JSON.parse(bridge.initial_options);
+  document.body.style.setProperty('--bg', opts.theme.background);
+  const term = new Terminal(Object.assign({ cursorBlink: true, scrollback: 10000, allowProposedApi: false,
+                                            macOptionIsMeta: true, rightClickSelectsWord: true }, opts));
+  const fit = new FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.open(document.getElementById('term'));
+  try { fit.fit(); } catch (e) {}
+  window.molforgeTerm = term;                       // for tests: read the rendered buffer
+  term.onData(function (d) { bridge.input(d); });    // keyboard (a JS string; Python encodes UTF-8)
+  term.onBinary(function (d) { bridge.input_binary(d); });
+  term.onResize(function (sz) { bridge.resized(sz.cols, sz.rows); });
+  bridge.output.connect(function (s) { term.write(b64ToBytes(s)); });
+  bridge.notice.connect(function (t) { term.write('\r\n\x1b[2m' + t + '\x1b[0m\r\n'); });
+  bridge.options_changed.connect(function (js) {
+    const o = JSON.parse(js);
+    document.body.style.setProperty('--bg', o.theme.background);
+    term.options.theme = o.theme; term.options.fontFamily = o.fontFamily; term.options.fontSize = o.fontSize;
+    try { fit.fit(); } catch (e) {}
+  });
+  bridge.focus_requested.connect(function () { term.focus(); });
+  bridge.refit.connect(function () { try { fit.fit(); } catch (e) {} });
+  new ResizeObserver(function () { try { fit.fit(); } catch (e) {} }).observe(document.getElementById('term'));
+  bridge.ready(term.cols, term.rows);
+  term.focus();
+});
+</script>
+</body>
+</html>

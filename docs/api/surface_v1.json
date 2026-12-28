@@ -1,0 +1,753 @@
+{
+ "api_version": "1.0",
+ "api_status": "provisional",
+ "names": {
+  "API_LABEL": {
+   "kind": "value",
+   "type": "str"
+  },
+  "API_STATUS": {
+   "kind": "value",
+   "type": "str"
+  },
+  "API_VERSION": {
+   "kind": "value",
+   "type": "str"
+  },
+  "Backend": {
+   "kind": "class",
+   "bases": [],
+   "init": "()",
+   "members": {
+    "account_directive": "method (self, account: 'str') -> 'str'",
+    "bundle_submit": "method (self) -> 'tuple[str, str]'",
+    "cancel_command": "method (self, job_id: 'str') -> 'str'",
+    "directive": "attribute: str",
+    "label": "attribute: str",
+    "molforge_api": "attribute: str",
+    "name": "attribute: str",
+    "output_globs": "attribute: tuple",
+    "parse_status": "method (self, cmd_index: 'int', stdout: 'str') -> 'tuple[str, dict] | None'",
+    "parse_submit": "method (self, stdout: 'str') -> 'str'",
+    "qm_header": "method (self, name: 'str', res: 'Resources') -> 'list[str]'",
+    "queue_command": "method (self, user: 'str') -> 'str'",
+    "script_name": "attribute: str",
+    "status_commands": "method (self, job_id: 'str') -> 'list[str]'",
+    "submit_command": "method (self, remote_dir: 'PurePosixPath') -> 'str'",
+    "submit_exe": "attribute: str",
+    "template": "attribute: str",
+    "workdir_var": "attribute: str"
+   },
+   "promised": [
+    "account_directive",
+    "bundle_submit",
+    "cancel_command",
+    "directive",
+    "label",
+    "molforge_api",
+    "name",
+    "output_globs",
+    "parse_status",
+    "parse_submit",
+    "qm_header",
+    "queue_command",
+    "script_name",
+    "status_commands",
+    "submit_command",
+    "submit_exe",
+    "template",
+    "workdir_var"
+   ]
+  },
+  "Bonds": {
+   "kind": "class",
+   "bases": [],
+   "init": "(pairs: 'np.ndarray', types: 'np.ndarray', source: 'str' = 'none', source_step: 'int | None' = None, vectors: 'np.ndarray | None' = None, note: 'str' = '') -> None",
+   "members": {
+    "empty": "classmethod () -> 'Bonds'",
+    "nbytes": "property",
+    "note": "field",
+    "pairs": "field",
+    "source": "field",
+    "source_step": "field",
+    "types": "field",
+    "vectors": "field"
+   },
+   "promised": [
+    "empty",
+    "note",
+    "pairs",
+    "source",
+    "source_step",
+    "types",
+    "vectors"
+   ]
+  },
+  "Cancelled": {
+   "kind": "exception",
+   "bases": [
+    "Exception",
+    "BaseException"
+   ],
+   "init": "(…)",
+   "members": {},
+   "promised": []
+  },
+  "Cell": {
+   "kind": "class",
+   "bases": [],
+   "init": "(matrix: 'np.ndarray' = <factory>, origin: 'np.ndarray' = <factory>, pbc: 'tuple[bool, bool, bool]' = (True, True, True)) -> None",
+   "members": {
+    "from_lammps": "classmethod (xlo, xhi, ylo, yhi, zlo, zhi, xy=0.0, xz=0.0, yz=0.0) -> 'Cell'",
+    "is_orthogonal": "property",
+    "lammps_bounds": "method (self) -> 'dict[str, float]'",
+    "matrix": "field",
+    "minimum_image": "method (self, d: 'np.ndarray') -> 'np.ndarray'",
+    "origin": "field",
+    "orthorhombic": "classmethod (lx: 'float', ly: 'float', lz: 'float', origin=(0.0, 0.0, 0.0)) -> 'Cell'",
+    "pbc": "field",
+    "to_cartesian": "method (self, frac: 'np.ndarray') -> 'np.ndarray'",
+    "to_fractional": "method (self, pos: 'np.ndarray') -> 'np.ndarray'",
+    "volume": "property"
+   },
+   "promised": [
+    "from_lammps",
+    "is_orthogonal",
+    "lammps_bounds",
+    "matrix",
+    "minimum_image",
+    "origin",
+    "orthorhombic",
+    "pbc",
+    "to_cartesian",
+    "to_fractional",
+    "volume"
+   ]
+  },
+  "Combination": {
+   "kind": "class",
+   "bases": [],
+   "init": "(a: 'str', b: 'str', citation: 'str', cross: 'str', conditions: 'str' = '', main: 'str' = '', verify: 'Any' = None, own_mixing: 'tuple' = ()) -> None",
+   "members": {
+    "a": "field",
+    "b": "field",
+    "citation": "field",
+    "conditions": "field",
+    "covers": "method (self, x: 'str', y: 'str') -> 'bool'",
+    "cross": "field",
+    "main": "field",
+    "own_mixing": "field",
+    "verify": "field"
+   },
+   "promised": [
+    "a",
+    "b",
+    "citation",
+    "conditions",
+    "covers",
+    "cross",
+    "main",
+    "own_mixing",
+    "verify"
+   ]
+  },
+  "Context": {
+   "kind": "class",
+   "bases": [],
+   "init": "(pipeline: 'Pipeline', frame_index: 'int', modifier_index: 'int') -> None",
+   "members": {
+    "frame_index": "field",
+    "modifier_index": "field",
+    "pipeline": "field"
+   },
+   "promised": [
+    "frame_index",
+    "modifier_index",
+    "pipeline"
+   ]
+  },
+  "Conventions": {
+   "kind": "class",
+   "bases": [],
+   "init": "(units: 'str', atom_style: 'str', bond_style: 'str', angle_style: 'str', dihedral_style: 'str', improper_style: 'str', pair_style: 'str', mix: 'str', special_bonds: 'str', lj_14: 'float', coul_14: 'float', kspace_style: 'str', tail: 'str' = 'bulk', source: 'str' = '') -> None",
+   "members": {
+    "angle_style": "field",
+    "atom_style": "field",
+    "bond_style": "field",
+    "coul_14": "field",
+    "dihedral_style": "field",
+    "improper_style": "field",
+    "kspace_style": "field",
+    "lj_14": "field",
+    "mix": "field",
+    "pair_style": "field",
+    "pair_style_name": "method (self) -> 'str'",
+    "source": "field",
+    "special_bonds": "field",
+    "styles": "method (self) -> 'dict[str, str]'",
+    "tail": "field",
+    "units": "field"
+   },
+   "promised": [
+    "angle_style",
+    "atom_style",
+    "bond_style",
+    "coul_14",
+    "dihedral_style",
+    "improper_style",
+    "kspace_style",
+    "lj_14",
+    "mix",
+    "pair_style",
+    "pair_style_name",
+    "source",
+    "special_bonds",
+    "styles",
+    "tail",
+    "units"
+   ]
+  },
+  "DumpFrame": {
+   "kind": "class",
+   "bases": [],
+   "init": "(timestep: 'int', box: 'np.ndarray', tilt: 'np.ndarray', columns: 'list[str]', data: 'dict[str, np.ndarray]') -> None",
+   "members": {
+    "box": "field",
+    "cell_matrix": "method (self) -> 'np.ndarray'",
+    "columns": "field",
+    "data": "field",
+    "n_atoms": "property",
+    "positions": "method (self, unwrap: 'bool' = False) -> 'np.ndarray'",
+    "tilt": "field",
+    "timestep": "field"
+   },
+   "promised": [
+    "box",
+    "cell_matrix",
+    "columns",
+    "data",
+    "n_atoms",
+    "positions",
+    "tilt",
+    "timestep"
+   ]
+  },
+  "ForceFieldPlugin": {
+   "kind": "class",
+   "bases": [],
+   "init": "()",
+   "members": {
+    "charge_methods": "method (self) -> 'dict[str, str]'",
+    "citation": "attribute: str",
+    "combines_with": "attribute: tuple",
+    "conventions": "method (self) -> 'Conventions'",
+    "default_charge_method": "method (self) -> 'str | None'",
+    "describe": "method (self) -> 'dict[str, Any]'",
+    "family": "attribute: str",
+    "id": "attribute: str",
+    "install": "method (self, dest, accept: 'bool' = False)",
+    "licence": "attribute: str",
+    "molforge_api": "attribute: str",
+    "name": "attribute: str",
+    "record": "method (self) -> 'dict[str, str]'",
+    "requires": "method (self) -> 'dict[str, Any]'",
+    "sources": "method (self) -> 'list[Source]'",
+    "type": "method (self, system, **options)",
+    "version": "attribute: str"
+   },
+   "promised": [
+    "charge_methods",
+    "citation",
+    "combines_with",
+    "conventions",
+    "default_charge_method",
+    "describe",
+    "family",
+    "id",
+    "install",
+    "licence",
+    "molforge_api",
+    "name",
+    "record",
+    "requires",
+    "sources",
+    "type",
+    "version"
+   ]
+  },
+  "Frame": {
+   "kind": "class",
+   "bases": [],
+   "init": "(particles: 'dict[str, np.ndarray] | None' = None, bonds: 'Bonds | None' = None, cell: 'Cell | None' = None, attributes: 'dict | None' = None, tables: 'dict[str, Table] | None' = None)",
+   "members": {
+    "attributes": "attribute",
+    "bonds": "attribute",
+    "cell": "attribute",
+    "copy": "method (self) -> 'Frame'",
+    "n_atoms": "property",
+    "nbytes": "method (self, exclude: 'Frame | None' = None) -> 'int'",
+    "particles": "attribute",
+    "positions": "property",
+    "selection": "method (self) -> 'np.ndarray'",
+    "set": "method (self, name: 'str', values) -> 'None'",
+    "tables": "attribute",
+    "timestep": "property",
+    "unwrapped": "method (self) -> 'np.ndarray'"
+   },
+   "promised": [
+    "attributes",
+    "bonds",
+    "cell",
+    "copy",
+    "n_atoms",
+    "particles",
+    "positions",
+    "selection",
+    "set",
+    "timestep",
+    "unwrapped"
+   ]
+  },
+  "GROUPS": {
+   "kind": "value",
+   "type": "dict"
+  },
+  "Modifier": {
+   "kind": "class",
+   "bases": [],
+   "init": "(enabled: 'bool' = True) -> None",
+   "members": {
+    "cites": "attribute: tuple",
+    "compute": "method (self, pipeline: 'Pipeline', index: 'int', progress: 'Callable | None' = None, cancel: 'threading.Event | None' = None) -> 'dict[str, Table]'",
+    "enabled": "field",
+    "evaluate": "method (self, frame: 'Frame', ctx: 'Context') -> 'Frame'",
+    "figures": "method (self, tables: 'dict[str, Table]', stem) -> 'list'",
+    "group": "attribute: str",
+    "key": "method (self) -> 'str'",
+    "kind": "attribute: str",
+    "molforge_api": "attribute: str",
+    "settings": "method (self) -> 'dict'",
+    "title": "attribute: str"
+   },
+   "promised": [
+    "cites",
+    "compute",
+    "enabled",
+    "evaluate",
+    "group",
+    "kind",
+    "molforge_api",
+    "settings",
+    "title"
+   ]
+  },
+  "MolForgeDeprecationWarning": {
+   "kind": "exception",
+   "bases": [
+    "DeprecationWarning",
+    "Warning",
+    "Exception",
+    "BaseException"
+   ],
+   "init": "(…)",
+   "members": {},
+   "promised": []
+  },
+  "Pipeline": {
+   "kind": "class",
+   "bases": [],
+   "init": "(source: 'Source', modifiers: 'list[Modifier] | None' = None, name: 'str' = '', cache_bytes: 'int' = 1073741824, disk_cache: 'DiskCache | str | Path | bool | None' = True)",
+   "members": {
+    "all_results": "method (self, progress: 'Callable | None' = None, cancel: 'threading.Event | None' = None) -> 'dict'",
+    "cache": "attribute",
+    "cached_results": "method (self, j: 'int') -> 'dict | None'",
+    "disk": "attribute",
+    "evaluations": "attribute",
+    "frame": "method (self, i: 'int', upto: 'int | None' = None) -> 'Frame'",
+    "frames": "method (self, upto: 'int | None' = None, cancel: 'threading.Event | None' = None, every: 'int' = 1)",
+    "key": "method (self) -> 'str'",
+    "level_keys": "method (self) -> 'list[str]'",
+    "modifiers": "attribute",
+    "name": "attribute",
+    "results": "method (self, j: 'int', progress: 'Callable | None' = None, cancel: 'threading.Event | None' = None) -> 'dict'",
+    "source": "attribute",
+    "status": "attribute"
+   },
+   "promised": [
+    "frame",
+    "frames",
+    "modifiers",
+    "name",
+    "results",
+    "source"
+   ]
+  },
+  "PluginError": {
+   "kind": "exception",
+   "bases": [
+    "ValueError",
+    "Exception",
+    "BaseException"
+   ],
+   "init": "(…)",
+   "members": {},
+   "promised": []
+  },
+  "Provenance": {
+   "kind": "class",
+   "bases": [],
+   "init": "(source: 'str', line: 'int | None' = None, sha256: 'str | None' = None, citation: 'str | None' = None, analog: 'bool' = False, note: 'str | None' = None, penalty: 'float | None' = None, tier: 'str' = 'direct', charges: 'dict | None' = None) -> None",
+   "members": {
+    "analog": "field",
+    "charges": "field",
+    "citation": "field",
+    "comment": "method (self) -> 'str'",
+    "line": "field",
+    "note": "field",
+    "penalty": "field",
+    "sha256": "field",
+    "source": "field",
+    "tier": "field"
+   },
+   "promised": [
+    "analog",
+    "charges",
+    "citation",
+    "comment",
+    "line",
+    "note",
+    "penalty",
+    "sha256",
+    "source",
+    "tier"
+   ]
+  },
+  "Resources": {
+   "kind": "class",
+   "bases": [],
+   "init": "(partition: 'str' = '', nodes: 'int' = 1, ntasks: 'int' = 1, cpus_per_task: 'int' = 1, gpus: 'int' = 0, walltime_min: 'int' = 60, mem_mb: 'int | None' = None, account: 'str' = '', qos: 'str' = '', extra: 'list[str]' = <factory>, env: 'str' = '') -> None",
+   "members": {
+    "account": "field",
+    "cpus_per_task": "field",
+    "env": "field",
+    "extra": "field",
+    "gpus": "field",
+    "mem_mb": "field",
+    "nodes": "field",
+    "ntasks": "field",
+    "partition": "field",
+    "qos": "field",
+    "walltime_min": "field"
+   },
+   "promised": [
+    "account",
+    "cpus_per_task",
+    "env",
+    "extra",
+    "gpus",
+    "mem_mb",
+    "nodes",
+    "ntasks",
+    "partition",
+    "qos",
+    "walltime_min"
+   ]
+  },
+  "Schema": {
+   "kind": "value",
+   "type": "GenericAlias"
+  },
+  "Source": {
+   "kind": "class",
+   "bases": [],
+   "init": "(name: 'str', url: 'str' = '', sha256: 'str' = '', bundled: 'bool' = True, licence: 'str' = 'not stated') -> None",
+   "members": {
+    "bundled": "field",
+    "licence": "field",
+    "name": "field",
+    "sha256": "field",
+    "url": "field"
+   },
+   "promised": [
+    "bundled",
+    "licence",
+    "name",
+    "sha256",
+    "url"
+   ]
+  },
+  "Stage": {
+   "kind": "class",
+   "bases": [],
+   "init": "(id: 'str' = 's1', name: 'str' = '', params: 'dict' = <factory>, enabled: 'bool' = True) -> None",
+   "members": {
+    "body": "method (self, ctx: 'dict') -> 'list[str]'",
+    "enabled": "field",
+    "footer": "method (self, index: 'int') -> 'str'",
+    "from_block": "classmethod (index: 'int', sid: 'str', name: 'str', lines: 'list[str]', ctx: 'dict') -> 'Stage | None'",
+    "generate": "method (self, index: 'int', ctx: 'dict') -> 'list[str]'",
+    "header": "method (self, index: 'int') -> 'str'",
+    "id": "field",
+    "kind": "attribute: str",
+    "molforge_api": "attribute: str",
+    "name": "field",
+    "params": "field",
+    "schema": "attribute: dict",
+    "title": "attribute: str",
+    "var_lines": "method (self, names: 'list[str]') -> 'list[str]'"
+   },
+   "promised": [
+    "body",
+    "enabled",
+    "id",
+    "kind",
+    "molforge_api",
+    "name",
+    "params",
+    "schema",
+    "title",
+    "var_lines"
+   ]
+  },
+  "StructureReader": {
+   "kind": "class",
+   "bases": [],
+   "init": "()",
+   "members": {
+    "description": "attribute: str",
+    "extensions": "attribute: tuple",
+    "molforge_api": "attribute: str",
+    "name": "attribute: str",
+    "read": "method (self, path: 'Path') -> 'list[StructureRecord]'"
+   },
+   "promised": [
+    "description",
+    "extensions",
+    "molforge_api",
+    "name",
+    "read"
+   ]
+  },
+  "StructureRecord": {
+   "kind": "class",
+   "bases": [],
+   "init": "(elements: 'list', positions: 'np.ndarray', bonds: 'list | None' = None, charge: 'int | None' = None, multiplicity: 'int | None' = None, title: 'str' = '', cell: 'Cell | None' = None, partial_charges: 'np.ndarray | None' = None) -> None",
+   "members": {
+    "bonds": "field",
+    "cell": "field",
+    "charge": "field",
+    "elements": "field",
+    "multiplicity": "field",
+    "partial_charges": "field",
+    "positions": "field",
+    "title": "field"
+   },
+   "promised": [
+    "bonds",
+    "cell",
+    "charge",
+    "elements",
+    "multiplicity",
+    "partial_charges",
+    "positions",
+    "title"
+   ]
+  },
+  "StructureWriter": {
+   "kind": "class",
+   "bases": [],
+   "init": "()",
+   "members": {
+    "description": "attribute: str",
+    "extensions": "attribute: tuple",
+    "molforge_api": "attribute: str",
+    "name": "attribute: str",
+    "write": "method (self, system, path: 'Path') -> 'None'"
+   },
+   "promised": [
+    "description",
+    "extensions",
+    "molforge_api",
+    "name",
+    "write"
+   ]
+  },
+  "System": {
+   "kind": "class",
+   "bases": [],
+   "init": "(name: 'str' = 'system')",
+   "members": {
+    "add_atoms": "method (self, elements, positions, **columns) -> 'np.ndarray'",
+    "add_bonds": "method (self, pairs, order=None) -> 'None'",
+    "atoms": "attribute",
+    "cell": "attribute",
+    "copy": "method (self) -> 'System'",
+    "delete_atoms": "method (self, indices) -> 'None'",
+    "elements": "property",
+    "index_of_uid": "method (self, uid: 'int') -> 'int'",
+    "masses": "method (self) -> 'np.ndarray'",
+    "meta": "attribute",
+    "molecule_ids": "method (self) -> 'np.ndarray'",
+    "n_atoms": "property",
+    "n_bonds": "property",
+    "name": "attribute",
+    "neighbors": "method (self) -> 'list[list[int]]'",
+    "net_charge": "method (self) -> 'float'",
+    "perceive_topology": "method (self) -> 'None'",
+    "positions": "property",
+    "replicate_molecule": "method (self, other: 'System', positions_list: 'list[np.ndarray]', check_types: 'bool' = True) -> 'None'",
+    "set_column": "method (self, name: 'str', values) -> 'None'",
+    "set_impropers": "method (self, rows) -> 'None'",
+    "summary": "method (self) -> 'str'",
+    "symbols": "method (self) -> 'list[str]'",
+    "topology": "attribute",
+    "total_mass_amu": "method (self) -> 'float'",
+    "types": "attribute"
+   },
+   "promised": [
+    "add_atoms",
+    "add_bonds",
+    "cell",
+    "copy",
+    "delete_atoms",
+    "elements",
+    "masses",
+    "meta",
+    "molecule_ids",
+    "n_atoms",
+    "n_bonds",
+    "name",
+    "neighbors",
+    "net_charge",
+    "positions",
+    "symbols",
+    "total_mass_amu",
+    "types"
+   ]
+  },
+  "Table": {
+   "kind": "class",
+   "bases": [],
+   "init": "(name: 'str', columns: 'dict[str, np.ndarray]', units: 'dict[str, str]' = <factory>, meta: 'dict[str, object]' = <factory>) -> None",
+   "members": {
+    "columns": "field",
+    "meta": "field",
+    "name": "field",
+    "nbytes": "property",
+    "units": "field"
+   },
+   "promised": [
+    "columns",
+    "meta",
+    "name",
+    "units"
+   ]
+  },
+  "TrajectoryReader": {
+   "kind": "class",
+   "bases": [],
+   "init": "(path: 'Path', timestep_fs: 'float | None' = None)",
+   "members": {
+    "description": "attribute: str",
+    "detect": "classmethod (path: 'Path') -> 'bool'",
+    "extensions": "attribute: tuple",
+    "frame": "method (self, k: 'int')",
+    "molforge_api": "attribute: str",
+    "name": "attribute: str",
+    "path": "attribute",
+    "timestep_fs": "attribute",
+    "timesteps": "property"
+   },
+   "promised": [
+    "description",
+    "detect",
+    "extensions",
+    "frame",
+    "molforge_api",
+    "name",
+    "path",
+    "timestep_fs",
+    "timesteps"
+   ]
+  },
+  "TypeRow": {
+   "kind": "class",
+   "bases": [],
+   "init": "(label: 'str', params: 'tuple' = (), style: 'str' = '', mass: 'float | None' = None, provenance: 'Provenance | None' = None, extra: 'tuple' = ()) -> None",
+   "members": {
+    "extra": "field",
+    "label": "field",
+    "mass": "field",
+    "params": "field",
+    "provenance": "field",
+    "style": "field"
+   },
+   "promised": [
+    "extra",
+    "label",
+    "mass",
+    "params",
+    "provenance",
+    "style"
+   ]
+  },
+  "TypeTable": {
+   "kind": "class",
+   "bases": [],
+   "init": "(rows: 'Iterable[TypeRow]' = ())",
+   "members": {
+    "copy": "method (self) -> 'TypeTable'",
+    "get_or_add": "method (self, row: 'TypeRow') -> 'int'",
+    "index": "method (self, label: 'str') -> 'int'",
+    "labels": "method (self) -> 'list[str]'",
+    "rows": "attribute"
+   },
+   "promised": [
+    "copy",
+    "get_or_add",
+    "index",
+    "labels",
+    "rows"
+   ]
+  },
+  "api_compatible": {
+   "kind": "function",
+   "signature": "(declared, api: 'str | None' = None) -> 'bool'"
+  },
+  "lammps_value": {
+   "kind": "function",
+   "signature": "(ctx: 'dict | None', var: 'str', unit: 'str') -> 'str'"
+  },
+  "register": {
+   "kind": "function",
+   "signature": "(cls, origin: 'str' = 'register()', builtin: 'bool' = False) -> 'Registered'"
+  },
+  "walltime": {
+   "kind": "function",
+   "signature": "(minutes: 'int') -> 'str'"
+  }
+ },
+ "console": {
+  "project": "property",
+  "molecule": "property",
+  "box": "property",
+  "protocol": "property",
+  "pipeline": "property",
+  "undo_stack": "property",
+  "state": "property",
+  "analyze": "property",
+  "build": "method (self, smiles: 'str', name: 'str' = 'molecule')",
+  "set_molecule": "method (self, system)",
+  "edit": "method (self, label_: 'str' = 'console edit')",
+  "undo": "method (self)",
+  "redo": "method (self)",
+  "run": "method (self, fn, *args, name: 'str | None' = None, **kwargs) -> 'ConsoleTask'",
+  "wait": "method (self, task: 'ConsoleTask', timeout: 'float | None' = None)",
+  "pack": "method (self, species, density: 'float | None' = 0.7, edge: 'float | None' = None, tolerance: 'float' = 2.0, seed: 'int' = 1234, forcefield: 'str' = 'gaff2', charges: 'str' = 'resp') -> 'ConsoleTask'",
+  "open_job": "method (self, folder)",
+  "add_modifier": "method (self, name: 'str', **settings) -> 'int'",
+  "compute": "method (self, j: 'int') -> 'ConsoleTask'",
+  "results": "method (self, j: 'int') -> 'dict | None'",
+  "frame": "method (self, i: 'int' = 0)"
+ }
+}

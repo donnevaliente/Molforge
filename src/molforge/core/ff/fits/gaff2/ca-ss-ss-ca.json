@@ -1,0 +1,100 @@
+{
+ "label": "ca-ss-ss-ca",
+ "level": "B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF",
+ "angles": [
+  0.0,
+  15.0,
+  30.0,
+  45.0,
+  60.0,
+  75.0,
+  90.0,
+  105.0,
+  120.0,
+  135.0,
+  150.0,
+  165.0,
+  180.0
+ ],
+ "e_qm": [
+  5.472595490343437,
+  4.355175077868706,
+  2.7232484459872497,
+  1.2573735517805114,
+  0.26880408349364254,
+  0.0,
+  0.5948430852038877,
+  1.8441036988793795,
+  3.389504310733907,
+  4.802580483097809,
+  5.836264571104052,
+  6.409113288760774,
+  6.589283196375861
+ ],
+ "e_mm_without": [
+  3.922180999999995,
+  3.340017000000003,
+  1.8546249999999986,
+  0.6446830000000006,
+  0.03254599999999641,
+  0.0,
+  0.34363399999999444,
+  0.9041739999999976,
+  1.5949870000000033,
+  2.430573999999993,
+  3.404174999999995,
+  4.286541,
+  4.642743999999993
+ ],
+ "e_mm_fitted": [
+  5.311855350043868,
+  4.539933107222912,
+  2.582408776133291,
+  0.85902015293816,
+  -0.04643931995535722,
+  0.0,
+  0.770880420603197,
+  1.9344737628758761,
+  3.184585523316195,
+  4.3829704132404315,
+  5.499245129098567,
+  6.389792231830203,
+  6.732043917216952
+ ],
+ "terms": [
+  [
+   0.7894031384474117,
+   1,
+   180.0
+  ],
+  [
+   0.6561203533620019,
+   2,
+   0.0
+  ],
+  [
+   0.4395903548608692,
+   3,
+   0.0
+  ]
+ ],
+ "rmse": 0.2368753017510817,
+ "max_error": 0.41961006985737725,
+ "notes": [
+  "1 dihedrals of type ca-ss-ss-ca in the molecule; scanned (4, 5, 6, 7)",
+  "charge set recorded 2026-11-25 (inferred from the fitting script)",
+  "built into MolForge 2026-12-02 (user decision): Phase 3b.2 3c-lite (accepted by the user 2026-11-22), model compound 4-aminophenyl disulfide; docs/phase3c.md, docs/phase3b.md section 5"
+ ],
+ "kind": "dihedral",
+ "barriers": {
+  "qm": 6.589283196375861,
+  "mm_fitted": 6.77848323717231,
+  "mm_without_term": 4.642743999999993
+ },
+ "charges": {
+  "model": "resp",
+  "version": 1,
+  "description": "RESP HF/6-31G*, lowest-energy conformer (xtb search + HF; ORCA + AmberTools resp, local; default)",
+  "inferred": "scripts/fit_disulfide_terms.py charged each model compound with wf.parametrize(m, 'resp') (2026-11-21), before charge sets were recorded; RESP is unchanged since (v1)"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "label": "ca-ca-ca-nh",
+ "level": "B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF",
+ "angles": [
+  150.0,
+  160.0,
+  170.0,
+  180.0,
+  190.0,
+  200.0,
+  210.0
+ ],
+ "e_qm": [
+  7.659936461834568,
+  3.30570904433745,
+  0.7780918739091743,
+  0.0,
+  0.9446253123966721,
+  3.646667838771343,
+  7.661556530020264
+ ],
+ "e_mm_without": [
+  6.604479100000001,
+  2.8956651000000004,
+  0.7272600000000011,
+  0.0,
+  0.5841133999999997,
+  2.2178991000000003,
+  6.605827100000001
+ ],
+ "e_mm_fitted": [
+  7.620787455684067,
+  3.3712067119544535,
+  0.8498416283034589,
+  0.0,
+  0.7066950180170484,
+  2.69344119756005,
+  7.622135508612915
+ ],
+ "terms": [
+  [
+   2.0326161677026096,
+   2,
+   180.0
+  ]
+ ],
+ "rmse": 0.37374102718876945,
+ "max_error": 0.9532266412112929,
+ "notes": [
+  "1 impropers of type ca-ca-ca-nh in the molecule; scanned (4, 8, 3, 1)",
+  "charge set recorded 2026-11-25 (inferred from the fitting script)",
+  "built into MolForge 2026-12-02 (user decision): Phase 3b.2 3c-lite (accepted by the user 2026-11-22), model compound N,N-dimethylaniline; docs/phase3c.md, docs/phase3b.md section 5"
+ ],
+ "kind": "improper",
+ "barriers": {
+  "qm": 7.661556530020264,
+  "mm_fitted": 7.622135508612915,
+  "mm_without_term": 6.605827100000001
+ },
+ "charges": {
+  "model": "resp",
+  "version": 1,
+  "description": "RESP HF/6-31G*, lowest-energy conformer (xtb search + HF; ORCA + AmberTools resp, local; default)",
+  "inferred": "scripts/fit_disulfide_terms.py charged each model compound with wf.parametrize(m, 'resp') (2026-11-21), before charge sets were recorded; RESP is unchanged since (v1)"
+ }
+}

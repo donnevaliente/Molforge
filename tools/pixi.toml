@@ -1,0 +1,98 @@
+# Project-local conda-forge tools that have no PyPI wheel for Windows (ADR-0001).
+# Python packages live in the uv venv (.venv), NOT here.
+[workspace]
+name = "molforge-tools"
+channels = ["conda-forge"]
+# Linux and macOS (Apple Silicon) since roadmap 6.8 (user, 2026-12-21)
+platforms = ["win-64", "linux-64", "osx-arm64"]
+
+[dependencies]
+xtb = "6.7.1.*"
+
+# foyer (OPLS-AA typing, ADR-0022 step 2; user, 2026-11-24): its own environment, run by MolForge as a separate
+# process. foyer 1.3 needs gmso and OpenMM, which are conda-forge only; nothing from it is imported into .venv.
+[feature.foyer.dependencies]
+python = "3.12.*"
+foyer = "1.3.0.*"
+
+# MACE (ADR-0022 step 5; user, 2026-11-24: local ASE route now): torch with CUDA and mace-torch (MIT) in their own
+# environment, run by MolForge as a separate process; nothing from it is imported into .venv
+[feature.mace.dependencies]
+python = "3.12.*"
+
+[feature.mace.pypi-dependencies]
+mace-torch = "==0.3.17"
+
+# torch with CUDA 12.6 on Windows and Linux; on macOS PyPI's build (CPU and Apple's MPS)
+[feature.mace.target.win-64.pypi-dependencies]
+torch = { version = "==2.7.1", index = "https://download.pytorch.org/whl/cu126" }
+
+[feature.mace.target.linux-64.pypi-dependencies]
+torch = { version = "==2.7.1", index = "https://download.pytorch.org/whl/cu126" }
+
+[feature.mace.target.osx-arm64.pypi-dependencies]
+torch = "==2.7.1"
+
+# Open Babel (GPL-2.0, ADR-0016; Phase 5.5): its own environment, so the installed MolForge carries no Open Babel.
+# MolForge runs workers/ob_worker.py in this Python as a separate process.
+[feature.openbabel.dependencies]
+python = "3.12.*"
+openbabel = "3.1.1.*"
+
+# fairchem (UMA; ADR-0050 step A2, 2026-12-18): torch with CUDA and fairchem-core (MIT) in their own environment,
+# run by MolForge as a separate process for local ASE runs; the versions of the cluster's fairchem route
+# (core/remote/buildenv.FAIRCHEM). fairchem-lammps (GPL-2.0) too, only to run its lmp_fc as a separate program
+# against this PC's LAMMPS in the A3 tests (ADR-0050); MolForge never imports it.
+[feature.fairchem]
+platforms = ["win-64", "linux-64"]
+
+[feature.fairchem.dependencies]
+python = "3.12.*"
+
+[feature.fairchem.pypi-dependencies]
+torch = { version = "==2.13.0", index = "https://download.pytorch.org/whl/cu130" }
+fairchem-core = "==2.27.0"
+fairchem-lammps = "==0.4.0"
+
+# AmberTools (Linux, macOS; roadmap 6.8): conda-forge's AmberTools 26.0, the version of the Windows pack. Its programs
+# run as separate processes; nothing is imported into MolForge.
+[feature.ambertools]
+platforms = ["linux-64", "osx-arm64"]
+
+[feature.ambertools.dependencies]
+ambertools = "26.0.*"
+
+# LAMMPS (Linux, macOS; user, 2026-12-21: conda-forge now, a build with REACTION later): the serial CPU build of
+# 29Aug2024, the version MolForge is tested with. conda-forge builds it without REACTION, so fix bond/react (curing,
+# welding, bond exchange) needs a LAMMPS of the user's own. Run as a separate program (GPL-2.0).
+[feature.lammps]
+platforms = ["linux-64", "osx-arm64"]
+
+[feature.lammps.dependencies]
+lammps = { version = "2024.08.29.*", build = "cpu_*nompi*" }
+
+# Building LAMMPS on this computer (Linux, macOS; Tools Setup › LAMMPS built here; user 2026-12-21: conda-forge's
+# LAMMPS now, a build with REACTION later): conda-forge's compilers, whose activation puts the environment's lib on the
+# binary's rpath, CMake 3 (CMake 4 refuses projects that ask for compatibility below 3.5), FFTW for PPPM and zlib
+[feature.lammps-build]
+platforms = ["linux-64", "osx-arm64"]
+
+[feature.lammps-build.dependencies]
+c-compiler = "*"
+cxx-compiler = "*"
+cmake = ">=3.24,<4"
+make = "*"
+fftw = "3.3.*"
+zlib = "*"
+
+[feature.lammps-build.target.osx-arm64.dependencies]
+llvm-openmp = "*"
+
+[environments]
+foyer = ["foyer"]
+mace = ["mace"]
+openbabel = ["openbabel"]
+fairchem = ["fairchem"]
+ambertools = { features = ["ambertools"], no-default-feature = true }
+lammps = { features = ["lammps"], no-default-feature = true }
+lammps-build = { features = ["lammps-build"], no-default-feature = true }

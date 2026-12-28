@@ -1,0 +1,581 @@
+LAMMPS (30 Sep 2026 - Development - a0e2bd6)
+units           real
+atom_style      full
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  fourier
+improper_style  cvff
+pair_style      lj/cut/coul/long 10.0
+pair_modify     mix arithmetic tail yes
+special_bonds   amber
+kspace_style    pppm 1.0e-4
+read_data       data.in extra/bond/per/atom 4 extra/angle/per/atom 20 extra/dihedral/per/atom 50 extra/improper/per/atom 6 extra/special/per/atom 40
+Reading data file ...
+  orthogonal box = (0 0 0) to (19.759393 19.759393 19.759393)
+  1 by 1 by 1 MPI processor grid
+  reading atom labelmap ...
+  reading bond labelmap ...
+  reading angle labelmap ...
+  reading dihedral labelmap ...
+  reading atoms ...
+  760 atoms
+  scanning bonds ...
+  7 = max bonds/atom
+  scanning angles ...
+  26 = max angles/atom
+  scanning dihedrals ...
+  67 = max dihedrals/atom
+  orthogonal box = (0 0 0) to (19.759393 19.759393 19.759393)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  770 bonds
+  reading angles ...
+  1460 angles
+  reading dihedrals ...
+  1830 dihedrals
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0.5     
+  special bond factors coul:  0        0        0.8333333333333334
+     4 = max # of 1-2 neighbors
+     7 = max # of 1-3 neighbors
+    15 = max # of 1-4 neighbors
+    56 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.030 seconds
+include         ff.params
+# LAMMPS force-field parameters for 'mixture', written by MolForge
+# Force field: GAFF2 from gaff2.dat v2.2.30 (sha256 2244b58627a85693...)
+# Citation: Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)
+# Style conventions: bonded conventions from moltemplate force_fields/gaff2.lt (amber2lt.py, MIT); non-bonded: AMBER hard cutoff + continuum dispersion correction (Amber Reference Manual &ewald vdwmeth=1), chosen per box
+# Every line ends with its provenance: <source>:<line>. EQUIVALENT (penalty 0; accepted by default) and
+# ANALOG (penalty > 0; opt-in only) lines were filled by parmchk2 and name the source atom types and penalty.
+# NOTE: 5 EQUIVALENT-type parameter type(s) below (penalty 0; accepted by default).
+# WARNING: 8 ANALOG parameter type(s) below (penalty > 0; user opted in).
+# WARNING: 8 of them have penalty > 50: a QM torsion refit is recommended.
+# Charges: Gasteiger (RDKit) PREVIEW
+# HARD WARNING: preview charges (Gasteiger); MolForge refuses property protocols with them
+
+pair_coeff 1 1 0.1078 3.397709531                          # c3 | gaff2.dat v2.2.30 (AmberTools 26):13029
+pair_coeff 2 2 0.0323 3.650190228                          # n8 | gaff2.dat v2.2.30 (AmberTools 26):13075
+pair_coeff 3 3 0.0208 2.600176999                          # hc | gaff2.dat v2.2.30 (AmberTools 26):13017
+pair_coeff 4 4 0.0208 2.421997255                          # h1 | gaff2.dat v2.2.30 (AmberTools 26):13044
+pair_coeff 5 5 0.01 1.106496208                            # hn | gaff2.dat v2.2.30 (AmberTools 26):13020
+pair_coeff 6 6 0.0726 3.156097799                          # os | gaff2.dat v2.2.30 (AmberTools 26):13025
+pair_coeff 7 7 0.1078 3.397709531                          # cx | gaff2.dat v2.2.30 (AmberTools 26):13050
+pair_coeff 8 8 0.0726 3.156097799                          # op | gaff2.dat v2.2.30 (AmberTools 26):13026
+pair_coeff 9 9 0.0522 3.507646433                          # n7 | gaff2.dat v2.2.30 (AmberTools 26):13074
+pair_coeff 10 10 0.093 3.242871334                         # oh | gaff2.dat v2.2.30 (AmberTools 26):13028
+pair_coeff 11 11 0.0047 0.537924646                        # ho | gaff2.dat v2.2.30 (AmberTools 26):13021
+pair_coeff 12 12 0.0858 3.365102638                        # n3 | gaff2.dat v2.2.30 (AmberTools 26):13039
+
+bond_coeff 1 228.89 1.5354                                 # c3-c3 | gaff2.dat v2.2.30 (AmberTools 26):254
+bond_coeff 2 253.81 1.4651                                 # c3-n8 | gaff2.dat v2.2.30 (AmberTools 26):281
+bond_coeff 3 345.25 1.0962                                 # c3-hc | gaff2.dat v2.2.30 (AmberTools 26):272
+bond_coeff 4 344.22 1.0969                                 # c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):269
+bond_coeff 5 460.68 1.0192                                 # hn-n8 | gaff2.dat v2.2.30 (AmberTools 26):920
+bond_coeff 6 282.27 1.4273                                 # c3-os | gaff2.dat v2.2.30 (AmberTools 26):299
+bond_coeff 7 241.88 1.5174                                 # c3-cx | gaff2.dat v2.2.30 (AmberTools 26):266
+bond_coeff 8 248.86 1.5082                                 # cx-cx | gaff2.dat v2.2.30 (AmberTools 26):801
+bond_coeff 9 273.64 1.4368                                 # cx-op | gaff2.dat v2.2.30 (AmberTools 26):829
+bond_coeff 10 356.36 1.0888                                # cx-h1 | gaff2.dat v2.2.30 (AmberTools 26):804
+bond_coeff 11 255.52 1.463                                 # c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):280
+bond_coeff 12 285.15 1.4242                                # c3-oh | gaff2.dat v2.2.30 (AmberTools 26):298
+bond_coeff 13 460.05 1.0195                                # hn-n7 | gaff2.dat v2.2.30 (AmberTools 26):919
+bond_coeff 14 535.51 0.9725                                # ho-oh | gaff2.dat v2.2.30 (AmberTools 26):937
+bond_coeff 15 255.85 1.4626                                # c3-n3 | gaff2.dat v2.2.30 (AmberTools 26):278
+
+angle_coeff 1 43.27 109.68                                 # c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):2599
+angle_coeff 2 35.8 107.73                                  # hc-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):8322
+angle_coeff 3 59.87 112.63                                 # c3-c3-c3 | gaff2.dat v2.2.30 (AmberTools 26):2582
+angle_coeff 4 65.48 110.91                                 # c3-c3-n8 | gaff2.dat v2.2.30 (AmberTools 26):2608
+angle_coeff 5 43.28 109.59                                 # c3-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):2597
+angle_coeff 6 48.21 108.12                                 # h1-c3-n8 | gaff2.dat v2.2.30 (AmberTools 26):7893
+angle_coeff 7 35.64 108.55                                 # h1-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):7886
+angle_coeff 8 56.17 109.61                                 # c3-n8-hn | gaff2.dat v2.2.30 (AmberTools 26):3024
+angle_coeff 9 47.89 106.38                                 # hn-n8-hn | gaff2.dat v2.2.30 (AmberTools 26):8445
+angle_coeff 10 56.2 110.34                                 # h1-c3-os | gaff2.dat v2.2.30 (AmberTools 26):7906
+angle_coeff 11 88.33 113.6                                 # c3-os-c3 | gaff2.dat v2.2.30 (AmberTools 26):3162
+angle_coeff 12 78.03 107.47                                # cx-c3-os | gaff2.dat v2.2.30 (AmberTools 26):7414
+angle_coeff 13 43.74 109.62                                # cx-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):7398
+angle_coeff 14 58.69 120.76                                # c3-cx-cx | gaff2.dat v2.2.30 (AmberTools 26):2856
+angle_coeff 15 74.89 116.02                                # c3-cx-op | gaff2.dat v2.2.30 (AmberTools 26):2870
+angle_coeff 16 42.74 114.98                                # c3-cx-h1 | gaff2.dat v2.2.30 (AmberTools 26):2858
+angle_coeff 17 105.29 59.1                                 # cx-cx-op | gaff2.dat v2.2.30 (AmberTools 26):7516
+angle_coeff 18 42.3 118.69                                 # cx-cx-h1 | gaff2.dat v2.2.30 (AmberTools 26):7491
+angle_coeff 19 54.83 114.93                                # h1-cx-op | gaff2.dat v2.2.30 (AmberTools 26):7984
+angle_coeff 20 34.82 115.46                                # h1-cx-h1 | gaff2.dat v2.2.30 (AmberTools 26):7968
+angle_coeff 21 119.01 61.76                                # cx-op-cx | gaff2.dat v2.2.30 (AmberTools 26):7566
+angle_coeff 22 77.44 107.62                                # c3-c3-os | gaff2.dat v2.2.30 (AmberTools 26):2624
+angle_coeff 23 65.72 110.22                                # c3-c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):2607
+angle_coeff 24 47.79 110.29                                # h1-c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):7892
+angle_coeff 25 76.99 114.58                                # c3-n7-c3 | gaff2.dat v2.2.30 (AmberTools 26):2994
+angle_coeff 26 56.44 108.86                                # c3-n7-hn | gaff2.dat v2.2.30 (AmberTools 26):3001
+angle_coeff 27 76.79 109.66                                # c3-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):2623
+angle_coeff 28 56.29 110.38                                # h1-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):7905
+angle_coeff 29 65.13 107.39                                # c3-oh-ho | gaff2.dat v2.2.30 (AmberTools 26):3161
+angle_coeff 30 64.9 113.08                                 # c3-c3-n3 | gaff2.dat v2.2.30 (AmberTools 26):2604
+angle_coeff 31 47.84 110.09                                # h1-c3-n3 | gaff2.dat v2.2.30 (AmberTools 26):7890
+angle_coeff 32 77.75 112.42                                # c3-n3-c3 | gaff2.dat v2.2.30 (AmberTools 26):2932
+
+dihedral_coeff 1 1 0.13 3 0.0                              # c3-c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):12072
+dihedral_coeff 2 1 0.12 3 0.0                              # hc-c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):12098
+dihedral_coeff 3 1 0.52 3 0.0                              # c3-c3-c3-c3 | gaff2.dat v2.2.30 (AmberTools 26):12071
+dihedral_coeff 4 1 0.52 3 0.0                              # c3-c3-c3-n8 | gaff2.dat v2.2.30 (AmberTools 26):12076
+dihedral_coeff 5 1 0.1555555556 3 0.0                      # c3-c3-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 6 1 0.05 3 0.0                              # hc-c3-c3-n8 | gaff2.dat v2.2.30 (AmberTools 26):12101
+dihedral_coeff 7 1 0.1555555556 3 0.0                      # h1-c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 8 1 0.03 3 180.0                            # c3-c3-n8-hn | gaff2.dat v2.2.30 (AmberTools 26):12173
+dihedral_coeff 9 1 0.3 3 0.0                               # h1-c3-n8-hn | EQUIVALENT (penalty 0.0) from X -c3-n3-X via parmchk2, for h1-c3-n8-hn | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):76
+dihedral_coeff 10 1 0.337 3 0.0                            # c3-os-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):12221
+dihedral_coeff 11 1 0.3833333333 3 0.0                     # c3-os-c3-cx | gaff2.dat v2.2.30 (AmberTools 26):11333
+dihedral_coeff 12 1 0.18 3 0.0                             # cx-cx-c3-os | ANALOG (penalty 179.1) from c3-c3-c3-oh via parmchk2, for cx-cx-c3-os | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):79
+dihedral_coeff 13 3 0.5 3 0.0 0.9 2 0.0 0.18 1 0.0         # op-cx-c3-os | ANALOG (penalty 92.0) from os-c3-c3-os via parmchk2, for op-cx-c3-os | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):80
+dihedral_coeff 14 2 0.0 3 0.0 0.25 1 0.0                   # h1-cx-c3-os | ANALOG (penalty 92.0) from h1-c3-c3-os via parmchk2, for h1-cx-c3-os | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):83
+dihedral_coeff 15 1 0.13 3 0.0                             # cx-cx-c3-h1 | ANALOG (penalty 266.0) from c3-c3-c3-hc via parmchk2, for cx-cx-c3-h1 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):95
+dihedral_coeff 16 2 0.0 3 0.0 0.25 1 0.0                   # h1-c3-cx-op | ANALOG (penalty 92.0) from h1-c3-c3-os via parmchk2, for h1-c3-cx-op | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):96
+dihedral_coeff 17 1 0.12 3 0.0                             # h1-c3-cx-h1 | ANALOG (penalty 266.0) from hc-c3-c3-hc via parmchk2, for h1-c3-cx-h1 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):98
+dihedral_coeff 18 1 0.1555555556 3 0.0                     # c3-cx-cx-op | gaff2.dat v2.2.30 (AmberTools 26):11318
+dihedral_coeff 19 1 0.1555555556 3 0.0                     # c3-cx-cx-h1 | gaff2.dat v2.2.30 (AmberTools 26):11318
+dihedral_coeff 20 1 0.1555555556 3 0.0                     # h1-cx-cx-op | gaff2.dat v2.2.30 (AmberTools 26):11318
+dihedral_coeff 21 1 0.1555555556 3 0.0                     # h1-cx-cx-h1 | gaff2.dat v2.2.30 (AmberTools 26):11318
+dihedral_coeff 22 1 0.337 3 0.0                            # cx-op-cx-h1 | ANALOG (penalty 179.0) from h1-c3-os-c3 via parmchk2, for cx-op-cx-h1 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):100
+dihedral_coeff 23 3 0.75 3 0.0 0.08 2 0.0 0.88 1 180.0     # c3-cx-op-cx | ANALOG (penalty 179.0) from c3-c3-os-c3 via parmchk2, for c3-cx-op-cx | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):87
+dihedral_coeff 24 3 0.75 3 0.0 0.08 2 0.0 0.88 1 180.0     # c3-c3-os-c3 | gaff2.dat v2.2.30 (AmberTools 26):12213
+dihedral_coeff 25 3 0.5 3 0.0 0.9 2 0.0 0.18 1 0.0         # os-c3-c3-os | gaff2.dat v2.2.30 (AmberTools 26):12127
+dihedral_coeff 26 2 0.0 3 0.0 0.25 1 0.0                   # h1-c3-c3-os | gaff2.dat v2.2.30 (AmberTools 26):12096
+dihedral_coeff 27 1 0.1555555556 3 0.0                     # h1-c3-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 28 1 0.21 3 0.0                             # c3-c3-c3-n7 | EQUIVALENT (penalty 0.0) from c3-c3-c3-n3 via parmchk2, for c3-c3-c3-n7 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):110
+dihedral_coeff 29 1 0.1 3 0.0                              # hc-c3-c3-n7 | EQUIVALENT (penalty 0.0) from hc-c3-c3-n3 via parmchk2, for hc-c3-c3-n7 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):121
+dihedral_coeff 30 1 0.14 3 0.0                             # c3-c3-n7-c3 | gaff2.dat v2.2.30 (AmberTools 26):12171
+dihedral_coeff 31 1 0.217 3 0.0                            # c3-c3-n7-hn | EQUIVALENT (penalty 0.0) from c3-c3-n3-hn via parmchk2, for c3-c3-n7-hn | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):112
+dihedral_coeff 32 1 0.215 3 0.0                            # c3-n7-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):12172
+dihedral_coeff 33 1 0.3 3 0.0                              # h1-c3-n7-hn | EQUIVALENT (penalty 0.0) from X -c3-n3-X via parmchk2, for h1-c3-n7-hn | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):122
+dihedral_coeff 34 1 0.1555555556 3 0.0                     # n7-c3-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 35 1 0.1555555556 3 0.0                     # h1-c3-c3-n7 | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 36 2 0.0 3 0.0 0.25 1 0.0                   # h1-c3-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):12094
+dihedral_coeff 37 1 0.06 3 0.0                             # c3-c3-oh-ho | gaff2.dat v2.2.30 (AmberTools 26):12202
+dihedral_coeff 38 1 0.123 3 0.0                            # h1-c3-oh-ho | gaff2.dat v2.2.30 (AmberTools 26):12203
+dihedral_coeff 39 1 0.1555555556 3 0.0                     # c3-c3-c3-os | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 40 1 0.1555555556 3 0.0                     # oh-c3-c3-os | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 41 1 0.21 3 0.0                             # c3-c3-c3-n3 | gaff2.dat v2.2.30 (AmberTools 26):12074
+dihedral_coeff 42 1 0.1 3 0.0                              # hc-c3-c3-n3 | gaff2.dat v2.2.30 (AmberTools 26):12100
+dihedral_coeff 43 1 0.73 3 0.0                             # c3-c3-n3-c3 | gaff2.dat v2.2.30 (AmberTools 26):12162
+dihedral_coeff 44 1 0.225 3 0.0                            # c3-n3-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):12164
+dihedral_coeff 45 1 0.1555555556 3 0.0                     # n3-c3-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 46 1 0.1555555556 3 0.0                     # h1-c3-c3-n3 | gaff2.dat v2.2.30 (AmberTools 26):11317
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+molecule        epoxy_amine_1_pre epoxy_amine_1_pre.mol
+Read molecule template epoxy_amine_1_pre:
+epoxy-amine-1: before
+  1 molecules
+  1 fragments
+  0 bodies
+  21 atoms with max type 8
+  20 bonds with max type 10
+  35 angles with max type 21
+  39 dihedrals with max type 23
+  0 impropers with max type 0
+molecule        epoxy_amine_1_post epoxy_amine_1_post.mol
+Read molecule template epoxy_amine_1_post:
+epoxy-amine-1: after
+  1 molecules
+  0 fragments
+  0 bodies
+  21 atoms with max type 11
+  20 bonds with max type 14
+  35 angles with max type 29
+  45 dihedrals with max type 40
+  0 impropers with max type 0
+molecule        epoxy_amine_2_pre epoxy_amine_2_pre.mol
+Read molecule template epoxy_amine_2_pre:
+epoxy-amine-2: before
+  1 molecules
+  1 fragments
+  0 bodies
+  27 atoms with max type 10
+  26 bonds with max type 13
+  47 angles with max type 28
+  54 dihedrals with max type 36
+  0 impropers with max type 0
+molecule        epoxy_amine_2_post epoxy_amine_2_post.mol
+Read molecule template epoxy_amine_2_post:
+epoxy-amine-2: after
+  1 molecules
+  0 fragments
+  0 bodies
+  27 atoms with max type 12
+  26 bonds with max type 15
+  47 angles with max type 32
+  60 dihedrals with max type 46
+  0 impropers with max type 0
+thermo_style    custom step temp press pe ke etotal density
+thermo_modify   flush yes
+thermo          1000
+min_style       cg
+minimize        1e-6 1e-8 500 5000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.21567786
+  grid = 6 6 6
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.018999219
+  estimated relative force accuracy = 5.7215585e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1331 216
+Generated 66 of 66 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 4 4 4
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 42.58 | 42.58 | 42.58 Mbytes
+   Step          Temp          Press          PotEng         KinEng         TotEng        Density    
+         0   0              54097.917      2504.1504      0              2504.1504      0.99999991   
+       500   0             -1876.1363      370.65934      0              370.65934      0.99999991   
+Loop time of 3.22327 on 1 procs for 500 steps with 760 atoms
+
+99.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = max iterations
+  Energy initial, next-to-last, final = 
+      2504.15044109367    370.71938943845   370.659344413082
+  Force two-norm initial, final = 1713.2105 9.8281196
+  Force max component initial, final = 611.72432 1.9250924
+  Final line search alpha, max atom move = 0.014393251 0.027708338
+  Iterations, force evaluations = 500 998
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.842      | 2.842      | 2.842      |   0.0 | 88.17
+Bond    | 0.096488   | 0.096488   | 0.096488   |   0.0 |  2.99
+Kspace  | 0.14911    | 0.14911    | 0.14911    |   0.0 |  4.63
+Neigh   | 0.09922    | 0.09922    | 0.09922    |   0.0 |  3.08
+Comm    | 0.021597   | 0.021597   | 0.021597   |   0.0 |  0.67
+Output  | 0.0026708  | 0.0026708  | 0.0026708  |   0.0 |  0.08
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.01214    |            |       |  0.38
+
+Nlocal:            760 ave         760 max         760 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           7585 ave        7585 max        7585 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         270522 ave      270522 max      270522 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 270522
+Ave neighs/atom = 355.95
+Ave special neighs/atom = 9.5263158
+Neighbor list builds = 15
+Dangerous builds = 0
+reset_timestep  0
+velocity        all create 500.0 99 mom yes rot yes dist gaussian
+timestep        1.0
+fix             int all nvt temp 500.0 500.0 100.0
+run             500
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.21567786
+  grid = 6 6 6
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.018999219
+  estimated relative force accuracy = 5.7215585e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1331 216
+Generated 66 of 66 mixed pair_coeff terms from arithmetic mixing rule
+Per MPI rank memory allocation (min/avg/max) = 41.45 | 41.45 | 41.45 Mbytes
+   Step          Temp          Press          PotEng         KinEng         TotEng        Density    
+         0   500            4826.6923      370.65934      1131.2174      1501.8768      0.99999991   
+       500   492.74599      6876.4625      1397.9348      1114.8057      2512.7405      0.99999991   
+Loop time of 1.25662 on 1 procs for 500 steps with 760 atoms
+
+Performance: 34.378 ns/day, 0.698 hours/ns, 397.891 timesteps/s, 302.397 katom-step/s
+99.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 1.0305     | 1.0305     | 1.0305     |   0.0 | 82.01
+Bond    | 0.044568   | 0.044568   | 0.044568   |   0.0 |  3.55
+Kspace  | 0.07696    | 0.07696    | 0.07696    |   0.0 |  6.12
+Neigh   | 0.086044   | 0.086044   | 0.086044   |   0.0 |  6.85
+Comm    | 0.010698   | 0.010698   | 0.010698   |   0.0 |  0.85
+Output  | 0.001461   | 0.001461   | 0.001461   |   0.0 |  0.12
+Modify  | 0.0040341  | 0.0040341  | 0.0040341  |   0.0 |  0.32
+Other   |            | 0.002326   |            |       |  0.19
+
+Nlocal:            760 ave         760 max         760 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           7464 ave        7464 max        7464 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         270402 ave      270402 max      270402 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 270402
+Ave neighs/atom = 355.79211
+Ave special neighs/atom = 9.5263158
+Neighbor list builds = 14
+Dangerous builds = 0
+unfix           int
+reset_timestep  0
+compute         mfbond all property/local batom1 batom2 btype
+compute         mfbvec all bond/local dx dy dz
+dump            mfbonds all local 1000 bonds.cure.dump c_mfbond[1] c_mfbond[2] c_mfbond[3] c_mfbvec[1] c_mfbvec[2] c_mfbvec[3]
+dump_modify     mfbonds format line "%.0f %.0f %.0f %.2f %.2f %.2f"
+fix             rxn all bond/react stabilization yes statted 0.03 file reactions.cure.json                 react epoxy_amine_1 all 10 0.0 3.5 epoxy_amine_1_pre epoxy_amine_1_post epoxy_amine_1.map prob 1.0 106 stabilize_steps 100 custom_charges charged rescale_charges yes                 react epoxy_amine_2 all 10 0.0 3.5 epoxy_amine_2_pre epoxy_amine_2_post epoxy_amine_2.map prob 1.0 113 stabilize_steps 100 custom_charges charged rescale_charges yes
+dynamic group bond_react_MASTER_group defined
+dynamic group statted_REACT defined
+fix             int statted_REACT nvt temp 500.0 500.0 100.0
+variable        reacted equal f_rxn[1]+f_rxn[2]
+variable        conversion equal v_reacted/40
+thermo_style    custom step temp press pe density f_rxn[1] f_rxn[2] v_conversion
+WARNING: New thermo_style command, previous thermo_modify settings will be lost (src/output.cpp:1092)
+thermo_modify   flush yes
+thermo          500
+fix             stop all halt 100 v_conversion >= 0.95 error continue
+run             20000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.21567786
+  grid = 6 6 6
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.018999219
+  estimated relative force accuracy = 5.7215585e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1331 216
+Generated 66 of 66 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 4 4 4
+  2 neighbor lists, perpetual/occasional/extra = 1 1 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+  (2) fix bond/react, occasional, copy from (1)
+      attributes: half, newton on
+      pair build: copy
+      stencil: none
+      bin: none
+Per MPI rank memory allocation (min/avg/max) = 45.08 | 45.08 | 45.08 Mbytes
+   Step          Temp          Press          PotEng        Density        f_rxn[1]       f_rxn[2]     v_conversion 
+         0   492.74599      6876.4625      1397.9348      0.99999991     0              0              0            
+       500   519.65108      6968.1442      1457.4078      0.99999991     4              0              0.1          
+      1000   529.75273     -10332.423      4558.9711      0.99999991     7              0              0.175        
+      1500   518.97028      5792.3476      1524.2566      0.99999991     11             2              0.325        
+      2000   534.48687      9836.1701      1620.4973      0.99999991     13             2              0.375        
+      2500   491.28852      7709.0968      1559.7968      0.99999991     14             2              0.4          
+      3000   502.73574      5248.2235      1573.9594      0.99999991     14             2              0.4          
+      3500   505.64839      1696.0948      1520.3997      0.99999991     15             2              0.425        
+      4000   496.57516      5509.3735      1544.2066      0.99999991     15             2              0.425        
+      4500   508.67306      6055.0928      1539.6218      0.99999991     17             2              0.475        
+      5000   497.67882      3621.1082      1575.2448      0.99999991     17             2              0.475        
+      5500   545.1897       5024.9594      1616.2922      0.99999991     17             4              0.525        
+      6000   521.27047      2050.4122      1581.7251      0.99999991     17             4              0.525        
+      6500   491.58318      5641.6583      1616.6192      0.99999991     17             4              0.525        
+      7000   491.29587      1325.5868      1614.6524      0.99999991     17             4              0.525        
+      7500   501.90933      4758.528       1587.776       0.99999991     17             4              0.525        
+      8000   499.2652      -2352.3787      1654.3333      0.99999991     17             4              0.525        
+      8500   490.25822      4941.8391      1617.5446      0.99999991     17             5              0.55         
+      9000   494.66059      4394.763       1640.0634      0.99999991     17             7              0.6          
+      9500   481.3902       1719.1897      1625.244       0.99999991     17             7              0.6          
+     10000   497.22185     -521.60839      1578.5292      0.99999991     17             7              0.6          
+     10500   507.63114      89.796338      1647.3617      0.99999991     17             7              0.6          
+     11000   506.91159      1720.8195      1615.8931      0.99999991     17             7              0.6          
+     11500   507.23461      5132.673       1603.4261      0.99999991     18             7              0.625        
+     12000   496.43778      4817.0929      1585.7681      0.99999991     18             7              0.625        
+     12500   499.66549      4.9105808      1631.6366      0.99999991     19             8              0.675        
+     13000   490.8447      -1621.1363      1689.0917      0.99999991     19             8              0.675        
+     13500   501.27187      1312.9317      1654.2625      0.99999991     19             8              0.675        
+     14000   487.41245      2816.6501      1614.1478      0.99999991     19             8              0.675        
+     14500   519.73472      1333.8921      1635.7817      0.99999991     20             8              0.7          
+     15000   518.0028       3908.4004      1737.9713      0.99999991     20             9              0.725        
+     15500   481.1944      -150.66719      1663.7859      0.99999991     20             9              0.725        
+     16000   509.79691      160.20319      1676.6342      0.99999991     20             9              0.725        
+     16500   514.50741      4876.3334      1714.5165      0.99999991     20             10             0.75         
+     17000   509.11886      2354.8459      1678.7683      0.99999991     20             10             0.75         
+     17500   487.65164     -810.17553      1697.264       0.99999991     20             10             0.75         
+     18000   474.0104      -615.32212      1594.0833      0.99999991     20             10             0.75         
+     18500   520.27002      259.87603      1680.3551      0.99999991     20             10             0.75         
+     19000   527.29416      1535.5658      1662.204       0.99999991     20             10             0.75         
+     19500   496.41327      1175.1439      1671.9058      0.99999991     20             11             0.775        
+     20000   497.44205      3629.8586      1694.8039      0.99999991     20             11             0.775        
+Loop time of 57.3224 on 1 procs for 20000 steps with 760 atoms
+
+Performance: 30.145 ns/day, 0.796 hours/ns, 348.904 timesteps/s, 265.167 katom-step/s
+99.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 41.896     | 41.896     | 41.896     |   0.0 | 73.09
+Bond    | 1.9094     | 1.9094     | 1.9094     |   0.0 |  3.33
+Kspace  | 3.1561     | 3.1561     | 3.1561     |   0.0 |  5.51
+Neigh   | 6.5491     | 6.5491     | 6.5491     |   0.0 | 11.43
+Comm    | 0.51116    | 0.51116    | 0.51116    |   0.0 |  0.89
+Output  | 0.12784    | 0.12784    | 0.12784    |   0.0 |  0.22
+Modify  | 3.0609     | 3.0609     | 3.0609     |   0.0 |  5.34
+Other   |            | 0.1115     |            |       |  0.19
+
+Nlocal:            760 ave         760 max         760 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           7527 ave        7527 max        7527 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         270458 ave      270458 max      270458 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 270458
+Ave neighs/atom = 355.86579
+Ave special neighs/atom = 10.913158
+Neighbor list builds = 1037
+Dangerous builds = 0
+undump          mfbonds
+uncompute       mfbvec
+uncompute       mfbond
+unfix           stop
+unfix           int
+unfix           rxn
+thermo_style    custom step temp press pe ke etotal density
+WARNING: New thermo_style command, previous thermo_modify settings will be lost (src/output.cpp:1092)
+thermo_modify   flush yes
+min_style       cg
+minimize        1e-6 1e-8 500 5000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.21567786
+  grid = 6 6 6
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.019999306
+  estimated relative force accuracy = 6.0227317e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1331 216
+Generated 66 of 66 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 4 4 4
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1045)
+Per MPI rank memory allocation (min/avg/max) = 45.37 | 45.37 | 45.37 Mbytes
+   Step          Temp          Press          PotEng         KinEng         TotEng        Density    
+     20000   497.44205      3613.9847      1659.3966      1125.4302      2784.8268      0.99999991   
+     20469   497.44205      3571.8573      491.53443      1125.4302      1616.9647      0.99999991   
+Loop time of 3.16724 on 1 procs for 469 steps with 760 atoms
+
+99.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+      1659.39658539345    491.53443362794    491.53443362794
+  Force two-norm initial, final = 1145.1507 7.4937526
+  Force max component initial, final = 116.2725 1.39041
+  Final line search alpha, max atom move = 1.7969098e-10 2.4984413e-10
+  Iterations, force evaluations = 469 989
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.8293     | 2.8293     | 2.8293     |   0.0 | 89.33
+Bond    | 0.10114    | 0.10114    | 0.10114    |   0.0 |  3.19
+Kspace  | 0.14622    | 0.14622    | 0.14622    |   0.0 |  4.62
+Neigh   | 0.055896   | 0.055896   | 0.055896   |   0.0 |  1.76
+Comm    | 0.021044   | 0.021044   | 0.021044   |   0.0 |  0.66
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.01362    |            |       |  0.43
+
+Nlocal:            760 ave         760 max         760 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           7526 ave        7526 max        7526 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         270612 ave      270612 max      270612 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 270612
+Ave neighs/atom = 356.06842
+Ave special neighs/atom = 10.913158
+Neighbor list builds = 9
+Dangerous builds = 0
+fix             int all nvt temp 500.0 500.0 100.0
+run             200
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.21567786
+  grid = 6 6 6
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.019999306
+  estimated relative force accuracy = 6.0227317e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1331 216
+Generated 66 of 66 mixed pair_coeff terms from arithmetic mixing rule
+WARNING: Inconsistent image flags
+For more information see https://docs.lammps.org/err0027 (src/domain.cpp:1045)
+Per MPI rank memory allocation (min/avg/max) = 44.24 | 44.24 | 44.24 Mbytes
+   Step          Temp          Press          PotEng         KinEng         TotEng        Density    
+     20469   497.44205      3571.8573      491.53443      1125.4302      1616.9647      0.99999991   
+     20500   209.64526      5287.694       1183.8248      474.30873      1658.1335      0.99999991   
+     20669   312.56227      1649.7143      1229.9251      707.15177      1937.0769      0.99999991   
+Loop time of 0.53456 on 1 procs for 200 steps with 760 atoms
+
+Performance: 32.326 ns/day, 0.742 hours/ns, 374.139 timesteps/s, 284.346 katom-step/s
+99.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.42197    | 0.42197    | 0.42197    |   0.0 | 78.94
+Bond    | 0.019359   | 0.019359   | 0.019359   |   0.0 |  3.62
+Kspace  | 0.0325     | 0.0325     | 0.0325     |   0.0 |  6.08
+Neigh   | 0.049459   | 0.049459   | 0.049459   |   0.0 |  9.25
+Comm    | 0.0050061  | 0.0050061  | 0.0050061  |   0.0 |  0.94
+Output  | 0.0030201  | 0.0030201  | 0.0030201  |   0.0 |  0.56
+Modify  | 0.0021635  | 0.0021635  | 0.0021635  |   0.0 |  0.40
+Other   |            | 0.001082   |            |       |  0.20
+
+Nlocal:            760 ave         760 max         760 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           7541 ave        7541 max        7541 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         270420 ave      270420 max      270420 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 270420
+Ave neighs/atom = 355.81579
+Ave special neighs/atom = 10.913158
+Neighbor list builds = 7
+Dangerous builds = 0
+write_data      out.data nocoeff nofix
+System init for write_data ...
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb
+  G vector (1/distance) = 0.21567786
+  grid = 6 6 6
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.019999306
+  estimated relative force accuracy = 6.0227317e-05
+  using double precision KISS FFT
+  3d grid and FFT values/proc = 1331 216
+Generated 66 of 66 mixed pair_coeff terms from arithmetic mixing rule
+Total wall time: 0:01:05

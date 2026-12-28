@@ -1,0 +1,279 @@
+{
+ "method": "E_pol = (mu_liq - mu_gas)^2 / (2 alpha) (Berendsen, Grigera & Straatsma 1987); dHvap(corr) = dHvap(raw) - E_pol",
+ "qm_level": "B3LYP D3BJ def2-TZVPD TightSCF",
+ "liquids": {
+  "methanol": {
+   "mu_liq": {
+    "mean_D": 2.2839326484126583,
+    "se_D": 0.002649877152648435,
+    "per_replica_D": [
+     2.2853,
+     2.2877,
+     2.2788
+    ],
+    "molecule_sd_D": 0.11177112294679921,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 2.2439331692565516,
+   "dHvap_raw": [
+    38.19,
+    0.06
+   ],
+   "dHvap_exp": 37.83,
+   "qm": {
+    "mu_D": 1.673337664,
+    "alpha_A3": 3.2336213221320005,
+    "alpha_au": 21.82156,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 1.672,
+   "mu_gas_source": "experiment (CCCBDB): Sastry, Lees & Van der Linde, J. Mol. Spectrosc. 1981, 88, 228 (MW)",
+   "alpha": 3.21,
+   "alpha_source": "experiment (CCCBDB): Gussoni, Rui & Zerbi, J. Mol. Struct. 1998, 447, 163 (compilation)",
+   "E_pol_kJ": [
+    3.512553680926487,
+    0.030421111770004776
+   ],
+   "dHvap_corr": [
+    34.67744631907351,
+    0.06727142068756332
+   ],
+   "dev_raw_pct": 0.9516256938937336,
+   "dev_corr_pct": -8.333475233746995
+  },
+  "ethanol": {
+   "mu_liq": {
+    "mean_D": 2.204353525590472,
+    "se_D": 0.004998228288995839,
+    "per_replica_D": [
+     2.1949,
+     2.2118,
+     2.2064
+    ],
+    "molecule_sd_D": 0.21569157696484817,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 2.2816893718922775,
+   "dHvap_raw": [
+    43.66,
+    0.08
+   ],
+   "dHvap_exp": 42.46,
+   "qm": {
+    "mu_D": 1.614006818,
+    "alpha_A3": 5.123170369089,
+    "alpha_au": 34.57287,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 1.679,
+   "mu_gas_source": "experiment (CCCBDB): Kakar & Quade, J. Chem. Phys. 1980, 72, 4300 (MW); CCCBDB also lists 1.520 D (Landolt-Bornstein II/6, for CH3CHDOH)",
+   "alpha": 5.112,
+   "alpha_source": "experiment (CCCBDB): Gray & Gubbins, Theory of Molecular Fluids vol. 1, 1984 (textbook value)",
+   "E_pol_kJ": [
+    1.6256730649580904,
+    0.030933398963295996
+   ],
+   "dHvap_corr": [
+    42.0343269350419,
+    0.08577222843917745
+   ],
+   "dev_raw_pct": 2.826189354686754,
+   "dev_corr_pct": -1.0025272373012184
+  },
+  "acetone": {
+   "mu_liq": {
+    "mean_D": 3.291404216544464,
+    "se_D": 0.0028208523636248204,
+    "per_replica_D": [
+     3.2861,
+     3.2957,
+     3.2924
+    ],
+    "molecule_sd_D": 0.12438465621557825,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 3.1212304913489923,
+   "dHvap_raw": [
+    34.65,
+    0.08
+   ],
+   "dHvap_exp": 31.27,
+   "qm": {
+    "mu_D": 2.924645969,
+    "alpha_A3": 6.325760338245,
+    "alpha_au": 42.68835,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 2.88,
+   "mu_gas_source": "experiment (CCCBDB): Nelson, Lide & Maryott, NSRDS-NBS 10, 1967 (MW)",
+   "alpha": 6.27,
+   "alpha_source": "experiment (CCCBDB): Gussoni, Rui & Zerbi 1998 (compilation)",
+   "E_pol_kJ": [
+    0.8128130904003202,
+    0.011146340436173586
+   ],
+   "dHvap_corr": [
+    33.83718690959968,
+    0.08077277329099873
+   ],
+   "dev_raw_pct": 10.80908218740006,
+   "dev_corr_pct": 8.209743874639209
+  },
+  "ethyl_acetate": {
+   "mu_liq": {
+    "mean_D": 2.2445370000701543,
+    "se_D": 0.00897576807136449,
+    "per_replica_D": [
+     2.2585,
+     2.2473,
+     2.2278
+    ],
+    "molecule_sd_D": 0.1783101396751101,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 2.341120484348881,
+   "dHvap_raw": [
+    41.93,
+    0.11
+   ],
+   "dHvap_exp": 35.69,
+   "qm": {
+    "mu_D": 1.90083547,
+    "alpha_A3": 8.925148180683,
+    "alpha_au": 60.22989,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 1.78,
+   "mu_gas_source": "experiment (CCCBDB): NSRDS-NBS 10, 1967 (dielectric, T-dependence)",
+   "alpha": 8.62,
+   "alpha_source": "experiment (CCCBDB): Gussoni, Rui & Zerbi 1998 (compilation)",
+   "E_pol_kJ": [
+    0.7537964871879461,
+    0.029129660031327945
+   ],
+   "dHvap_corr": [
+    41.17620351281205,
+    0.1137916389439081
+   ],
+   "dev_raw_pct": 17.483889044550303,
+   "dev_corr_pct": 15.37182267529295
+  },
+  "dimethyl_disulfide": {
+   "mu_liq": {
+    "mean_D": 2.4214663598469053,
+    "se_D": 0.0032421292029401866,
+    "per_replica_D": [
+     2.4151,
+     2.4258,
+     2.4235
+    ],
+    "molecule_sd_D": 0.2904716139657918,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 2.343806388916546,
+   "dHvap_raw": [
+    35.81,
+    0.09
+   ],
+   "dHvap_exp": 38.2,
+   "qm": {
+    "mu_D": 2.031955427,
+    "alpha_A3": 11.098927337016,
+    "alpha_au": 74.89928,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 2.031955427,
+   "mu_gas_source": "QM B3LYP D3BJ def2-TZVPD TightSCF (no CCCBDB value)",
+   "alpha": 11.098927337016,
+   "alpha_source": "QM B3LYP D3BJ def2-TZVPD TightSCF (no CCCBDB value)",
+   "E_pol_kJ": [
+    0.41160349046124634,
+    0.006852037177508571
+   ],
+   "dHvap_corr": [
+    35.398396509538756,
+    0.09026045874845728
+   ],
+   "dev_raw_pct": -6.256544502617802,
+   "dev_corr_pct": -7.334040550945672
+  },
+  "diethylamine": {
+   "mu_liq": {
+    "mean_D": 1.5525529081403864,
+    "se_D": 0.0018820022237366698,
+    "per_replica_D": [
+     1.5546,
+     1.5542,
+     1.5488
+    ],
+    "molecule_sd_D": 0.204790491961375,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 1.0799718431338838,
+   "dHvap_raw": [
+    33.91,
+    0.12
+   ],
+   "dHvap_exp": 31.47,
+   "qm": {
+    "mu_D": 0.627326813,
+    "alpha_A3": 9.746046963272999,
+    "alpha_au": 65.76959,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 0.92,
+   "mu_gas_source": "experiment (CCCBDB): NSRDS-NBS 10, 1967 (dielectric, T-dependence)",
+   "alpha": 9.746046963272999,
+   "alpha_source": "QM B3LYP D3BJ def2-TZVPD TightSCF (no CCCBDB value)",
+   "E_pol_kJ": [
+    1.2361921082774618,
+    0.0073559579500899796
+   ],
+   "dHvap_corr": [
+    32.67380789172253,
+    0.12022524742067904
+   ],
+   "dev_raw_pct": 7.753415951700025,
+   "dev_corr_pct": 3.8252554551081457
+  },
+  "benzophenone_imine": {
+   "mu_liq": {
+    "mean_D": 2.7679331949239887,
+    "se_D": 0.003247282449417733,
+    "per_replica_D": [
+     2.7729,
+     2.7691,
+     2.7618
+    ],
+    "molecule_sd_D": 0.18541910914755277,
+    "molecules": 1500
+   },
+   "mu_resp_at_qm_minimum_D": 2.0872663035521635,
+   "dHvap_raw": [
+    80.56,
+    0.15
+   ],
+   "dHvap_exp": 75.7,
+   "qm": {
+    "mu_D": 1.735178217,
+    "alpha_A3": 24.387031702542,
+    "alpha_au": 164.57186,
+    "level": "B3LYP D3BJ def2-TZVPD TightSCF"
+   },
+   "mu_gas": 1.735178217,
+   "mu_gas_source": "QM B3LYP D3BJ def2-TZVPD TightSCF (no CCCBDB value)",
+   "alpha": 24.387031702542,
+   "alpha_source": "QM B3LYP D3BJ def2-TZVPD TightSCF (no CCCBDB value)",
+   "E_pol_kJ": [
+    1.3169109360393334,
+    0.008281503089228492
+   ],
+   "dHvap_corr": [
+    79.24308906396067,
+    0.15022843703312933
+   ],
+   "dev_raw_pct": 6.42007926023778,
+   "dev_corr_pct": 4.680434694796122
+  }
+ }
+}

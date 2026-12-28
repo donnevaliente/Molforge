@@ -1,0 +1,136 @@
+[project]
+name = "molforge"
+version = "0.5.0"
+description = "GUI molecular dynamics suite: build → simulate → submit → visualize, with every step leaving editable LAMMPS/Python files."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "MolForge contributors" }]
+dependencies = [
+  "numpy>=2",
+  "scipy>=1.14",
+  "networkx>=3.3",
+  "rdkit>=2025.3",
+  "openbabel-wheel>=3.1.1.20",      # GPL-2.0-only: used ONLY from the isolated ob_worker process (ADR-0016)
+  "ase>=3.23",
+  "MDAnalysis>=2.8",
+  "freud-analysis>=3.1",
+  "typer>=0.12",
+  "tomli-w>=1.0",
+  "matplotlib>=3.8",
+  "pillow>=10",                     # images and videos (stage 4.5); matplotlib needs it already
+  "certifi>=2024.2",                # TLS roots for downloads on a fresh Windows (MPL-2.0; core.tools.https_context)
+  "markdown-it-py>=3",               # the user manual as web pages (MIT; typer already brings it)
+  "netCDF4>=1.7",                   # LAMMPS dump netcdf (stage 4.6); MIT, its wheels bundle libnetcdf and HDF5 (BSD-style)
+  "pymatgen>=2024.6",               # crystal surfaces: terminations, polarity (ADR-0035); MIT, with spglib (BSD-3)
+  "pymbar>=4",                      # BAR/MBAR for hydration free energies (ADR-0044); MIT, with numexpr (MIT)
+]
+
+[project.optional-dependencies]
+gui = [
+  # macOS: PySide6 6.12's wheels, though tagged macOS 14, hold bindings built for macOS 26; 6.11's need 15.0, the
+  # package's floor (user, 2026-12-22)
+  "PySide6>=6.8,<6.13; sys_platform != 'darwin'",
+  "PySide6>=6.8,<6.12; sys_platform == 'darwin'",
+  "vtk>=9.4",
+  "pyvista>=0.44",
+  "pyvistaqt>=0.11",
+  "pyqtgraph>=0.13.7",
+  "PyOpenGL>=3.1",
+  "qtconsole>=5.6",
+  "ipykernel>=6.29",          # the Python console's in-process kernel (BSD-3)
+  "pywinpty>=2.0; sys_platform == 'win32'",
+]
+remote = ["asyncssh>=2.17", "paramiko>=3.4", "keyring>=25", "jinja2>=3.1"]
+# ovito (MIT PyPI wheel): cross-check tests only, never shipped (ADR-0026 §6)
+# the Windows installer (Phase 5.5): PyInstaller (GPL-2.0 with its bootloader exception: the app it builds is not
+# affected) and its hooks
+package = ["pyinstaller==6.22.3", "pyinstaller-hooks-contrib==2026.10"]
+# the API reference (roadmap 6.6): Sphinx (BSD-2) and MyST (MIT), docs only
+docs = ["sphinx>=8", "myst-parser>=4"]
+dev = ["pytest>=8", "pytest-qt>=4.4", "hypothesis>=6.100", "ruff>=0.6", "import-linter>=2.1", "ovito>=3.12",
+       "coverage[toml]>=7.10"]
+
+[project.scripts]
+molforge = "molforge.cli:main"
+
+[project.gui-scripts]
+molforge-gui = "molforge.gui.app:main"
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/molforge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "lammps: runs the real LAMMPS binary (local install)",
+  "bond_react: needs LAMMPS's REACTION package (fix bond/react); skipped when the LAMMPS lacks it",
+  "mc: needs LAMMPS's MC package (fix gcmc, fix widom); skipped when the LAMMPS lacks it",
+  "lammps_gpu: needs LAMMPS's GPU package (-sf gpu); skipped when the LAMMPS lacks it",
+  "packmol: runs the locally built Packmol",
+  "orca: runs ORCA",
+  "xtb: runs the project-local GFN2-xTB (tools/.pixi)",
+  "amber: runs the locally built AmberTools antechamber/parmchk2",
+  "ligpargen: runs the user's own LigParGen 3 install (never bundled; jorgensenresearch.com/ligpargen/download)",
+  "foyer: runs foyer in its own environment (tools/.pixi/envs/foyer; bootstrap_tools.py foyer)",
+  "pcff: needs the PCFF/COMPASS data in tools/frc (bootstrap_tools.py pcff)",
+  "msi2lmp: runs the locally built msi2lmp (bootstrap_tools.py pcff)",
+  "iff: needs INTERFACE FF 1.5 in tools/frc/iff_1_5 (plugins.get('pcff_iff').install(accept=True))",
+  "mace: needs the MACE environment (torch, mace-torch) in tools/.pixi/envs/mace (bootstrap_tools.py mace)",
+  "fairchem: needs the fairchem environment (torch, fairchem-core) in tools/.pixi/envs/fairchem (bootstrap_tools.py fairchem)",
+  "gui: needs Qt (offscreen)",
+  "slow: > 10 s",
+  "remote: talks SSH to the in-process mock cluster (tests/mock_cluster.py)",
+]
+addopts = "-ra"
+
+# python -m coverage run -m pytest; python -m coverage combine; python -m coverage report (Phase 5.6, 2026-11-28).
+# Not patch = ["subprocess"]: under it the LAMMPS capability probe could not load liblammps (WinError 127), so every
+# fix bond/react test was skipped. The worker modules MolForge starts as processes are therefore not measured.
+[tool.coverage.run]
+source = ["molforge"]
+branch = false
+concurrency = ["thread"]
+parallel = true
+data_file = ".coverage"
+
+[tool.coverage.report]
+skip_empty = true
+precision = 1
+exclude_also = ["if __name__ == .__main__.:", "raise NotImplementedError", "if TYPE_CHECKING:"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+# Explicit rule set so results do not depend on user-level ruff configs.
+select = ["E4", "E7", "E9", "F", "I", "UP", "B006", "B008", "RUF100"]
+ignore = ["E731", "E741"]
+
+[tool.importlinter]
+root_package = "molforge"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "core must not import Qt or the GUI"
+type = "forbidden"
+source_modules = ["molforge.core"]
+forbidden_modules = ["molforge.gui", "PySide6", "vtk", "pyqtgraph"]
+
+[[tool.importlinter.contracts]]
+name = "the plugin API must not import Qt or the GUI (plugins run headless too)"
+type = "forbidden"
+source_modules = ["molforge.api"]
+forbidden_modules = ["molforge.gui", "PySide6", "vtk", "pyqtgraph"]
+
+[[tool.importlinter.contracts]]
+name = "render must not import Qt or the GUI (it renders headless)"
+type = "forbidden"
+source_modules = ["molforge.render"]
+forbidden_modules = ["molforge.gui", "PySide6", "pyqtgraph"]

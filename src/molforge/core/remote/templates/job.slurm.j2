@@ -1,0 +1,41 @@
+#!/bin/bash
+# MolForge job script (SLURM). Rendered from the cluster profile '{{ profile.alias }}'.
+# Edit freely before submitting; after submission this snapshot is hash-locked (ADR-0010).
+#SBATCH --job-name={{ job_name }}
+{% if res.partition %}#SBATCH --partition={{ res.partition }}
+{% endif %}{% if res.account %}#SBATCH --account={{ res.account }}
+{% endif %}{% if res.qos %}#SBATCH --qos={{ res.qos }}
+{% endif %}#SBATCH --nodes={{ res.nodes }}
+#SBATCH --ntasks={{ res.ntasks }}
+#SBATCH --cpus-per-task={{ res.cpus_per_task }}
+{% if res.gpus %}#SBATCH --gres=gpu:{{ res.gpus }}
+{% endif %}{% if res.mem_mb %}#SBATCH --mem={{ res.mem_mb }}M
+{% endif %}#SBATCH --time={{ walltime }}
+#SBATCH --output=slurm-%j.out
+{% for line in res.extra %}{{ line }}
+{% endfor %}
+cd "${SLURM_SUBMIT_DIR:-$PWD}"
+{% if uses_module %}# A batch job is not always a login shell: make sure the `module` command exists before using it.
+if ! type module >/dev/null 2>&1; then
+    [ -r /etc/profile ] && . /etc/profile
+fi
+{% endif %}{% if module_lines %}# LAMMPS environment '{{ env_name }}'
+{% endif %}{% for m in module_lines %}{{ m }}
+{% endfor %}{% if diagnostics %}# Diagnostics that MolForge reads back (Import results / fetch): what was loaded on this node, and
+# what this LAMMPS build contains. Failures here never stop the job.
+{ date; hostname; echo "exe: $(command -v {{ exe }})"; module list 2>&1; {% if res.gpus %}nvidia-smi 2>&1; {% endif %}} > molforge_env.txt 2>&1
+if command -v timeout >/dev/null 2>&1; then timeout 120 {{ help_command }}; else {{ help_command }}; fi > molforge_lmp_help.txt 2>&1   # no timeout on macOS
+{% if conda_prefix %}conda env export -p "{{ conda_prefix }}" > molforge_conda_env.yml 2>&1 || true
+{% endif %}{% endif %}set -u                                # after module loads: module scripts may use unset variables
+export OMP_NUM_THREADS={{ res.cpus_per_task }}
+# .molforge_status says how the job ended, never just "running" (the exit marker stays the authority)
+trap 'echo 143 > .molforge_exit; echo "failed: terminated by the scheduler (wall time or cancel)" > .molforge_status; exit 143' TERM
+echo running > .molforge_status
+molforge_start=$(date +%s)
+{% for c in pre_commands %}{{ c }} || { rc=$?; echo $(( $(date +%s) - molforge_start )) > .molforge_elapsed; echo "$rc" > .molforge_exit; echo "failed: exit code $rc before LAMMPS started" > .molforge_status; exit $rc; }
+{% endfor %}{{ run_command }}
+rc=$?
+echo $(( $(date +%s) - molforge_start )) > .molforge_elapsed   # seconds: the whole job, the steps before LAMMPS too
+echo "$rc" > .molforge_exit          # exit-code marker: status survives when sacct is unavailable
+if [ "$rc" -eq 0 ]; then echo completed > .molforge_status; else echo "failed: exit code $rc" > .molforge_status; fi
+exit $rc

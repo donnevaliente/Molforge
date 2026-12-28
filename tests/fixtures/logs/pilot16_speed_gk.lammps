@@ -1,0 +1,149 @@
+molecule        disulfide_metathesis_pre disulfide_metathesis_pre.mol
+Read molecule template disulfide_metathesis_pre:
+disulfide-metathesis: before
+  1 molecules
+  1 fragments
+  32 atoms with max type 5
+  30 bonds with max type 6
+  40 angles with max type 7
+  42 dihedrals with max type 57
+  12 impropers with max type 4
+molecule        disulfide_metathesis_post disulfide_metathesis_post.mol
+Read molecule template disulfide_metathesis_post:
+disulfide-metathesis: after
+  1 molecules
+  0 fragments
+  32 atoms with max type 5
+  30 bonds with max type 6
+  40 angles with max type 7
+  42 dihedrals with max type 57
+  12 impropers with max type 4
+fix             rxn all bond/react stabilization yes statted 0.03                 react disulfide_metathesis all 10 2.5 4.12 disulfide_metathesis_pre disulfide_metathesis_post disulfide_metathesis.map prob 1.0 27183 stabilize_steps 100 custom_charges charged rescale_charges yes
+dynamic group bond_react_MASTER_group defined
+dynamic group statted_REACT defined
+
+fix             int statted_REACT nvt temp 450.0 450.0 100.0
+variable        sxy equal pxy
+variable        sxz equal pxz
+variable        syz equal pyz
+variable        n1 equal 0.5*(pxx-pyy)
+variable        n2 equal 0.5*(pyy-pzz)
+fix             gk all ave/correlate/long 5 10000 v_sxy v_sxz v_syz v_n1 v_n2 file gk_pilot.dat
+thermo_style    custom step temp press pe pxy pxz pyz f_rxn[1]
+thermo          1000
+run             50000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:342)
+  G vector (1/distance) = 0.24701841
+  grid = 15 15 15
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.01521191
+  estimated relative force accuracy = 4.5810215e-05
+  using double precision FFTW3
+  3d grid and FFT values/proc = 1690 256
+Generated 105 of 105 mixed pair_coeff terms from arithmetic mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 12
+  ghost atom cutoff = 12
+  binsize = 6, bins = 6 6 6
+  2 neighbor lists, perpetual/occasional/extra = 1 1 0
+  (1) pair lj/cut/coul/long, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+  (2) fix bond/react, occasional, copy from (1)
+      attributes: half, newton on
+      pair build: copy
+      stencil: none
+      bin: none
+WARNING: Inconsistent image flags (src/domain.cpp:1051)
+Per MPI rank memory allocation (min/avg/max) = 43.79 | 43.85 | 43.89 Mbytes
+   Step          Temp          Press          PotEng          Pxy            Pxz            Pyz          f_rxn[1]   
+     50000   454.67204      2043.5844      1237.0724      1257.8563      1436.3817      1229.2875      0            
+     51000   448.12552     -353.25259      1057.143       283.47522     -24.649077      414.96115      0            
+     52000   453.90849     -40.201951      1179.7052     -1302.6076     -875.77842      893.54242      0            
+     53000   448.38554     -740.41533      1036.6678      773.17026      192.03735      742.11619      0            
+     54000   451.226        1381.5331      1150.0052      2222.3207     -968.25754     -696.85763      3            
+     55000   457.48725      1004.3145      1362.4141     -2279.0125      57.805282      2604.592       4            
+     56000   447.94556      2104.541       1125.5185      631.40663     -1963.0361      1648.6642      4            
+     57000   452.5021      -673.94353      1205.4169      79.978244      542.93679     -573.97106      4            
+     58000   455.59912      1760.7034      1192.8562     -152.93424     -356.6564      -1104.9035      4            
+     59000   447.48683     -307.74908      1183.5228     -1196.0899      1698.1271      277.99832      4            
+     60000   444.78428      3475.4803      1195.0614     -1558.3813      961.38401      1095.6938      4            
+     61000   447.7598       2344.2407      1202.033       984.13219     -235.45602     -142.32018      4            
+     62000   453.98839      177.43423      1155.2141     -689.77242      520.97073     -489.78257      4            
+     63000   449.63724      1015.2818      1202.6958     -560.59919      283.20495     -520.67709      4            
+     64000   442.3389       370.38811      1281.4227     -1221.289      -859.45262      1405.2827      4            
+     65000   455.90697     -598.52514      1269.6814     -1067.1695     -1069.2201      1476.3837      4            
+     66000   447.58386      1358.9014      1102.2498      1677.8741      349.58291      366.95549      4            
+     67000   443.1032       1356.0522      1223.268      -284.87814     -949.62949     -768.6237       4            
+     68000   453.26358      349.92236      1199.3725     -238.29171      594.4359      -2131.0916      4            
+     69000   456.82721      1110.2773      1120.0045     -1815.8806     -143.43348     -703.6216       4            
+     70000   448.35437     -1096.8964      1232.7981      386.67072      561.86124     -591.16844      4            
+     71000   444.30067     -385.82572      1091.2356      186.57765     -304.6478       584.42996      4            
+     72000   442.73531     -1416.9262      1104.1762     -685.63886     -694.36795     -448.35086      4            
+     73000   448.23211      532.89271      1137.8777      1581.7891     -223.50873     -549.15263      4            
+     74000   458.8059      -316.19281      1294.9843     -1513.8523     -292.47649      463.07429      4            
+     75000   451.00058     -1097.1724      1130.8449      110.76632     -1216.6911      2012.4996      4            
+     76000   446.81128     -95.784484      1034.8571     -151.59469     -197.61336      402.1679       4            
+     77000   451.32711      1376.3504      1204.6109      550.15176     -2385.6997     -646.93656      4            
+     78000   446.98406     -135.03745      1093.9987      585.55663      1385.367       424.17709      4            
+     79000   447.21549     -183.1735       1122.5814      482.28648     -313.47663      1916.3506      4            
+     80000   454.20744      175.11329      1090.1595      1066.7652     -139.89861     -319.73709      4            
+     81000   451.06067      1355.7887      1212.3062     -1260.9045     -800.42922     -1572.502       4            
+     82000   449.47491     -630.25937      1181.5815      1515.7162     -674.71087      728.87518      4            
+     83000   447.08383     -1958.5926      1187.677       1386.6235     -1703.0874     -813.27419      4            
+     84000   457.96531     -479.27507      1219.4727      73.93021      -528.29167      1726.6474      4            
+     85000   444.73157     -768.74417      1159.5133     -278.70671      2489.519       282.12444      4            
+     86000   460.04817      121.09897      1254.5041     -2102.4924      493.78663     -763.78383      4            
+     87000   453.95037      13.244979      1111.1699      798.83104      739.62125     -277.51904      4            
+     88000   447.09023     -1864.0346      1288.9745     -94.409576     -1572.1166     -661.32921      4            
+     89000   439.63258      536.70183      1118.1007     -456.77032      1494.7177     -146.42163      4            
+     90000   450.29299     -1291.1634      1173.2277     -951.49937     -500.84942     -396.49065      4            
+     91000   440.1521      -695.84175      1105.3875      592.49157     -377.80847     -1471.2965      4            
+     92000   450.33063      199.23425      1109.2485      985.23394     -109.64479     -761.67389      4            
+     93000   450.34652      1232.4627      1121.1377     -3.1171633      945.15329      1088.2772      4            
+     94000   459.66307      298.05365      1134.6387      1058.3347     -73.556363     -1365.5255      4            
+     95000   454.23828      877.72537      1171.5244      1487.3378     -716.23614      1062.9786      4            
+     96000   437.44116      835.60258      1079.1828      58.379044      1409.6854     -59.5236        4            
+     97000   451.97379      144.17864      1168.5586     -411.29411      501.84781     -792.223        4            
+     98000   447.18051      1016.7844      1164.5664     -1602.2216     -1432.3021     -2554.0299      4            
+     99000   446.98314      993.92135      1308.4561     -1723.314       2506.8789     -2087.1797      4            
+    100000   443.26474      1840.865       1285.1622      1177.9708      2276.7236     -474.48137      4            
+Loop time of 129.096 on 16 procs for 50000 steps with 4032 atoms
+
+Performance: 33.464 ns/day, 0.717 hours/ns, 387.310 timesteps/s, 1.562 Matom-step/s
+99.7% CPU use with 16 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 51.738     | 60.803     | 69.598     |  62.4 | 47.10
+Bond    | 3.0731     | 3.3435     | 3.7578     |  10.4 |  2.59
+Kspace  | 11.365     | 19.938     | 29.376     | 111.4 | 15.44
+Neigh   | 6.718      | 6.7214     | 6.7251     |   0.1 |  5.21
+Comm    | 4.1246     | 4.7513     | 4.9899     |  10.5 |  3.68
+Output  | 0.0022779  | 0.0023225  | 0.0026692  |   0.2 |  0.00
+Modify  | 33.228     | 33.251     | 33.28      |   0.2 | 25.76
+Other   |            | 0.2847     |            |       |  0.22
+
+Nlocal:            252 ave         277 max         232 min
+Histogram: 1 2 3 1 3 1 2 1 1 1
+Nghost:        4995.81 ave        5043 max        4941 min
+Histogram: 1 2 1 1 3 1 2 1 2 2
+Neighs:        84431.6 ave       98357 max       71300 min
+Histogram: 1 2 0 3 3 2 2 1 1 1
+
+Total # of neighbors = 1350906
+Ave neighs/atom = 335.04613
+Ave special neighs/atom = 10.823909
+Neighbor list builds = 2448
+Dangerous builds = 0
+unfix           gk
+unfix           int
+unfix           rxn
+# ---- 3. stress-fluctuation sizes: NVT 450 K, exchange off, 200 ps
+log             fluct.lammps

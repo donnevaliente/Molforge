@@ -1,0 +1,111 @@
+# MolForge CI (ADR-0015): lint and the import contract, unit + GUI tests on three OSes, and LAMMPS validation of the
+# generated inputs on Linux. Tests that need an external tool (LAMMPS, Packmol, AmberTools, ORCA, xtb, MACE) skip
+# when it is absent; the lammps-validation job installs LAMMPS, Packmol and AmberTools from conda-forge.
+# Packages go into the runner's Python with `uv pip install --system` and commands run as `python -m ...`
+# (no `uv run`: the project has no lockfile, and `uv run` would lock and re-sync the environment first).
+name: ci
+on:
+  # a push or pull request that changes only the hand-started packaging workflows does not run the whole matrix again
+  # (Actions minutes are limited); Markdown is not left out, because tests read the manual
+  push:
+    paths-ignore: [".github/workflows/package-*.yml"]
+  pull_request:
+    paths-ignore: [".github/workflows/package-*.yml"]
+
+concurrency:                       # a newer push to the same branch cancels the older run
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      # lint needs only the linters and the package on the path (import-linter reads the source; ovito not needed)
+      - run: uv pip install --system "ruff>=0.6" "import-linter>=2.1" && uv pip install --system --no-deps -e .
+      - run: python -m ruff check src tests
+      - run: lint-imports                  # core must never import Qt / VTK / the GUI
+
+  docs:
+    # the API reference (roadmap 6.6): built from molforge.api's docstrings with warnings as errors and every type in a
+    # signature resolved (-n), so a missing docstring target or a broken directive fails here, not on a reader's screen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MOLFORGE_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      - run: uv pip install --system -e ".[docs]"
+      - run: python -m sphinx -W --keep-going -n -b html docs/api docs/api/_build
+
+  test:
+    strategy:
+      fail-fast: false                    # one OS failing does not hide the others
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      QT_QPA_PLATFORM: offscreen
+      MOLFORGE_NO_VTK: "1"
+      MOLFORGE_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      - if: runner.os == 'Linux'
+        run: >-
+          sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0
+          libfontconfig1 libdbus-1-3 libxcb-cursor0
+      - run: uv pip install --system -e ".[gui,remote,dev]"
+      - run: python -m pytest -q -m "not slow and not gui" -rfE
+      # The GUI tests in a step of their own, each test named before it runs and nothing buffered: a crash in Qt (the
+      # macOS runner segfaulted in a native thread, 2026-11-28) then says which test it was in, and the results of the
+      # step above are not lost with it.
+      - if: ${{ !cancelled() }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          PYTHONFAULTHANDLER: "1"
+        run: python -m pytest -v -m "not slow and gui" -rfE
+
+  lammps-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MOLFORGE_OFFLINE: "1"
+      QT_QPA_PLATFORM: offscreen          # some LAMMPS tests drive the GUI
+      MOLFORGE_NO_VTK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: >-
+          sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0
+          libfontconfig1 libdbus-1-3 libxcb-cursor0
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: mf
+          python-version: "3.12"
+      - shell: bash -el {0}
+        run: |
+          # Packmol pinned to MolForge's series (21.2; the app builds and bundles 21.2.3): conda-forge's 100.x, from
+          # 2026-12-02, packs boxes that fail MolForge's periodic close-contact check (11 tests)
+          conda install -y -c conda-forge lammps "packmol=21.2" ambertools
+          pip install -e ".[gui,remote,dev]"   # test modules import asyncssh and Qt at collection, even when deselected
+          # conda-forge's LAMMPS has no REACTION package (fix bond/react) and its AmberTools ships gaff2.dat 2.2.20:
+          # tests that need either skip (tests/conftest.py), and say so
+          # conda-forge names the LAMMPS binary lmp, lmp_serial or lmp_mpi depending on the build
+          export MOLFORGE_LAMMPS=$(command -v lmp || command -v lmp_serial || command -v lmp_mpi)
+          export MOLFORGE_PACKMOL=$(command -v packmol) MOLFORGE_AMBERHOME=$CONDA_PREFIX
+          echo "LAMMPS: $MOLFORGE_LAMMPS"; "$MOLFORGE_LAMMPS" -h | sed -n '/Installed packages/,/^$/p' || true
+          python -m pytest -q -m "lammps or packmol or amber" -rfE

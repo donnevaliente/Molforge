@@ -1,0 +1,24 @@
+LAMMPS licence notice (included by MolForge in every LAMMPS build kit)
+======================================================================
+
+This kit contains build scripts and environment files only. It contains no LAMMPS source code and no compiled
+LAMMPS program: build.sh downloads the LAMMPS source from its official repository when you run it, and the program
+is compiled on your own machine. MolForge itself is BSD-3-Clause and neither includes nor distributes LAMMPS. It
+writes input files and runs a LAMMPS that you installed as a separate program; it asks that installation which
+styles it has from a separate child process.
+
+LAMMPS is distributed under the GNU General Public License, version 2 (GPLv2). Its full text, copied verbatim from
+LICENSE in the LAMMPS repository at the commit this kit builds, is in LAMMPS-LICENSE.txt. If you pass on a LAMMPS
+program you built with this kit, the GPLv2's terms apply to it, including the offer of its source.
+
+The notice at the top of the LAMMPS README (verbatim, same commit):
+
+This is the LAMMPS software package.
+
+LAMMPS stands for Large-scale Atomic/Molecular Massively Parallel
+Simulator.
+
+Copyright (2003) Sandia Corporation.  Under the terms of Contract
+DE-AC04-94AL85000 with Sandia Corporation, the U.S. Government retains
+certain rights in this software.  This software is distributed under
+the GNU General Public License.

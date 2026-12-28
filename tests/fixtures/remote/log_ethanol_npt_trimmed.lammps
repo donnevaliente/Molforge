@@ -1,0 +1,413 @@
+LAMMPS (29 Aug 2024 - Update 3)
+  using 4 OpenMP thread(s) per MPI task
+Loaded 1 plugins from <HOME>\AppData\Local\LAMMPS 64-bit 29Aug2024\plugins
+package gpu 1
+package omp 4
+using multi-threaded neighbor list subroutines
+# MolForge protocol: ethanol_x150: minimise -> NVT -> NPT density
+# Edit freely: recognised stages update the GUI; anything else is kept as a raw block.
+
+#== settings ====================
+units           real
+atom_style      full
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  fourier
+improper_style  cvff
+pair_style      lj/cut/coul/long 10.0
+pair_modify     mix arithmetic tail yes
+special_bonds   amber
+kspace_style    pppm 1.0e-4
+read_data       data.ethanol
+Reading data file ...
+  orthogonal box = (0 0 0) to (25.40274 25.40274 25.40274)
+  1 by 1 by 1 MPI processor grid
+  reading atom labelmap ...
+  reading bond labelmap ...
+  reading angle labelmap ...
+  reading dihedral labelmap ...
+  reading atoms ...
+  1350 atoms
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  9 = max dihedrals/atom
+  orthogonal box = (0 0 0) to (25.40274 25.40274 25.40274)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  1200 bonds
+  reading angles ...
+  1950 angles
+  reading dihedrals ...
+  1800 dihedrals
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0.5     
+  special bond factors coul:  0        0        0.8333333333333334
+     4 = max # of 1-2 neighbors
+     4 = max # of 1-3 neighbors
+     7 = max # of 1-4 neighbors
+     8 = max # of special neighbors
+  special bonds CPU = 0.000 seconds
+  read_data CPU = 0.022 seconds
+include         ethanol.params
+# LAMMPS force-field parameters for 'ethanol_x150', written by MolForge
+# Force field: GAFF2 from gaff2.dat v2.2.30 (sha256 2244b58627a85693...)
+# Citation: Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)
+# Style conventions: bonded conventions from moltemplate force_fields/gaff2.lt (amber2lt.py, MIT); non-bonded: AMBER hard cutoff + continuum dispersion correction (Amber Reference Manual &ewald vdwmeth=1), chosen per box
+# Every line ends with its provenance: <source>:<line>. EQUIVALENT (penalty 0; accepted by default) and
+# ANALOG (penalty > 0; opt-in only) lines were filled by parmchk2 and name the source atom types and penalty.
+
+pair_coeff 1 1 0.1078 3.397709531                          # c3 | gaff2.dat v2.2.30 (AmberTools 26):13029
+pair_coeff 2 2 0.093 3.242871334                           # oh | gaff2.dat v2.2.30 (AmberTools 26):13028
+pair_coeff 3 3 0.0208 2.600176999                          # hc | gaff2.dat v2.2.30 (AmberTools 26):13017
+pair_coeff 4 4 0.0208 2.421997255                          # h1 | gaff2.dat v2.2.30 (AmberTools 26):13044
+pair_coeff 5 5 0.0047 0.537924646                          # ho | gaff2.dat v2.2.30 (AmberTools 26):13021
+
+bond_coeff 1 228.89 1.5354                                 # c3-c3 | gaff2.dat v2.2.30 (AmberTools 26):254
+bond_coeff 2 285.15 1.4242                                 # c3-oh | gaff2.dat v2.2.30 (AmberTools 26):298
+bond_coeff 3 345.25 1.0962                                 # c3-hc | gaff2.dat v2.2.30 (AmberTools 26):272
+bond_coeff 4 344.22 1.0969                                 # c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):269
+bond_coeff 5 535.51 0.9725                                 # ho-oh | gaff2.dat v2.2.30 (AmberTools 26):937
+
+angle_coeff 1 43.27 109.68                                 # c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):2599
+angle_coeff 2 35.8 107.73                                  # hc-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):8322
+angle_coeff 3 76.79 109.66                                 # c3-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):2623
+angle_coeff 4 43.28 109.59                                 # c3-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):2597
+angle_coeff 5 56.29 110.38                                 # h1-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):7905
+angle_coeff 6 35.64 108.55                                 # h1-c3-h1 | gaff2.dat v2.2.30 (AmberTools 26):7886
+angle_coeff 7 65.13 107.39                                 # c3-oh-ho | gaff2.dat v2.2.30 (AmberTools 26):3161
+
+dihedral_coeff 1 1 0.09 3 0.0                              # hc-c3-c3-oh | gaff2.dat v2.2.30 (AmberTools 26):12102
+dihedral_coeff 2 1 0.1555555556 3 0.0                      # h1-c3-c3-hc | gaff2.dat v2.2.30 (AmberTools 26):11317
+dihedral_coeff 3 1 0.06 3 0.0                              # c3-c3-oh-ho | gaff2.dat v2.2.30 (AmberTools 26):12202
+dihedral_coeff 4 1 0.123 3 0.0                             # h1-c3-oh-ho | gaff2.dat v2.2.30 (AmberTools 26):12203
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+thermo_style    custom step time temp press pe ke etotal density vol lx
+thermo_modify   flush yes
+variable T_init equal 298.15       # K
+velocity        all create ${T_init} 4928459 mom yes rot yes dist gaussian
+velocity        all create 298.15 4928459 mom yes rot yes dist gaussian
+#== end settings ====================
+
+#== stage 1: minimize "Energy minimisation" ====================
+variable s1_etol         equal 1e-06
+variable s1_ftol         equal 1e-08       # kcal/mol/A
+variable s1_maxiter      equal 5000
+variable s1_maxeval      equal 50000
+thermo          100
+min_style       cg
+minimize        ${s1_etol} ${s1_ftol} ${s1_maxiter} ${s1_maxeval}
+minimize        1e-06 ${s1_ftol} ${s1_maxiter} ${s1_maxeval}
+minimize        1e-06 1e-08 ${s1_maxiter} ${s1_maxeval}
+minimize        1e-06 1e-08 5000 ${s1_maxeval}
+minimize        1e-06 1e-08 5000 50000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:342)
+  G vector (1/distance) = 0.25603377
+  grid = 12 12 12
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.01466137
+  estimated relative force accuracy = 4.4152281e-05
+  using double precision FFTW3
+  3d grid and FFT values/proc = 4913 1728
+Generated 10 of 10 mixed pair_coeff terms from arithmetic mixing rule
+Last active /omp style is improper_style cvff/omp
+Per MPI rank memory allocation (min/avg/max) = 14.58 | 14.58 | 14.58 Mbytes
+   Step          Time           Temp          Press          PotEng         KinEng         TotEng        Density         Volume           Lx      
+         0   0              298.15         15250.184     -2885.7363      1198.8948     -1686.8416      0.69999994     16392.367      25.40274     
+       100   100            298.15         2627.4323     -5045.7584      1198.8948     -3846.8636      0.69999994     16392.367      25.40274     
+       200   200            298.15         1690.257      -5225.5153      1198.8948     -4026.6206      0.69999994     16392.367      25.40274     
+       300   300            298.15         1625.2229     -5323.2071      1198.8948     -4124.3123      0.69999994     16392.367      25.40274     
+       400   400            298.15         1330.4658     -5394.9838      1198.8948     -4196.089       0.69999994     16392.367      25.40274     
+       500   500            298.15         1500.8625     -5444.9413      1198.8948     -4246.0465      0.69999994     16392.367      25.40274     
+       600   600            298.15         1664.6873     -5478.4577      1198.8948     -4279.5629      0.69999994     16392.367      25.40274     
+       700   700            298.15         1547.8421     -5497.4079      1198.8948     -4298.5131      0.69999994     16392.367      25.40274     
+       800   800            298.15         1682.1299     -5515.066       1198.8948     -4316.1712      0.69999994     16392.367      25.40274     
+       900   900            298.15         1832.1212     -5528.4533      1198.8948     -4329.5585      0.69999994     16392.367      25.40274     
+      1000   1000           298.15         1991.171      -5537.4163      1198.8948     -4338.5216      0.69999994     16392.367      25.40274     
+      1100   1100           298.15         2167.619      -5551.3151      1198.8948     -4352.4203      0.69999994     16392.367      25.40274     
+      1200   1200           298.15         2094.6053     -5564.2793      1198.8948     -4365.3846      0.69999994     16392.367      25.40274     
+      1300   1300           298.15         1978.0133     -5573.6601      1198.8948     -4374.7653      0.69999994     16392.367      25.40274     
+      1400   1400           298.15         2033.6044     -5581.0078      1198.8948     -4382.113       0.69999994     16392.367      25.40274     
+      1500   1500           298.15         2115.2467     -5587.9136      1198.8948     -4389.0189      0.69999994     16392.367      25.40274     
+      1600   1600           298.15         2293.982      -5596.3525      1198.8948     -4397.4577      0.69999994     16392.367      25.40274     
+      1700   1700           298.15         1909.9478     -5602.7943      1198.8948     -4403.8995      0.69999994     16392.367      25.40274     
+      1800   1800           298.15         1966.8701     -5607.9414      1198.8948     -4409.0467      0.69999994     16392.367      25.40274     
+      1849   1849           298.15         1935.5719     -5609.5215      1198.8948     -4410.6267      0.69999994     16392.367      25.40274     
+Loop time of 5.10637 on 4 procs for 1849 steps with 1350 atoms
+
+41.6% CPU use with 1 MPI tasks x 4 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -2885.73634051597  -5609.51870433291  -5609.52150179311
+  Force two-norm initial, final = 1253.1466 5.0859511
+  Force max component initial, final = 266.14184 0.98823949
+  Final line search alpha, max atom move = 0.018812206 0.018590965
+  Iterations, force evaluations = 1849 3693
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.5098     | 2.5098     | 2.5098     |   0.0 | 49.15
+Bond    | 1.3391     | 1.3391     | 1.3391     |   0.0 | 26.22
+Kspace  | 0.87762    | 0.87762    | 0.87762    |   0.0 | 17.19
+Neigh   | 0.010023   | 0.010023   | 0.010023   |   0.0 |  0.20
+Comm    | 0.1272     | 0.1272     | 0.1272     |   0.0 |  2.49
+Output  | 0.001066   | 0.001066   | 0.001066   |   0.0 |  0.02
+Modify  | 0.17653    | 0.17653    | 0.17653    |   0.0 |  3.46
+Other   |            | 0.06506    |            |       |  1.27
+
+Nlocal:           1350 ave        1350 max        1350 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           8241 ave        8241 max        8241 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.3333333
+Neighbor list builds = 41
+Dangerous builds = 0
+reset_timestep  0
+#== end stage 1 ====================
+
+#== stage 2: nvt "NVT warm-up" ====================
+variable s2_timestep     equal 1.0         # fs
+variable s2_steps        equal 20000       # steps
+variable s2_T_start      equal 298.15      # K
+variable s2_T_stop       equal 298.15      # K
+variable s2_Tdamp        equal 100.0       # fs
+variable s2_thermo_every equal 500         # steps
+variable s2_dump_every   equal 0           # steps
+timestep        ${s2_timestep}
+timestep        1
+thermo          ${s2_thermo_every}
+thermo          500
+fix             s2_int all nvt temp ${s2_T_start} ${s2_T_stop} ${s2_Tdamp}
+fix             s2_int all nvt temp 298.15 ${s2_T_stop} ${s2_Tdamp}
+fix             s2_int all nvt temp 298.15 298.15 ${s2_Tdamp}
+fix             s2_int all nvt temp 298.15 298.15 100
+run             ${s2_steps}
+run             20000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:342)
+  G vector (1/distance) = 0.25603377
+  grid = 12 12 12
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.01466137
+  estimated relative force accuracy = 4.4152281e-05
+  using double precision FFTW3
+  3d grid and FFT values/proc = 4913 1728
+Generated 10 of 10 mixed pair_coeff terms from arithmetic mixing rule
+Last active /omp style is improper_style cvff/omp
+Per MPI rank memory allocation (min/avg/max) = 13.5 | 13.5 | 13.5 Mbytes
+   Step          Time           Temp          Press          PotEng         KinEng         TotEng        Density         Volume           Lx      
+         0   0              298.15         1935.572      -5609.5215      1198.8948     -4410.6267      0.69999994     16392.367      25.40274     
+       500   500            258.39994      85.638613     -4461.5325      1039.0553     -3422.4772      0.69999994     16392.367      25.40274     
+      1000   1000           303.73225     -1466.5574     -4375.7086      1221.3416     -3154.367       0.69999994     16392.367      25.40274     
+      1500   1500           315.0704      -859.55852     -4304.24        1266.9336     -3037.3064      0.69999994     16392.367      25.40274     
+      2000   2000           307.10076      446.58954     -4284.6936      1234.8868     -3049.8068      0.69999994     16392.367      25.40274     
+      2500   2500           295.03945      819.56281     -4322.1351      1186.3869     -3135.7482      0.69999994     16392.367      25.40274     
+      3000   3000           286.47371     -49.847736     -4291.6402      1151.9431     -3139.6971      0.69999994     16392.367      25.40274     
+      3500   3500           291.55985     -540.9515      -4323.8311      1172.395      -3151.4361      0.69999994     16392.367      25.40274     
+      4000   4000           306.67937     -76.66142      -4311.9637      1233.1923     -3078.7714      0.69999994     16392.367      25.40274     
+      4500   4500           301.53825      36.714902     -4351.413       1212.5193     -3138.8937      0.69999994     16392.367      25.40274     
+      5000   5000           308.90908      1519.1566     -4309.3122      1242.1582     -3067.154       0.69999994     16392.367      25.40274     
+      5500   5500           303.99768     -1484.3693     -4318.652       1222.409      -3096.2431      0.69999994     16392.367      25.40274     
+      6000   6000           296.48585     -485.96092     -4322.9836      1192.203      -3130.7806      0.69999994     16392.367      25.40274     
+      6500   6500           299.32976     -1609.5581     -4356.017       1203.6387     -3152.3783      0.69999994     16392.367      25.40274     
+      7000   7000           294.30036      446.78413     -4303.1016      1183.4149     -3119.6867      0.69999994     16392.367      25.40274     
+      7500   7500           307.2219      -242.96386     -4302.4043      1235.3739     -3067.0304      0.69999994     16392.367      25.40274     
+      8000   8000           295.84111     -179.12703     -4351.73        1189.6105     -3162.1196      0.69999994     16392.367      25.40274     
+      8500   8500           299.33251      52.58706      -4363.695       1203.6498     -3160.0452      0.69999994     16392.367      25.40274     
+      9000   9000           298.51512      581.38182     -4390.2664      1200.363      -3189.9034      0.69999994     16392.367      25.40274     
+      9500   9500           308.73763      156.17718     -4317.091       1241.4688     -3075.6221      0.69999994     16392.367      25.40274     
+     10000   10000          302.64385     -1132.8775     -4317.4404      1216.965      -3100.4754      0.69999994     16392.367      25.40274     
+     10500   10500          301.18647     -2984.8555     -4337.3919      1211.1048     -3126.2872      0.69999994     16392.367      25.40274     
+     11000   11000          298.42927     -401.99163     -4325.0956      1200.0177     -3125.0779      0.69999994     16392.367      25.40274     
+     11500   11500          296.55777      440.69578     -4386.7075      1192.4922     -3194.2152      0.69999994     16392.367      25.40274     
+     12000   12000          297.31935     -818.54342     -4370.2619      1195.5546     -3174.7073      0.69999994     16392.367      25.40274     
+     12500   12500          287.70448     -2882.4812     -4292.2398      1156.8921     -3135.3476      0.69999994     16392.367      25.40274     
+     13000   13000          302.12849      39.992087     -4379.5472      1214.8927     -3164.6545      0.69999994     16392.367      25.40274     
+     13500   13500          299.20191      314.21805     -4359.8336      1203.1246     -3156.709       0.69999994     16392.367      25.40274     
+     14000   14000          303.84411     -2319.9627     -4324.5713      1221.7914     -3102.7799      0.69999994     16392.367      25.40274     
+     14500   14500          300.36464      44.445804     -4314.8318      1207.8001     -3107.0317      0.69999994     16392.367      25.40274     
+     15000   15000          301.97946     -597.45177     -4365.1638      1214.2935     -3150.8703      0.69999994     16392.367      25.40274     
+     15500   15500          300.03431     -501.9339      -4377.0984      1206.4718     -3170.6266      0.69999994     16392.367      25.40274     
+     16000   16000          293.82071     -1671.2532     -4404.7224      1181.4862     -3223.2362      0.69999994     16392.367      25.40274     
+     16500   16500          300.32229     -1230.7502     -4377.919       1207.6298     -3170.2892      0.69999994     16392.367      25.40274     
+     17000   17000          297.81969     -298.13835     -4340.2606      1197.5665     -3142.6941      0.69999994     16392.367      25.40274     
+     17500   17500          295.95038     -1199.4163     -4304.0124      1190.0499     -3113.9626      0.69999994     16392.367      25.40274     
+     18000   18000          282.75506     -2617.591      -4386.4755      1136.99       -3249.4856      0.69999994     16392.367      25.40274     
+     18500   18500          296.77026     -2.5054409     -4392.6219      1193.3467     -3199.2752      0.69999994     16392.367      25.40274     
+     19000   19000          297.9565      -836.49735     -4366.0374      1198.1167     -3167.9207      0.69999994     16392.367      25.40274     
+     19500   19500          299.29239     -743.30457     -4321.1668      1203.4884     -3117.6784      0.69999994     16392.367      25.40274     
+     20000   20000          302.53008      2165.0759     -4333.4383      1216.5075     -3116.9308      0.69999994     16392.367      25.40274     
+Loop time of 25.1126 on 4 procs for 20000 steps with 1350 atoms
+
+Performance: 68.810 ns/day, 0.349 hours/ns, 796.414 timesteps/s, 1.075 Matom-step/s
+60.0% CPU use with 1 MPI tasks x 4 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 10.936     | 10.936     | 10.936     |   0.0 | 43.55
+Bond    | 3.5537     | 3.5537     | 3.5537     |   0.0 | 14.15
+Kspace  | 6.3758     | 6.3758     | 6.3758     |   0.0 | 25.39
+Neigh   | 0.001076   | 0.001076   | 0.001076   |   0.0 |  0.00
+Comm    | 0.82441    | 0.82441    | 0.82441    |   0.0 |  3.28
+Output  | 0.003629   | 0.003629   | 0.003629   |   0.0 |  0.01
+Modify  | 3.326      | 3.326      | 3.326      |   0.0 | 13.24
+Other   |            | 0.09151    |            |       |  0.36
+
+Nlocal:           1350 ave        1350 max        1350 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           8412 ave        8412 max        8412 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.3333333
+Neighbor list builds = 644
+Dangerous builds = 0
+unfix           s2_int
+#== end stage 2 ====================
+
+#== stage 3: npt "NPT density equilibration" ====================
+variable s3_timestep     equal 1.0         # fs
+variable s3_steps        equal 200000      # steps
+variable s3_T_start      equal 298.15      # K
+variable s3_T_stop       equal 298.15      # K
+variable s3_Tdamp        equal 100.0       # fs
+variable s3_thermo_every equal 500         # steps
+variable s3_dump_every   equal 10000       # steps
+variable s3_P_start      equal 1.0         # atm
+variable s3_P_stop       equal 1.0         # atm
+variable s3_Pdamp        equal 1000.0      # fs
+timestep        ${s3_timestep}
+timestep        1
+thermo          ${s3_thermo_every}
+thermo          500
+dump            s3_dump all custom ${s3_dump_every} dump.s3.lammpstrj id mol type element q x y z ix iy iz
+dump            s3_dump all custom 10000 dump.s3.lammpstrj id mol type element q x y z ix iy iz
+dump_modify     s3_dump sort id element C O H H H
+fix             s3_int all npt temp ${s3_T_start} ${s3_T_stop} ${s3_Tdamp} iso ${s3_P_start} ${s3_P_stop} ${s3_Pdamp}
+fix             s3_int all npt temp 298.15 ${s3_T_stop} ${s3_Tdamp} iso ${s3_P_start} ${s3_P_stop} ${s3_Pdamp}
+fix             s3_int all npt temp 298.15 298.15 ${s3_Tdamp} iso ${s3_P_start} ${s3_P_stop} ${s3_Pdamp}
+fix             s3_int all npt temp 298.15 298.15 100 iso ${s3_P_start} ${s3_P_stop} ${s3_Pdamp}
+fix             s3_int all npt temp 298.15 298.15 100 iso 1 ${s3_P_stop} ${s3_Pdamp}
+fix             s3_int all npt temp 298.15 298.15 100 iso 1 1 ${s3_Pdamp}
+fix             s3_int all npt temp 298.15 298.15 100 iso 1 1 1000
+run             ${s3_steps}
+run             200000
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:342)
+  G vector (1/distance) = 0.25603377
+  grid = 12 12 12
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.01466137
+  estimated relative force accuracy = 4.4152281e-05
+  using double precision FFTW3
+  3d grid and FFT values/proc = 4913 1728
+Generated 10 of 10 mixed pair_coeff terms from arithmetic mixing rule
+Last active /omp style is improper_style cvff/omp
+Per MPI rank memory allocation (min/avg/max) = 13.5 | 13.5 | 13.5 Mbytes
+   Step          Time           Temp          Press          PotEng         KinEng         TotEng        Density         Volume           Lx      
+     20000   20000          302.53008      2165.0759     -4333.4383      1216.5075     -3116.9308      0.69999994     16392.367      25.40274     
+     20500   20500          291.87878     -1401.3901     -4383.008       1173.6775     -3209.3305      0.73073521     15702.892      25.041474    
+     21000   21000          306.05307      1282.9033     -4437.9199      1230.6739     -3207.246       0.75948164     15108.536      24.721461    
+     21500   21500          292.33837     -1436.2468     -4469.3582      1175.5256     -3293.8326      0.78067901     14698.302      24.495655    
+     22000   22000          301.28304      217.6643      -4356.7053      1211.4931     -3145.2122      0.76344521     15030.098      24.678605    
+     22500   22500          291.07742      1428.3452     -4399.2238      1170.4551     -3228.7686      0.77440511     14817.382      24.561628    
+     23000   23000          295.98651     -960.50447     -4408.6034      1190.1951     -3218.4082      0.77883704     14733.064      24.514951    
+     23500   23500          300.77181      1527.8145     -4390.7686      1209.4374     -3181.3312      0.78042474     14703.091      24.498315    
+     24000   24000          296.16908     -1049.8215     -4390.6025      1190.9293     -3199.6732      0.79147431     14497.825      24.383776    
+     24500   24500          295.79783      2215.3265     -4455.0573      1189.4364     -3265.6208      0.77416368     14822.003      24.564181    
+     25000   25000          299.33445     -123.60955     -4417.4296      1203.6576     -3213.7721      0.761519       15068.115      24.699395    
+     25500   25500          309.51513      1737.4483     -4427.0523      1244.5953     -3182.4571      0.78029654     14705.507      24.499657    
+     26000   26000          295.17831     -645.53883     -4410.0836      1186.9453     -3223.1383      0.7873017      14574.662      24.426777    
+     26500   26500          299.60606     -125.23467     -4408.0187      1204.7498     -3203.269       0.79394601     14452.691      24.358445    
+     27000   27000          297.40035      513.93229     -4428.2654      1195.8804     -3232.385       0.79114055     14503.941      24.387204    
+     27500   27500          289.51014     -1096.6139     -4457.2584      1164.1529     -3293.1055      0.78691269     14581.867      24.430801    
+     28000   28000          300.65181      141.72459     -4446.8582      1208.9548     -3237.9034      0.7997508      14347.789      24.299369    
+     28500   28500          298.50165      158.90756     -4417.6656      1200.3088     -3217.3568      0.81222764     14127.389      24.174304    
+     29000   29000          301.39091     -836.57845     -4456.1991      1211.9268     -3244.2722      0.79239051     14481.062      24.374374    
+     29500   29500          297.48447     -1774.13       -4416.2027      1196.2186     -3219.9841      0.78517756     14614.091      24.448784    
+     30000   30000          292.57127     -90.668175     -4384.7442      1176.4621     -3208.2821      0.79115915     14503.6        24.387013    
+     30500   30500          308.92096      1733.7986     -4408.26        1242.206      -3166.054       0.80671032     14224.01       24.22929     
+     31000   31000          294.08773     -1355.4724     -4451.8472      1182.5599     -3269.2872      0.7847832      14621.434      24.452879    
+     31500   31500          291.41409      1591.2864     -4408.9471      1171.8089     -3237.1381      0.77837607     14741.789      24.519789    
+     32000   32000          289.67861     -1600.5255     -4431.5143      1164.8303     -3266.684       0.78277745     14658.9        24.473746    
+     32500   32500          288.30448      898.74217     -4447.6071      1159.3048     -3288.3023      0.80837392     14194.738      24.212658    
+     33000   33000          292.95328     -102.47556     -4431.1893      1177.9982     -3253.1911      0.78441324     14628.33       24.456722    
+     33500   33500          299.41243     -945.08113     -4488.4697      1203.9711     -3284.4985      0.7853282      14611.287      24.447221    
+     34000   34000          296.99848      139.60049     -4465.5557      1194.2644     -3271.2914      0.80200341     14307.49       24.276598    
+     34500   34500          301.11386     -681.51613     -4464.639       1210.8128     -3253.8262      0.7926715      14475.929      24.371493    
+     35000   35000          306.182       -993.44996     -4429.4779      1231.1924     -3198.2856      0.78545265     14608.972      24.44593     
+     35500   35500          303.92558      3322.3351     -4405.5361      1222.119      -3183.4171      0.79066634     14512.64       24.392079    
+     36000   36000          301.16984     -75.215437     -4386.315       1211.0379     -3175.2771      0.7906844      14512.309      24.391893    
+     36500   36500          295.50299     -833.4133      -4398.6114      1188.2508     -3210.3606      0.78841066     14554.162      24.415319    
+     37000   37000          300.44412      76.013963     -4473.7106      1208.1197     -3265.5909      0.77634662     14780.326      24.541136    
+     37500   37500          292.96884      964.16712     -4455.1055      1178.0607     -3277.0448      0.79065193     14512.905      24.392227    
+     38000   38000          300.53729     -2775.5134     -4457.2041      1208.4943     -3248.7097      0.78738985     14573.03       24.425865    
+    218000   218000         295.3909      -1008.1104     -4395.755       1187.8001     -3207.9549      0.77834333     14742.409      24.520133    
+    218500   218500         286.83226      2791.5548     -4428.7636      1153.3849     -3275.3787      0.78127909     14687.013      24.489382    
+    219000   219000         300.41577     -1585.6083     -4456.0773      1208.0057     -3248.0716      0.80221865     14303.652      24.274426    
+    219500   219500         298.97637      1204.3189     -4461.7293      1202.2177     -3259.5116      0.80764886     14207.481      24.219901    
+    220000   220000         296.81056      3931.2054     -4390.4527      1193.5087     -3196.944       0.79649578     14406.424      24.332425    
+Loop time of 499.959 on 4 procs for 200000 steps with 1350 atoms
+
+Performance: 34.563 ns/day, 0.694 hours/ns, 400.033 timesteps/s, 540.044 katom-step/s
+70.0% CPU use with 1 MPI tasks x 4 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 199.34     | 199.34     | 199.34     |   0.0 | 39.87
+Bond    | 59.251     | 59.251     | 59.251     |   0.0 | 11.85
+Kspace  | 59.394     | 59.394     | 59.394     |   0.0 | 11.88
+Neigh   | 0.014357   | 0.014357   | 0.014357   |   0.0 |  0.00
+Comm    | 8.1183     | 8.1183     | 8.1183     |   0.0 |  1.62
+Output  | 0.063293   | 0.063293   | 0.063293   |   0.0 |  0.01
+Modify  | 171.41     | 171.41     | 171.41     |   0.0 | 34.28
+Other   |            | 2.372      |            |       |  0.47
+
+Nlocal:           1350 ave        1350 max        1350 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           9200 ave        9200 max        9200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 0
+Ave neighs/atom = 0
+Ave special neighs/atom = 7.3333333
+Neighbor list builds = 6658
+Dangerous builds = 0
+unfix           s3_int
+undump          s3_dump
+#== end stage 3 ====================
+
+# Raw LAMMPS block (kept verbatim by MolForge): final state for later stages
+write_data      final.data nocoeff
+System init for write_data ...
+PPPM initialization ...
+  using 12-bit tables for long-range coulomb (src/kspace.cpp:342)
+  G vector (1/distance) = 0.24370524
+  grid = 10 10 10
+  stencil order = 5
+  estimated absolute RMS force accuracy = 0.028964051
+  estimated relative force accuracy = 8.7224379e-05
+  using double precision FFTW3
+  3d grid and FFT values/proc = 3375 1000
+Generated 10 of 10 mixed pair_coeff terms from arithmetic mixing rule
+Last active /omp style is improper_style cvff/omp
+Total wall time: 0:08:50

@@ -1,0 +1,36 @@
+{
+ "label": "cx-op-cx-h1",
+ "level": "B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF",
+ "angles": [],
+ "e_qm": [],
+ "e_mm_without": [],
+ "e_mm_fitted": [],
+ "terms": [
+  [
+   1,
+   0.337,
+   3,
+   0.0
+  ]
+ ],
+ "rmse": 0.0,
+ "max_error": 0.0,
+ "notes": [
+  "ring atoms [4, 5, 6]; 1 ring modes (>= 50% of the amplitude)",
+  "MM is GAFF2 + the model compound's RESP charges at its own minimum; 'mm_zero' sets c3-cx-op-cx, cx-op-cx-h1 to zero",
+  "outside the tolerance but hardly moved by the checked terms (terms_effect under a quarter of the difference): QM 786 / MM 878 cm-1 (terms -0.2%). That difference comes from the ring's bond and angle terms; refitting these dihedrals to the Hessian would not remove it",
+  "accepted 2026-11-25 from Fit Term bundle fit-dihedral-c3-cx-20261125-152544",
+  "built into MolForge 2026-12-02 (user decision): Phase 3c (accepted by the user 2026-11-25), model compound glycidyl methyl ether COCC1CO1; docs/phase3c.md, docs/phase3b.md section 5"
+ ],
+ "kind": "dihedral",
+ "group": {},
+ "fixed": {},
+ "role": "checked",
+ "source": "failed ring check against the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of COCC1CO1 (Fit Term bundle fit-dihedral-c3-cx-20261125-152544): bond C4-C5 +0.040; bond C4-O6 +0.007; bond C5-O6 +0.014; angle C5-C4-O6 -0.452; angle C4-C5-O6 -0.905; angle C5-O6-C4 +1.357; mode QM 786 / MM 878 cm-1 (+11.7%; zeroing the checked terms moves it -0.2%)",
+ "charges": {
+  "model": "resp",
+  "version": 1,
+  "description": "RESP HF/6-31G*, lowest-energy conformer (xtb search + HF; ORCA + AmberTools resp, local; default)",
+  "inferred": "from the bundle's charge method (fitbundle.prepare uses resp)"
+ }
+}

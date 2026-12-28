@@ -1,0 +1,21 @@
+# alpha-quartz at 1 atm: Levien, Prewitt and Weidner, American Mineralogist 65 (1980) 920-930.
+# Written for MolForge's tests from the published cell and coordinates (P 32 2 1). The paper's origin is c/3 from
+# the International Tables setting ASE and spglib use, so z is shifted by +2/3 here (Si on 3a: x, 0, 2/3). Read in
+# the paper's origin with the standard operations, Si would fall on a general position (6 Si, 3.88 g/cm3).
+data_quartz_alpha
+_symmetry_space_group_name_H-M   'P 32 2 1'
+_space_group_IT_number           154
+_cell_length_a                   4.916
+_cell_length_b                   4.916
+_cell_length_c                   5.4054
+_cell_angle_alpha                90
+_cell_angle_beta                 90
+_cell_angle_gamma                120
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Si1 Si 0.4697 0.0000 0.66667
+O1  O  0.4135 0.2669 0.78577

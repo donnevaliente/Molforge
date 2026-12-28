@@ -1,0 +1,8 @@
+RESULT n 4 skin 1.0 shift 0.0: atoms 256 pe -1261.740032 pe/atom -4.92867200 per-atom min -4.93131 max -4.81726, atoms above the minimum 8
+RESULT n 6 skin 1.0 shift 0.0: atoms 864 pe -4259.638429 pe/atom -4.93013707 per-atom min -4.93131 max -4.81726, atoms above the minimum 12
+RESULT n 8 skin 1.0 shift 0.0: atoms 2048 pe -10097.923471 pe/atom -4.93062669 per-atom min -4.93131 max -4.81726, atoms above the minimum 18
+RESULT n 8 skin 0.3 shift 0.0: atoms 2048 pe -10097.923471 pe/atom -4.93062669 per-atom min -4.93131 max -4.81726, atoms above the minimum 18
+RESULT n 8 skin 2.0 shift 0.0: atoms 2048 pe -10098.094983 pe/atom -4.93071044 per-atom min -4.93131 max -4.81726, atoms above the minimum 16
+RESULT n 8 skin 4.0 shift 0.0: atoms 2048 pe -10098.009227 pe/atom -4.93066857 per-atom min -4.93131 max -4.81726, atoms above the minimum 17
+RESULT n 4 skin 1.0 shift 0.1: atoms 256 pe -1259.786618 pe/atom -4.92104148 per-atom min -4.93131 max -4.81726, atoms above the minimum 72
+RESULT n 8 skin 1.0 shift 0.1: atoms 2048 pe -10093.118736 pe/atom -4.92828063 per-atom min -4.93131 max -4.81726, atoms above the minimum 165

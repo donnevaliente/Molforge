@@ -1,0 +1,35 @@
+# Urea with the amide 12-6-1 intermolecular potential of Lifson, Hagler & Dauber 1979, as used by Docherty et al.
+# 1993 (Faraday Discuss. 95, 11: Table 2 lists these A and C combined per pair, the C column in kJ; Table 6 these
+# charges as the bulk set). Matched by element, which is enough for urea only: every C is a carbonyl C (Co), every
+# H is on N (HN, no van der Waals term), every N is a primary amide N.
+form = "A-C"                 # A/r^12 - C/r^6, combined geometrically
+energy_unit = "kcal/mol"
+
+[source]
+citation = "Lifson, S.; Hagler, A. T.; Dauber, P. J. Am. Chem. Soc. 1979, 101, 5111-5121"
+doi = "10.1021/ja00512a001"
+tables = "Table II, part A, 12-6-1 potential (A x 1e-3 and C, kcal/mol); charges of C (Co) and HN from the electroneutrality of the amide CO and NH2 groups (footnote b)"
+
+[[atom]]
+element = "O"     # Oc
+A = 275000.0
+C = 502.0
+charge = -0.38
+
+[[atom]]
+element = "C"     # Co
+A = 3022000.0
+C = 1340.0
+charge = 0.38
+
+[[atom]]
+element = "N"     # N(prim)
+A = 2271000.0
+C = 1230.0
+charge = -0.83
+
+[[atom]]
+element = "H"     # HN
+A = 0.0
+C = 0.0
+charge = 0.415

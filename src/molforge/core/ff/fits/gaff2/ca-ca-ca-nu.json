@@ -1,0 +1,66 @@
+{
+ "label": "ca-ca-ca-nu",
+ "level": "B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF",
+ "angles": [
+  150.0,
+  160.0,
+  170.0,
+  180.0,
+  190.0,
+  200.0,
+  210.0
+ ],
+ "e_qm": [
+  7.144701323010819,
+  2.931489786721778,
+  0.5843686852376838,
+  0.0,
+  1.1366044432869444,
+  2.9301227272023227,
+  7.142578787278195
+ ],
+ "e_mm_without": [
+  6.389763000000002,
+  2.9657219999999995,
+  0.857329,
+  0.0,
+  0.35185300000000197,
+  2.9285190000000014,
+  6.423888000000002
+ ],
+ "e_mm_fitted": [
+  7.008077036820554,
+  3.2550382331452554,
+  0.9319069006941947,
+  0.0,
+  0.42643073860076686,
+  3.2178349355586553,
+  7.042202421546574
+ ],
+ "terms": [
+  [
+   1.236628413667376,
+   2,
+   180.0
+  ]
+ ],
+ "rmse": 0.3466849175559019,
+ "max_error": 0.7101737046861776,
+ "notes": [
+  "1 impropers of type ca-ca-ca-nu in the molecule; scanned (3, 7, 2, 1)",
+  "charge set recorded 2026-11-25 (inferred from the fitting script)",
+  "built into MolForge 2026-12-02 (user decision): Phase 3b.2 3c-lite (accepted by the user 2026-11-22), model compound N-methylaniline; docs/phase3c.md, docs/phase3b.md section 5"
+ ],
+ "kind": "improper",
+ "barriers": {
+  "qm": 7.144701323010819,
+  "mm_fitted": 7.042202421546574,
+  "mm_without_term": 6.423888000000002
+ },
+ "charges": {
+  "model": "resp",
+  "version": 1,
+  "description": "RESP HF/6-31G*, lowest-energy conformer (xtb search + HF; ORCA + AmberTools resp, local; default)",
+  "inferred": "scripts/fit_disulfide_terms.py charged each model compound with wf.parametrize(m, 'resp') (2026-11-21), before charge sets were recorded; RESP is unchanged since (v1)"
+ }
+}

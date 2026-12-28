@@ -1,0 +1,56 @@
+# SYNTHETIC survey output, written by hand (2026-11-25) in the layout of MolForge's survey (envsurvey.survey_script)
+# for an ML-IAP (KOKKOS/CUDA, Python) LAMMPS built in a conda environment. Not from a real cluster.
+
+### MOLFORGE-SURVEY meta
+name=mlenv-mliap
+root=/work/user/mlenv/lammps_mliap
+date=2026-11-25T14:10:00-06:00
+host=login2
+
+### MOLFORGE-SURVEY binaries
+/work/user/mlenv/lammps_mliap/build/lmp
+/work/user/mlenv/lammps_mliap/build/CMakeFiles/lmp_helper
+
+### MOLFORGE-SURVEY cmakecache
+--- /work/user/mlenv/lammps_mliap/build/CMakeCache.txt
+BUILD_MPI:BOOL=ON
+BUILD_OMP:BOOL=ON
+BUILD_SHARED_LIBS:BOOL=ON
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/work/user/mlenv/lammps_mliap/lib/kokkos/bin/nvcc_wrapper
+CMAKE_INSTALL_PREFIX:PATH=/work/user/mlenv/lammps_mliap/build
+Kokkos_ARCH_AMPERE80:BOOL=ON
+Kokkos_ENABLE_CUDA:BOOL=ON
+Kokkos_ENABLE_OPENMP:BOOL=ON
+MLIAP_ENABLE_PYTHON:BOOL=ON
+PKG_KOKKOS:BOOL=ON
+PKG_ML-IAP:BOOL=ON
+PKG_ML-SNAP:BOOL=ON
+PKG_PYTHON:BOOL=ON
+Python_EXECUTABLE:FILEPATH=/work/user/conda_envs/mace_lmp/bin/python3.11
+
+### MOLFORGE-SURVEY git
+--- /work/user/mlenv/lammps_mliap
+commit=0fedcba9876543210fedcba9876543210fedcba9 date=2025-06-01T10:00:00-05:00 refs=HEAD -> develop
+origin=https://github.com/lammps/lammps.git
+
+### MOLFORGE-SURVEY scripts
+--- /work/user/mlenv/run_mace.slurm
+3:#SBATCH --gres=gpu:1
+9:module load cuda/12.1.1
+10:module load conda/23.11.0
+11:conda activate /work/user/conda_envs/mace_lmp
+13:srun /work/user/mlenv/lammps_mliap/build/lmp -k on g 1 -sf kk -pk kokkos newton on neigh half -in in.mace
+
+### MOLFORGE-SURVEY python
+python=/work/user/conda_envs/mace_lmp/bin/python3.11 prefix=/work/user/conda_envs/mace_lmp conda=yes venv=no
+
+### MOLFORGE-SURVEY conda_envs
+/work/user/conda_envs/mace_lmp
+/work/user/molforge/envs/mace-libtorch
+
+### MOLFORGE-SURVEY modules_at_login
+intel/2021.5.0
+intel-mpi/2021.5.1
+
+### MOLFORGE-SURVEY end

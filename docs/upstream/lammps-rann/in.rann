@@ -1,0 +1,33 @@
+# pair rann (ML-RANN as shipped with LAMMPS 29Aug2024): a perfect hcp Ti crystal.
+# Every atom is equivalent, so every per-atom energy should be the same and the total should not depend on the
+# cell size, the neighbour skin, or where the crystal sits in the box.
+#
+#   lmp -in in.rann -var n 4 -var skin 1.0 -var shift 0.0
+#   lmp -in in.rann -var n 8 -var skin 1.0 -var shift 0.0
+#   lmp -in in.rann -var n 8 -var skin 2.0 -var shift 0.0
+#   lmp -in in.rann -var n 4 -var skin 1.0 -var shift 0.1     (rigid translation by (0.1, 0.2, 0.3) A)
+#
+# Ti.rann is potentials/Ti.rann from the LAMMPS distribution (cutoff 8 A, screening Cmin 0.49, Cmax 0.9).
+units           metal
+atom_style      atomic
+boundary        p p p
+lattice         hcp 2.936
+region          box block 0 ${n} 0 ${n} 0 ${n}
+create_box      1 box
+create_atoms    1 box
+mass            1 47.867
+displace_atoms  all move $(v_shift) $(2*v_shift) $(3*v_shift) units box
+pair_style      rann
+pair_coeff      * * Ti.rann Ti
+neighbor        ${skin} bin
+neigh_modify    delay 0 every 1 check yes
+compute         e all pe/atom
+compute         emin all reduce min c_e
+compute         emax all reduce max c_e
+variable        off atom "c_e > -4.9313"
+compute         noff all reduce sum v_off
+thermo_style    custom step atoms pe c_emin c_emax c_noff
+dump            d all custom 1 dump.rann id x y z c_e
+dump_modify     d format float %.17g
+run             0
+print           "RESULT n ${n} skin ${skin} shift ${shift}: atoms $(atoms) pe $(pe:%.6f) pe/atom $(pe/atoms:%.8f) per-atom min $(c_emin:%.5f) max $(c_emax:%.5f), atoms above the minimum $(c_noff)"

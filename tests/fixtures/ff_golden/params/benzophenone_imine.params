@@ -1,0 +1,42 @@
+# LAMMPS force-field parameters for 'benzophenone_imine', written by MolForge
+# Force field: GAFF2 from gaff2.dat v2.2.30 (sha256 2244b58627a85693...)
+# Citation: Wang, Wolf, Caldwell, Kollman, Case, J. Comput. Chem. 2004, 25, 1157 (GAFF; as requested by the antechamber README)
+# Style conventions: bonded conventions from moltemplate force_fields/gaff2.lt (amber2lt.py, MIT); non-bonded: AMBER hard cutoff + continuum dispersion correction (Amber Reference Manual &ewald vdwmeth=1), chosen per box
+# Every line ends with its provenance: <source>:<line>. EQUIVALENT (penalty 0; accepted by default) and
+# ANALOG (penalty > 0; opt-in only) lines were filled by parmchk2 and name the source atom types and penalty.
+# WARNING: 4 ANALOG parameter type(s) below (penalty > 0; user opted in).
+# WARNING: 2 of them have penalty > 50: a QM torsion refit is recommended.
+# Charges: Gasteiger (RDKit) PREVIEW
+# HARD WARNING: preview charges (Gasteiger); MolForge refuses property protocols with them
+
+pair_coeff 1 1 0.0941 3.384167871                          # n2 | gaff2.dat v2.2.30 (AmberTools 26):13038
+pair_coeff 2 2 0.0988 3.31521231                           # ce | gaff2.dat v2.2.30 (AmberTools 26):13059
+pair_coeff 3 3 0.0988 3.31521231                           # ca | gaff2.dat v2.2.30 (AmberTools 26):13056
+pair_coeff 4 4 0.01 1.106496208                            # hn | gaff2.dat v2.2.30 (AmberTools 26):13020
+pair_coeff 5 5 0.0161 2.625478522                          # ha | gaff2.dat v2.2.30 (AmberTools 26):13018
+
+bond_coeff 1 464.18 1.2878                                 # ce-n2 | gaff2.dat v2.2.30 (AmberTools 26):591
+bond_coeff 2 271.85 1.48                                   # ca-ce | gaff2.dat v2.2.30 (AmberTools 26):411
+bond_coeff 3 354.25 1.3986                                 # ca-ca | gaff2.dat v2.2.30 (AmberTools 26):408
+bond_coeff 4 454.59 1.0221                                 # hn-n2 | gaff2.dat v2.2.30 (AmberTools 26):912
+bond_coeff 5 360.69 1.086                                  # ca-ha | gaff2.dat v2.2.30 (AmberTools 26):424
+
+angle_coeff 1 62.36 110.98                                 # ce-n2-hn | gaff2.dat v2.2.30 (AmberTools 26):6378
+angle_coeff 2 67.49 120.6                                  # ca-ce-n2 | gaff2.dat v2.2.30 (AmberTools 26):4579
+angle_coeff 3 60.64 118.16                                 # ca-ce-ca | gaff2.dat v2.2.30 (AmberTools 26):4564
+angle_coeff 4 61.58 120.79                                 # ca-ca-ce | gaff2.dat v2.2.30 (AmberTools 26):4450
+angle_coeff 5 63.67 120.02                                 # ca-ca-ca | gaff2.dat v2.2.30 (AmberTools 26):4447
+angle_coeff 6 44.9 119.88                                  # ca-ca-ha | gaff2.dat v2.2.30 (AmberTools 26):4462
+
+dihedral_coeff 1 1 0.8 2 180.0                             # ca-ce-n2-hn | ANALOG (penalty 160.5) from X -ce-ne-X via parmchk2, for ca-ce-n2-hn | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):33
+dihedral_coeff 2 3 1.0 2 180.0 0.75 3 180.0 0.82 1 180.0   # ca-ca-ce-n2 | ANALOG (penalty 551.0) from ca-ce-ce-n2 via parmchk2, for ca-ca-ce-n2 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):25
+dihedral_coeff 3 1 0.805 2 180.0                           # ca-ca-ce-ca | gaff2.dat v2.2.30 (AmberTools 26):12263
+dihedral_coeff 4 1 3.625 2 180.0                           # ca-ca-ca-ce | gaff2.dat v2.2.30 (AmberTools 26):11350
+dihedral_coeff 5 1 3.625 2 180.0                           # ce-ca-ca-ha | gaff2.dat v2.2.30 (AmberTools 26):11350
+dihedral_coeff 6 1 3.625 2 180.0                           # ca-ca-ca-ca | gaff2.dat v2.2.30 (AmberTools 26):11350
+dihedral_coeff 7 1 3.625 2 180.0                           # ca-ca-ca-ha | gaff2.dat v2.2.30 (AmberTools 26):11350
+dihedral_coeff 8 1 3.625 2 180.0                           # ha-ca-ca-ha | gaff2.dat v2.2.30 (AmberTools 26):11350
+
+improper_coeff 1 10.5 -1 2                                 # ca-ca-ce-n2 | ANALOG (penalty 37.0) from X -X -cc-X via parmchk2, for ca-ca-ce-n2 | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):37
+improper_coeff 2 1.1 -1 2                                  # ca-ca-ca-ce | ANALOG (penalty 21.9) from c2-ca-ca-ca via parmchk2, for ca-ca-ca-ce | all.frcmod (parmchk2 output from gaff2.dat v2.2.30):38
+improper_coeff 3 1.1 -1 2                                  # ca-ca-ca-ha | gaff2.dat v2.2.30 (AmberTools 26):12972

@@ -1,0 +1,66 @@
+{
+ "label": "ca-ca-ca-os",
+ "level": "B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF",
+ "angles": [
+  150.0,
+  160.0,
+  170.0,
+  180.0,
+  190.0,
+  200.0,
+  210.0
+ ],
+ "e_qm": [
+  8.0067407228565,
+  3.5032475765696875,
+  0.871095887022999,
+  0.0,
+  0.865864627931575,
+  3.499021091951086,
+  7.996910781288555
+ ],
+ "e_mm_without": [
+  5.298919399999999,
+  2.2748083999999995,
+  0.5589209999999998,
+  0.0,
+  0.5526239999999998,
+  2.2662326999999998,
+  5.304346099999999
+ ],
+ "e_mm_fitted": [
+  8.006649237050585,
+  3.541785572064196,
+  0.8855132082225454,
+  0.0,
+  0.8792157647640737,
+  3.5332089192889047,
+  8.012075972250052
+ ],
+ "terms": [
+  [
+   5.415458264271105,
+   2,
+   180.0
+  ]
+ ],
+ "rmse": 0.021613778762161397,
+ "max_error": 0.038537995494508426,
+ "notes": [
+  "1 impropers of type ca-ca-ca-os in the molecule; scanned (3, 7, 2, 1)",
+  "charge set recorded 2026-11-25 (inferred from the fitting script)",
+  "built into MolForge 2026-12-02 (user decision): Phase 3b.2 3c-lite (accepted by the user 2026-11-22), model compound anisole; docs/phase3c.md, docs/phase3b.md section 5"
+ ],
+ "kind": "improper",
+ "barriers": {
+  "qm": 8.0067407228565,
+  "mm_fitted": 8.012075972250052,
+  "mm_without_term": 5.304346099999999
+ },
+ "charges": {
+  "model": "resp",
+  "version": 1,
+  "description": "RESP HF/6-31G*, lowest-energy conformer (xtb search + HF; ORCA + AmberTools resp, local; default)",
+  "inferred": "scripts/fit_disulfide_terms.py charged each model compound with wf.parametrize(m, 'resp') (2026-11-21), before charge sets were recorded; RESP is unchanged since (v1)"
+ }
+}

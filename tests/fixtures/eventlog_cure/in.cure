@@ -1,0 +1,58 @@
+units           real
+atom_style      full
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  fourier
+improper_style  cvff
+pair_style      lj/cut/coul/long 10.0
+pair_modify     mix arithmetic tail yes
+special_bonds   amber
+kspace_style    pppm 1.0e-4
+read_data       data.in extra/bond/per/atom 4 extra/angle/per/atom 20 extra/dihedral/per/atom 50 extra/improper/per/atom 6 extra/special/per/atom 40
+include         ff.params
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+molecule        epoxy_amine_1_pre epoxy_amine_1_pre.mol
+molecule        epoxy_amine_1_post epoxy_amine_1_post.mol
+molecule        epoxy_amine_2_pre epoxy_amine_2_pre.mol
+molecule        epoxy_amine_2_post epoxy_amine_2_post.mol
+thermo_style    custom step temp press pe ke etotal density
+thermo_modify   flush yes
+thermo          1000
+min_style       cg
+minimize        1e-6 1e-8 500 5000
+reset_timestep  0
+velocity        all create 500.0 99 mom yes rot yes dist gaussian
+timestep        1.0
+fix             int all nvt temp 500.0 500.0 100.0
+run             500
+unfix           int
+reset_timestep  0
+compute         mfbond all property/local batom1 batom2 btype
+compute         mfbvec all bond/local dx dy dz
+dump            mfbonds all local 1000 bonds.cure.dump c_mfbond[1] c_mfbond[2] c_mfbond[3] c_mfbvec[1] c_mfbvec[2] c_mfbvec[3]
+dump_modify     mfbonds format line "%.0f %.0f %.0f %.2f %.2f %.2f"
+fix             rxn all bond/react stabilization yes statted 0.03 file reactions.cure.json &
+                react epoxy_amine_1 all 10 0.0 3.5 epoxy_amine_1_pre epoxy_amine_1_post epoxy_amine_1.map prob 1.0 106 stabilize_steps 100 custom_charges charged rescale_charges yes &
+                react epoxy_amine_2 all 10 0.0 3.5 epoxy_amine_2_pre epoxy_amine_2_post epoxy_amine_2.map prob 1.0 113 stabilize_steps 100 custom_charges charged rescale_charges yes
+fix             int statted_REACT nvt temp 500.0 500.0 100.0
+variable        reacted equal f_rxn[1]+f_rxn[2]
+variable        conversion equal v_reacted/40
+thermo_style    custom step temp press pe density f_rxn[1] f_rxn[2] v_conversion
+thermo_modify   flush yes
+thermo          500
+fix             stop all halt 100 v_conversion >= 0.95 error continue
+run             20000
+undump          mfbonds
+uncompute       mfbvec
+uncompute       mfbond
+unfix           stop
+unfix           int
+unfix           rxn
+thermo_style    custom step temp press pe ke etotal density
+thermo_modify   flush yes
+min_style       cg
+minimize        1e-6 1e-8 500 5000
+fix             int all nvt temp 500.0 500.0 100.0
+run             200
+write_data      out.data nocoeff nofix

@@ -1,0 +1,103 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ,####,   ,####,        
+            ##       ##  ##   ,#'  ##            #'  '#       #'       #'  '#        
+            ##       ##  #######   ##           ,######,      #####,   #    #        
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,     #,   #   #,  ,#        
+             '#######'   ##     ##  '#######'  #'      '#     '####' # '####'        
+
+
+
+                #########################################################
+                #                        -***-                          #
+                #          Department of theory and spectroscopy        #
+                #                                                       #
+                #                      Frank Neese                      #
+                #                                                       #
+                #     Directorship, Architecture, Infrastructure        #
+                #                    SHARK, DRIVERS                     #
+                #        Core code/Algorithms in most modules           #
+                #                                                       #
+                #        Max Planck Institute fuer Kohlenforschung      #
+                #                Kaiser Wilhelm Platz 1                 #
+                #                 D-45470 Muelheim/Ruhr                 #
+                #                      Germany                          #
+                #                                                       #
+                #                  All rights reserved                  #
+                #                        -***-                          #
+                #########################################################
+
+
+                         Program Version 6.0.1  -  RELEASE   -
+
+
+ With contributions from (in alphabetic order):
+[Max-Planck-Institut fuer Kohlenforschung]                               
+  Daniel Aravena         : Magnetic Suceptibility                        
+  Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+[... lines removed by MolForge to keep the test fixture small ...]
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  C      0.912654   -0.148341    0.007559
+  C     -0.489944    0.444527   -0.031721
+  O     -1.403702   -0.420384    0.585503
+  H      0.934200   -1.113001   -0.542377
+  H      1.222585   -0.321437    1.059893
+  H      1.629161    0.553459   -0.468839
+  H     -0.796362    0.650983   -1.082679
+  H     -0.495386    1.413172    0.511119
+  H     -1.619945   -1.126044   -0.078831
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+[... lines removed ...]
+
+General Settings:
+ Integral files         IntName         .... qm
+ Hartree-Fock type      HFTyp           .... RHF
+ Total Charge           Charge          ....    0
+ Multiplicity           Mult            ....    1
+ Number of Electrons    NEL             ....   26
+ Basis Dimension        Dim             ....   54
+ Nuclear Repulsion      ENuc            ....     81.7110344785 Eh
+
+[... optimisation cycles removed ...]
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  C      0.900188   -0.149258   -0.004138
+  C     -0.493134    0.459146   -0.056555
+  O     -1.462019   -0.366197    0.534380
+  H      0.941645   -1.077857   -0.568541
+  H      1.179857   -0.365427    1.021109
+  H      1.634573    0.529133   -0.428297
+  H     -0.764070    0.692475   -1.084661
+  H     -0.517488    1.386403    0.500520
+  H     -1.526292   -1.175483    0.045810
+
+[... lines removed ...]
+Geometry relaxation              ...        0.131 sec (=   0.002 min)   0.7 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 0 minutes 20 seconds 119 msec

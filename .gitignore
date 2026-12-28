@@ -1,0 +1,50 @@
+.venv/
+/tools/*
+!/tools/README.md
+!/tools/pixi.toml
+!/tools/pixi.lock
+!/tools/pins.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/build/
+/dist/
+*.egg-info/
+.molforge/cache/
+/.demo/
+
+# third-party papers the user provides for reference: read locally, never redistributed
+articles/
+
+# never tracked (audit 2026-11-25): project and cache folders, run outputs, keys, model weights, QM scratch
+.molforge/
+/results/
+/bundles/
+/system/
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.key
+known_hosts
+*.model
+*.pt
+*.gbw
+*.densities
+
+# MolForge's own work folders (test projects, bundles, copied-back results): kept beside the code, never tracked
+/workspace/
+
+# dump frame indexes the analysis pipeline writes beside dumps (ADR-0026 §2)
+*.mfidx
+
+# coverage (python -m coverage run -m pytest)
+.coverage
+.coverage.*
+htmlcov/
+coverage.json
+
+# Sphinx output of the API reference
+docs/api/_build/

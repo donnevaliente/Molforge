@@ -1,0 +1,216 @@
+{
+ "mass": 10.811,
+ "lj": [
+  2.0415,
+  0.18
+ ],
+ "lj_source": "UFF boron, x 4.083 Å, D 0.180 kcal/mol (Rappé, Casewit, Colwell, Goddard, Skiff, J. Am. Chem. Soc. 114, 10024 (1992) (UFF); RDKit's table): borrowed, not fitted",
+ "level": "B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF",
+ "notes": [
+  "proposed 2026-12-24 from boron fit bundles fit-boron-ring-20261222-232026 and fit-boron-open-20261222-232949",
+  "ring check FAILED",
+  "the open model's one B-O scan fixes only the sum of c3-os-b3-ca and c3-os-b3-os; the fit shares it between them (the minimum-norm split, near-coincident columns truncated)",
+  "charges: RESP HF/6-31G* (ORCA + AmberTools resp)",
+  "accepted 2026-12-24 from bundle fit-boron-ring-20261222-232026 with its checks failed (validation)"
+ ],
+ "terms": [
+  {
+   "kind": "angle",
+   "types": [
+    "b3",
+    "ca",
+    "ca"
+   ],
+   "values": [
+    31.266,
+    125.25819
+   ],
+   "source": "Modified Seminario on the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026), matched through the same analysis of the MM Hessian (calibrate)",
+   "role": "fitted"
+  },
+  {
+   "kind": "angle",
+   "types": [
+    "b3",
+    "os",
+    "c3"
+   ],
+   "values": [
+    46.802,
+    113.21282
+   ],
+   "source": "Modified Seminario on the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026), matched through the same analysis of the MM Hessian (calibrate)",
+   "role": "fitted"
+  },
+  {
+   "kind": "angle",
+   "types": [
+    "ca",
+    "b3",
+    "os"
+   ],
+   "values": [
+    19.507,
+    118.5514
+   ],
+   "source": "Modified Seminario on the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026), matched through the same analysis of the MM Hessian (calibrate)",
+   "role": "fitted"
+  },
+  {
+   "kind": "angle",
+   "types": [
+    "os",
+    "b3",
+    "os"
+   ],
+   "values": [
+    30.813,
+    117.89708
+   ],
+   "source": "Modified Seminario on the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026), matched through the same analysis of the MM Hessian (calibrate)",
+   "role": "fitted"
+  },
+  {
+   "kind": "bond",
+   "types": [
+    "b3",
+    "ca"
+   ],
+   "values": [
+    235.319,
+    1.53986
+   ],
+   "source": "Modified Seminario on the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026), matched through the same analysis of the MM Hessian (calibrate)",
+   "role": "fitted"
+  },
+  {
+   "kind": "bond",
+   "types": [
+    "b3",
+    "os"
+   ],
+   "values": [
+    323.86,
+    1.36713
+   ],
+   "source": "Modified Seminario on the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026), matched through the same analysis of the MM Hessian (calibrate)",
+   "role": "fitted"
+  },
+  {
+   "kind": "improper",
+   "types": [
+    "os",
+    "os",
+    "b3",
+    "ca"
+   ],
+   "values": [
+    10.3334,
+    180.0,
+    2
+   ],
+   "source": "scaled until the boron's out-of-plane curvature matches the B3LYP D3BJ def2-TZVP def2/J RIJCOSX TightSCF Hessian of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026)",
+   "role": "fitted"
+  },
+  {
+   "kind": "dihedral",
+   "types": [
+    "ca",
+    "ca",
+    "b3",
+    "os"
+   ],
+   "values": [
+    [
+     1,
+     0.5514150223510058,
+     180.0,
+     2
+    ],
+    [
+     1,
+     0.005236605014210541,
+     0.0,
+     4
+    ]
+   ],
+   "source": "fitted to the Ph-B scan of 2-phenyl-4-methyl-1,3,2-dioxaborolane (bundle fit-boron-ring-20261222-232026) (RMSE 0.060 kcal/mol, max 0.153)",
+   "role": "fitted"
+  },
+  {
+   "kind": "dihedral",
+   "types": [
+    "c3",
+    "os",
+    "b3",
+    "ca"
+   ],
+   "values": [
+    [
+     1,
+     1.8856271643460591,
+     0.0,
+     1
+    ],
+    [
+     1,
+     3.8988378238972667,
+     0.0,
+     2
+    ],
+    [
+     1,
+     2.157030650117572,
+     0.0,
+     3
+    ]
+   ],
+   "source": "fitted to the B-O scan of dimethyl phenylboronate (bundle fit-boron-open-20261222-232949) (RMSE 1.009 kcal/mol, max 2.115)",
+   "role": "fitted"
+  },
+  {
+   "kind": "dihedral",
+   "types": [
+    "c3",
+    "os",
+    "b3",
+    "os"
+   ],
+   "values": [
+    [
+     1,
+     1.0071829573793452,
+     0.0,
+     1
+    ],
+    [
+     1,
+     7.704918323826337,
+     180.0,
+     2
+    ],
+    [
+     1,
+     2.696135529040051,
+     0.0,
+     3
+    ]
+   ],
+   "source": "fitted to the B-O scan of dimethyl phenylboronate (bundle fit-boron-open-20261222-232949) (RMSE 1.009 kcal/mol, max 2.115)",
+   "role": "fitted"
+  }
+ ],
+ "validation": {
+  "passed": false,
+  "failed": [
+   "ring check: ring modes 60->74 cm-1, 649->536 cm-1, 809->680 cm-1, 858->769 cm-1, 1015->847 cm-1",
+   "bonded calibration not converged (worst 0.017)",
+   "r0/θ0 at the cap (0.03 Å / 5° from QM): b3-os-c3, ca-b3-os, os-b3-os"
+  ],
+  "rmse_kcal_mol": {
+   "phb": 0.06,
+   "bo": 1.009
+  },
+  "report": "boron_report.json"
+ }
+}
