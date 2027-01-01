@@ -795,21 +795,29 @@ class MainWindow(QMainWindow):
         self.state.flush()
         root = Path(root)
         if not (root / "molforge.toml").is_file():
-            if not create:
-                empty = not root.exists() or not any(root.iterdir())
-                ans = QMessageBox.question(
-                    self, "Not a MolForge Project",
-                    f"{root} is not a MolForge project.\n\nCreate a new project in this folder? MolForge adds its "
-                    "folders (structures, system, forcefield, protocol, jobs, ...) and starts a git repository."
-                    + ("" if empty else "\n\nThe folder is not empty; existing files are left untouched."),
-                    QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.Cancel)
-                if ans != QMessageBox.StandardButton.Yes:
-                    return False
-            self.state.set_project(Project.create(root))
-            self.state.restore(session.ProjectState())   # a new project starts empty: drop the previous one's state
-            self.views[3].refresh_table()
-            self.set_module(0)
-            return True
+            try:
+                if not create:
+                    empty = not root.exists() or not any(root.iterdir())
+                    ans = QMessageBox.question(
+                        self, "Not a MolForge Project",
+                        f"{root} is not a MolForge project.\n\nCreate a new project in this folder? MolForge adds its "
+                        "folders (structures, system, forcefield, protocol, jobs, ...) and starts a git repository."
+                        + ("" if empty else "\n\nThe folder is not empty; existing files are left untouched."),
+                        QMessageBox.StandardButton.Cancel | QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.Cancel)
+                    if ans != QMessageBox.StandardButton.Yes:
+                        return False
+                self.state.set_project(Project.create(root))
+                self.state.restore(session.ProjectState())   # a new project starts empty: drop the previous one's state
+                self.views[3].refresh_table()
+                self.set_module(0)
+                return True
+            except Exception as e:                        # a missing or read-only drive, a folder that can't be read
+                import logging
+                logging.getLogger("molforge.gui").exception("could not create a project in %s", root)
+                self._log(f"No project in {root}: {type(e).__name__}: {e}")
+                QMessageBox.warning(self, "Project Not Created",
+                                    f"MolForge could not create a project in {root}.\n\n{type(e).__name__}: {e}")
+                return False
         try:
             proj = Project.open(root)
             st = session.load(proj, damaged_ok=True)      # before set_project: a failure leaves the open project open
@@ -1168,7 +1176,7 @@ class MainWindow(QMainWindow):
         row.addWidget(mark, 0, Qt.AlignmentFlag.AlignTop)
         v = QVBoxLayout()
         v.addWidget(label(f"MolForge {__version__}", "title"))
-        v.addWidget(label("Seeing the world in few atoms", "secondary"))
+        v.addWidget(label("Build, simulate and watch molecules in one place", "secondary"))
         v.addWidget(label("Build → simulate → submit → visualize. Every step writes files you can read and edit.",
                           "secondary"))
         v.addWidget(label(f"BSD-3-Clause. Plugin API {API_LABEL}. The programs MolForge runs keep their own licences "

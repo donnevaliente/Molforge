@@ -12,12 +12,12 @@ def test_the_loading_screen_paints_the_design(qtbot):
     s = Splash("0.5.0")
     qtbot.addWidget(s)
     s.show()
-    s.message("Loading force fields…")
+    s.message("Loading force fields…", 33)
     img = s.grab().toImage()
-    assert s.text == "Loading force fields…" and title_family()
+    assert s.text == "Loading force fields…" and s.percent == 33 and title_family()
     bg = img.pixelColor(5, 5)
-    assert (bg.red(), bg.green(), bg.blue()) == (0x0A, 0x10, 0x1C)                 # the design's background
-    assert abs(s.width() / s.height() - 16 / 9) < 0.01
+    assert (bg.red(), bg.green(), bg.blue()) == (0x0F, 0x23, 0x26)                 # the design's background
+    assert abs(s.width() / s.height() - 16 / 10) < 0.01 and s.s >= 0.8
     s.finish()
 
 
@@ -59,5 +59,5 @@ def test_about_shows_the_version_and_the_mark(qtbot):
     d = w.about(modal=False)
     qtbot.addWidget(d)
     texts = [lab.text() for lab in d.findChildren(QLabel)]
-    assert f"MolForge {__version__}" in texts and "Seeing the world in few atoms" in texts
+    assert f"MolForge {__version__}" in texts and "Build, simulate and watch molecules in one place" in texts
     assert any(not lab.pixmap().isNull() for lab in d.findChildren(QLabel) if lab.pixmap() is not None)

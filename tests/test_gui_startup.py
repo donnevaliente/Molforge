@@ -68,6 +68,50 @@ def test_main_without_a_project_opens_an_empty_window(started):
     assert not [s for s in QApplication.topLevelWidgets() if isinstance(s, Splash) and s.isVisible()]
 
 
+def test_a_start_up_that_fails_is_logged_and_shown(started, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from molforge.core import diagnostics
+    from molforge.gui import mainwindow
+
+    def broken(*a):
+        raise RuntimeError("no window today")
+
+    shown = []
+    monkeypatch.setattr(mainwindow, "MainWindow", broken)
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a: shown.append(a[2]))
+    from molforge.gui import app
+    assert app.main(["molforge-gui"]) == 1
+    assert "no window today" in shown[0]
+    for h in logging.getLogger("molforge").handlers:
+        h.flush()
+    assert "no window today" in (diagnostics.log_dir() / diagnostics.LOG_NAME).read_text(encoding="utf-8")
+
+
+def test_a_project_folder_that_cannot_be_created_leaves_the_window_open(started, monkeypatch, tmp_path):
+    from PySide6.QtWidgets import QMessageBox
+    shown = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a: shown.append(a[1]))
+    (tmp_path / "a_file").write_text("")
+    rc, w = started(["molforge-gui", str(tmp_path / "a_file" / "project")])    # no folder can be made under a file
+    assert rc == 0 and w is not None and w.state.project is None
+    assert shown == ["Project Not Created"]
+
+
+def test_a_splash_that_cannot_be_made_is_shown_too(started, monkeypatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from molforge.gui import app, splash
+
+    def broken(*a):
+        raise RuntimeError("no splash today")
+
+    shown = []
+    monkeypatch.setattr(splash, "Splash", broken)
+    monkeypatch.setattr(QMessageBox, "critical", lambda *a: shown.append(a[2]))
+    assert app.main(["molforge-gui"]) == 1 and "no splash today" in shown[0]
+
+
 def test_the_worker_entry_point_runs_a_module(monkeypatch, capsys):
     """The installed MolForge has no ``python -m``: workers start as ``MolForge.exe --molforge-module <m> ...``."""
     from molforge.gui import app

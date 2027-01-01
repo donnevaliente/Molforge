@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/img/molforge-lockup-light.png" alt="MolForge: seeing the world in few atoms" width="600"></p>
+<p align="center"><img src="docs/img/molforge-lockup-light.png" alt="MolForge: build, simulate and watch molecules in one place" width="600"></p>
 
 # MolForge
 

@@ -75,13 +75,14 @@ def selftest(report: str | None = None) -> int:
     return rc
 
 
-# the steps the loading screen names, in order: each imports what that part of the window needs
-_STEPS = (("Loading the 3D view…", ("vtkmodules.vtkRenderingOpenGL2", "molforge.gui.widgets.viewport")),
-          ("Loading chemistry…", ("rdkit.Chem", "molforge.core.build.rdkit_bridge")),
-          ("Loading force fields…", ("molforge.core.ff.plugins", "molforge.gui.views.forcefield")),
-          ("Loading the analysis pipeline…", ("molforge.core.analysis.pipeline", "molforge.gui.views.analyze")),
-          ("Loading plugins…", ("molforge.core.plugins",)),
-          ("Opening the window…", ("molforge.gui.mainwindow",)))
+# the steps the loading screen names, in order: how far start-up is when each begins (in %), and what it imports.
+# shortcut: the percentages are one Windows PC's timings (2026-12-30); re-time them if the bar visibly stalls
+_STEPS = (("Loading the 3D view…", 0, ("vtkmodules.vtkRenderingOpenGL2", "molforge.gui.widgets.viewport")),
+          ("Loading chemistry…", 30, ("rdkit.Chem", "molforge.core.build.rdkit_bridge")),
+          ("Loading force fields…", 33, ("molforge.core.ff.plugins", "molforge.gui.views.forcefield")),
+          ("Loading the analysis pipeline…", 43, ("molforge.core.analysis.pipeline", "molforge.gui.views.analyze")),
+          ("Loading plugins…", 45, ("molforge.core.plugins",)),
+          ("Opening the window…", 46, ("molforge.gui.mainwindow",)))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -101,40 +102,56 @@ def main(argv: list[str] | None = None) -> int:
     app.setApplicationName("MolForge")
     app.setOrganizationName("MolForge")
     from molforge import __version__
-
-    from .splash import Splash, app_icon
-    app.setWindowIcon(app_icon())
-    splash = Splash(__version__)
-    splash.show()
-    app.processEvents()
-    import importlib
-    for text, modules in _STEPS:
-        splash.message(text)
-        for m in modules:
-            try:
-                importlib.import_module(m)
-            except ImportError:                    # an optional part (VTK without OpenGL): the window copes
-                pass
-    from .mainwindow import MainWindow
-    from .theme import ThemeManager
-
-    theme = ThemeManager(app)
-    w = MainWindow(theme)
-    # the log file, the crash file and a dialog for uncaught errors (the installed window has no console)
     from molforge.core import diagnostics
 
-    from .report import ErrorRelay
-    w.error_relay = ErrorRelay(w)
-    w.ask_on_close = True                       # work still running is asked about, then stopped
-    diagnostics.setup("gui", on_error=w.error_relay)
-    if len(argv) > 1:
-        root = Path(argv[1]).absolute()
-        if root.is_file():                         # a file of a project (molforge.toml, a structure): open its project
-            root = next((d for d in root.parents if (d / "molforge.toml").is_file()), root.parent)
-        # a project reopens with its state; a new or empty folder becomes a project (as before)
-        splash.message(f"Opening {root.name}…")
-        w.open_path(root, create=not root.exists() or not any(root.iterdir()))
-    w.show()
+    diagnostics.setup("gui")                    # first: a failed start-up must reach the log
+    splash = None
+    try:
+        from .splash import Splash, app_icon
+        app.setWindowIcon(app_icon())
+        splash = Splash(__version__)
+        splash.show()
+        app.processEvents()
+        import importlib
+        for text, percent, modules in _STEPS:
+            splash.message(text, percent)
+            for m in modules:
+                try:
+                    importlib.import_module(m)
+                except ImportError:                    # an optional part (VTK without OpenGL): the window copes
+                    pass
+        from .mainwindow import MainWindow
+        from .theme import ThemeManager
+
+        splash.message("Building the window…", 65)
+        theme = ThemeManager(app)
+        w = MainWindow(theme)
+        # the dialog for uncaught errors (the installed window has no console)
+        from .report import ErrorRelay
+        w.error_relay = ErrorRelay(w)
+        w.ask_on_close = True                       # work still running is asked about, then stopped
+        diagnostics.setup("gui", on_error=w.error_relay)
+        if len(argv) > 1:
+            root = Path(argv[1]).absolute()
+            if root.is_file():                         # a file of a project (molforge.toml, a structure): open its project
+                root = next((d for d in root.parents if (d / "molforge.toml").is_file()), root.parent)
+            # a project reopens with its state; a new or empty folder becomes a project (as before)
+            splash.message(f"Opening {root.name}…", 90)
+            try:
+                create = not root.exists() or not any(root.iterdir())
+            except OSError:                            # unreadable: open_path says why
+                create = False
+            w.open_path(root, create=create)
+        w.show()
+    except Exception as e:
+        diagnostics.log.exception("MolForge could not start")
+        if splash is not None:
+            splash.finish()
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.critical(None, "MolForge could not start",
+                             f"{type(e).__name__}: {e}\n\nDetails are in "
+                             f"{diagnostics.log_dir() / diagnostics.LOG_NAME}")
+        return 1
     splash.finish()
     from .console import shutdown_kernel
     app.aboutToQuit.connect(shutdown_kernel)       # the Python console's kernel, if it was started

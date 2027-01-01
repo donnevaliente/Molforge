@@ -1,38 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-  <!-- MolForge logo: a molecule inside a globe (the 2026-11-28 design; the orbiting dot is drawn by the splash) -->
-  <defs>
-    <radialGradient id="mfAtom" cx="35%" cy="32%" r="70%">
-      <stop offset="0%" stop-color="#B5F0E8"/>
-      <stop offset="100%" stop-color="#2BB3A3"/>
-    </radialGradient>
-    <radialGradient id="mfCore" cx="35%" cy="32%" r="70%">
-      <stop offset="0%" stop-color="#FFE2A8"/>
-      <stop offset="100%" stop-color="#F5A524"/>
-    </radialGradient>
-  </defs>
-  <circle cx="100" cy="100" r="88" fill="none" stroke="#3A4A66" stroke-width="2"/>
-  <ellipse cx="100" cy="100" rx="40" ry="88" fill="none" stroke="#24324A" stroke-width="1.5"/>
-  <ellipse cx="100" cy="100" rx="88" ry="30" fill="none" stroke="#24324A" stroke-width="1.5"/>
-  <g stroke="#7FE3D6" stroke-width="4" stroke-linecap="round">
-    <line x1="100" y1="48" x2="145" y2="74"/>
-    <line x1="145" y1="74" x2="145" y2="126"/>
-    <line x1="145" y1="126" x2="100" y2="152"/>
-    <line x1="100" y1="152" x2="55" y2="126"/>
-    <line x1="55" y1="126" x2="55" y2="74"/>
-    <line x1="55" y1="74" x2="100" y2="48"/>
-  </g>
-  <g stroke="#F5A524" stroke-width="4" stroke-linecap="round">
-    <line x1="100" y1="100" x2="100" y2="48"/>
-    <line x1="100" y1="100" x2="145" y2="126"/>
-    <line x1="100" y1="100" x2="55" y2="126"/>
-  </g>
-  <g fill="url(#mfAtom)">
-    <circle cx="100" cy="48" r="9"/>
-    <circle cx="145" cy="74" r="9"/>
-    <circle cx="145" cy="126" r="9"/>
-    <circle cx="100" cy="152" r="9"/>
-    <circle cx="55" cy="126" r="9"/>
-    <circle cx="55" cy="74" r="9"/>
-  </g>
-  <circle cx="100" cy="100" r="14" fill="url(#mfCore)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="148" height="148" viewBox="405.75 150.5 148 148">
+  <!-- MolForge logo "Bond M" (the 2026-12-28 design), on the dark ground; splash artboard coordinates -->
+  <circle cx="479.75" cy="232.5" r="40.75" fill="#EF5A3C" fill-opacity="0.3"/>
+  <path d="M422 274.5V174.5L479.75 232.5L537.5 174.5V274.5" fill="none" stroke="#EEF1F3" stroke-width="15.75" stroke-linejoin="round"/>
+  <g fill="#3FB0A9"><circle cx="422" cy="174.5" r="15.75"/><circle cx="537.5" cy="174.5" r="15.75"/></g>
+  <g fill="#EEF1F3"><circle cx="422" cy="274.5" r="15.75"/><circle cx="537.5" cy="274.5" r="15.75"/></g>
+  <circle cx="479.75" cy="232.5" r="21" fill="#EF5A3C"/>
 </svg>
